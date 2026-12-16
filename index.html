@@ -190,7 +190,7 @@ html.intro-on body{overflow:hidden}
 .hero .nav,.hero h1,.hero .lead-h,.hero .sides,.hero .bottom,.hero .dishes{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
 html.intro-on .hero .nav,html.intro-on .hero h1,html.intro-on .hero .lead-h,html.intro-on .hero .sides,html.intro-on .hero .bottom{opacity:0;transform:translateY(14px)}
 html.intro-on .hero .dishes{opacity:0}
-.pen path{fill:none;stroke:#fff;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation-name:draw;animation-timing-function:linear;animation-fill-mode:forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.pen path{fill:none;stroke:#fff;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation-name:draw;animation-timing-function:linear;opacity:0;animation-fill-mode:both}@keyframes draw{0%{stroke-dashoffset:1;opacity:0}.1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 
@@ -382,12 +382,11 @@ function show(i){
   ['#mban','#list'].forEach(q=>{const e=$(q);e.classList.remove('fade');e.offsetWidth;e.classList.add('fade')});
   $('#chips').innerHTML=k.menu.length>1?k.menu.map((g,gi)=>`<button data-g="${gi}">${g[0]}</button>`).join(''):'';
   $('#list').innerHTML=k.menu.map((g,gi)=>`<h4 class="grp" id="g-${gi}">${g[0]}</h4>`+g[1].map(m=>`<div class="item">${TH[m[0]]?`<img class="th" src="${TH[m[0]]}" alt="${m[0]}" loading="lazy" width="88" height="88">`:`<div class="th ph" aria-hidden="true">${m[0][0]}</div>`}<h3>${m[0]}</h3>${m[2]?`<span class="hit${m[2]=='Новинка'?' new':''}">${m[2]}</span>`:(m[3]?`<span class="pr">${m[3]} смн</span>`:'<span></span>')}<p>${m[1]}</p>${m[4]?`<span class="wt">${m[4]}</span>`:''}</div>`).join('')).join('');
-  try{localStorage.setItem('cuisine',k.id)}catch(e){}
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;show(+b.dataset.i);b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});
 htabs.addEventListener('click',e=>{const b=e.target.closest('.htab');if(!b)return;show(+b.dataset.i);b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.getElementById('g-'+b.dataset.g).scrollIntoView({behavior:'smooth'})});
-let start=0;try{const s=localStorage.getItem('cuisine');const j=K.findIndex(k=>k.id===s);if(j>=0)start=j}catch(e){}
+let start=Math.max(0,K.findIndex(k=>k.id==='euro'));
 show(start);
 
 /* заставка: ждём подпись (~2.2 c) и полную загрузку всех фото, максимум 4.5 c */
