@@ -180,11 +180,11 @@ h1 span{display:inline-block}
 
 /* заставка: подпись пишется пером */
 #intro{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,12px);background:#080707;transition:opacity .55s ease,visibility .55s,transform .7s cubic-bezier(.3,.6,.2,1)}
-#intro::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 30% at 50% 49%,rgba(201,138,92,.17),rgba(201,138,92,.05) 55%,transparent 78%);opacity:0;animation:introGlow 1.6s ease .2s forwards}
+#intro::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 20% at 50% 48%,rgba(201,138,92,.16),rgba(201,138,92,.05) 55%,transparent 80%);opacity:0;animation:introGlow 1.6s ease .2s forwards}
 @keyframes introGlow{to{opacity:1}}
 #intro .sig,#intro .sub{position:relative}
-#intro .sig{width:min(70vw,560px);height:auto;overflow:visible}
-#intro .sub{font:500 clamp(8.5px,2.05vw,11px) Manrope,system-ui,sans-serif;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;white-space:nowrap;color:#d9c4a6;opacity:0;animation:introSub .6s ease 1.75s forwards}
+#intro .sig{width:min(83.6vw,720px);height:auto;overflow:visible}
+#intro .sub{font:400 min(3.6vw,31px) Manrope,system-ui,sans-serif;margin-top:max(-3vw,-26px);letter-spacing:.04em;text-indent:.04em;text-transform:uppercase;white-space:nowrap;color:#d9c4a6;opacity:0;animation:introSub .6s ease 1.75s forwards}
 
 @keyframes introSub{from{opacity:0;transform:translateY(6px)}to{opacity:.88;transform:none}}
 #intro.done{opacity:0;visibility:hidden;transform:translateY(-18px)}
