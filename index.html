@@ -249,6 +249,36 @@ html.intro-on .hero .nav,html.intro-on .hero h1,html.intro-on .hero .lead-h,html
 html.intro-on .hero .dishes{opacity:0}
 .pen path{fill:none;stroke:#fff;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation-name:draw;animation-timing-function:linear;opacity:0;animation-fill-mode:both}@keyframes draw{0%{stroke-dashoffset:1;opacity:0}.1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
+
+/* компактные карточки — точно по макету */
+#menu{--mgold:#d9b886;--mgold2:#c79f63}
+.chips{gap:8px;padding:10px 0}
+.chips button{padding:6px 14px;border-radius:999px;border:1px solid rgba(243,234,217,.14);background:#1a1614;font:600 13px Manrope,system-ui,sans-serif;letter-spacing:0;color:#efe6d6;opacity:1}
+.chips button:hover{border-color:var(--mgold2)}
+.grp{gap:14px;margin:22px 0 8px;font:700 15px 'Playfair Display',Georgia,serif;letter-spacing:.08em;background:linear-gradient(180deg,#e9cd9c,#b98a52);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grp::after{background:linear-gradient(90deg,rgba(217,184,134,.55),transparent)}
+.list{row-gap:10px;column-gap:14px}
+.item{grid-template-columns:72px minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:2px 14px;padding:10px 12px 10px 10px;border-radius:12px;border:1px solid rgba(243,234,217,.09);background:#16120f;box-shadow:none}
+.item .th{grid-row:1/4;width:72px;height:72px;border-radius:9px;align-self:start}
+.item h3{font:700 18px/1.2 'Playfair Display',Georgia,serif;color:#f3ead9;align-self:center;margin-top:2px}
+.item p{grid-column:2/-1;font:400 12.5px/1.35 Manrope,system-ui,sans-serif;color:#b3aaa0;opacity:1;max-width:none}
+.item.txt{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px}
+.item.txt p,.item.txt .meta{grid-column:1/-1}
+.item.hitc{border-color:rgba(217,184,134,.7);box-shadow:inset 0 0 0 1px rgba(217,184,134,.12),0 0 24px -10px rgba(217,184,134,.35)}
+.hit{align-self:center;padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#ecd2a3,#d4ad74);color:#2a1d10;font:600 11.5px Manrope,system-ui,sans-serif}
+.hit.new{background:rgba(217,184,134,.06);border:1px solid rgba(217,184,134,.4);color:var(--mgold)}
+.meta{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
+.item .pr,.meta .pr{margin:0;font:700 14px 'Playfair Display',Georgia,serif;color:var(--mgold);white-space:nowrap}
+.meta .rec{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12px Manrope,system-ui,sans-serif;color:var(--mgold);opacity:1}
+.meta .rec b{font-weight:600}
+.item .wt{grid-column:2/-1;font-size:11px;color:#8d857c}
+.feat{border-radius:16px;border:1px solid rgba(217,184,134,.6);background:#16120f}
+.feat.alt{padding:16px}
+.feat h3{font-family:'Playfair Display',Georgia,serif}
+.feat .meta{margin-top:12px}
+.feat .meta .pr{font-size:22px}
+@media (max-width:760px){.item{grid-template-columns:72px minmax(0,1fr) auto;padding:10px 12px 10px 10px;gap:2px 12px}.item .th{width:72px;height:72px}.item h3{font-size:17.5px}.feat,.feat.alt{padding:12px}.feat h3{font-size:24px}}
+@media (min-width:761px){.item{grid-template-columns:88px minmax(0,1fr) auto;padding:12px 14px 12px 12px}.item .th{width:88px;height:88px}.item h3{font-size:20px}.item p{font-size:13.5px}}
 </style>
 
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(n&&n.type==='back_forward'))document.documentElement.classList.add('intro-on')})()</script>
@@ -461,9 +491,9 @@ function show(i){
   const pr=m=>{const v=m[3]||PRICE[m[0]];return v?`<span class="pr">${v} TJS</span>`:''};
   const wt=m=>m[4]?`<span class="wt">${fw(m[4])}</span>`:'';
   const card=(m,g)=>{const nm=dn(m[0],g);
-    if(m[2]==='Хит'&&BIG[m[0]])return `<article class="feat${(featN++)%2?' alt':''}" id="${ids[m[0]]}"><img src="${BIG[m[0]]}" alt="${m[0]}" loading="lazy" width="800" height="600"><div class="ft">${tag(m)}<h3>${nm}</h3><p>${m[1]}</p>${wt(m)}${pr(m)}${rec(m)}</div></article>`;
-    if(TH[m[0]])return `<div class="item${m[2]=='Хит'?' hitc':''}" id="${ids[m[0]]}"><img class="th" src="${TH[m[0]]}" alt="${m[0]}" loading="lazy" width="88" height="88"><h3>${nm}</h3>${tag(m)||'<span></span>'}<p>${m[1]}</p>${wt(m)}${pr(m)}${rec(m)}</div>`;
-    return `<div class="item txt${m[2]=='Хит'?' hitc':''}" id="${ids[m[0]]}"><h3>${nm}</h3>${tag(m)||'<span></span>'}<p>${m[1]}</p>${wt(m)}${pr(m)}${rec(m)}</div>`};
+    if(m[2]==='Хит'&&BIG[m[0]])return `<article class="feat${(featN++)%2?' alt':''}" id="${ids[m[0]]}"><img src="${BIG[m[0]]}" alt="${m[0]}" loading="lazy" width="800" height="600"><div class="ft">${tag(m)}<h3>${nm}</h3><p>${m[1]}</p>${wt(m)}${(pr(m)||rec(m))?`<div class="meta">${rec(m)}${pr(m)}</div>`:''}</div></article>`;
+    if(TH[m[0]])return `<div class="item${m[2]=='Хит'?' hitc':''}" id="${ids[m[0]]}"><img class="th" src="${TH[m[0]]}" alt="${m[0]}" loading="lazy" width="88" height="88"><h3>${nm}</h3>${tag(m)||'<span></span>'}<p>${m[1]}</p>${wt(m)}${(pr(m)||rec(m))?`<div class="meta">${rec(m)}${pr(m)}</div>`:''}</div>`;
+    return `<div class="item txt${m[2]=='Хит'?' hitc':''}" id="${ids[m[0]]}"><h3>${nm}</h3>${tag(m)||'<span></span>'}<p>${m[1]}</p>${wt(m)}${(pr(m)||rec(m))?`<div class="meta">${rec(m)}${pr(m)}</div>`:''}</div>`};
   let featN=0;
   const rank=m=>m[2]==='Хит'&&BIG[m[0]]?0:TH[m[0]]?1:2;
   const hasPr=false;
