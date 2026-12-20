@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
 /* VOICE occasion: вечер в ресторане
    IDEA каждая кухня — свой «вечер»: фон, свет и блюдо меняются как смена зала
@@ -250,35 +250,37 @@ html.intro-on .hero .dishes{opacity:0}
 .pen path{fill:none;stroke:#fff;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation-name:draw;animation-timing-function:linear;opacity:0;animation-fill-mode:both}@keyframes draw{0%{stroke-dashoffset:1;opacity:0}.1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 
-/* компактные карточки — точно по макету */
-#menu{--mgold:#d9b886;--mgold2:#c79f63}
-.chips{gap:8px;padding:10px 0}
-.chips button{padding:6px 14px;border-radius:999px;border:1px solid rgba(243,234,217,.14);background:#1a1614;font:600 13px Manrope,system-ui,sans-serif;letter-spacing:0;color:#efe6d6;opacity:1}
-.chips button:hover{border-color:var(--mgold2)}
-.grp{gap:14px;margin:22px 0 8px;font:700 15px 'Playfair Display',Georgia,serif;letter-spacing:.08em;background:linear-gradient(180deg,#e9cd9c,#b98a52);-webkit-background-clip:text;background-clip:text;color:transparent}
-.grp::after{background:linear-gradient(90deg,rgba(217,184,134,.55),transparent)}
-.list{row-gap:10px;column-gap:14px}
-.item{grid-template-columns:72px minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:2px 14px;padding:10px 12px 10px 10px;border-radius:12px;border:1px solid rgba(243,234,217,.09);background:#16120f;box-shadow:none}
-.item .th{grid-row:1/4;width:72px;height:72px;border-radius:9px;align-self:start}
-.item h3{font:700 18px/1.2 'Playfair Display',Georgia,serif;color:#f3ead9;align-self:center;margin-top:2px}
-.item p{grid-column:2/-1;font:400 12.5px/1.35 Manrope,system-ui,sans-serif;color:#b3aaa0;opacity:1;max-width:none}
-.item.txt{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px}
-.item.txt p,.item.txt .meta{grid-column:1/-1}
-.item.hitc{border-color:rgba(217,184,134,.7);box-shadow:inset 0 0 0 1px rgba(217,184,134,.12),0 0 24px -10px rgba(217,184,134,.35)}
-.hit{align-self:center;padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#ecd2a3,#d4ad74);color:#2a1d10;font:600 11.5px Manrope,system-ui,sans-serif}
-.hit.new{background:rgba(217,184,134,.06);border:1px solid rgba(217,184,134,.4);color:var(--mgold)}
-.meta{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
-.item .pr,.meta .pr{margin:0;font:700 14px 'Playfair Display',Georgia,serif;color:var(--mgold);white-space:nowrap}
-.meta .rec{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12px Manrope,system-ui,sans-serif;color:var(--mgold);opacity:1}
+/* меню — 1:1 по макету */
+#menu{--mgold:#d6bf9c;--mline:#c9a978}
+.chips{gap:9.5px;padding:18.5px 0 0;margin:0;height:auto;background:linear-gradient(#0b0a08 85%,transparent)}
+.chips button{box-sizing:border-box;height:27px;flex:0 0 auto;padding:0 13.5px;border-radius:999px;border:1px solid #2a2622;background:#1d1916;font:500 12px/1 Inter,Manrope,system-ui,sans-serif;letter-spacing:0;color:#fff6ec;opacity:1;white-space:nowrap}
+.chips button.on{border-color:var(--mline);color:#fff6ec}
+.grp{display:flex;align-items:center;gap:16px;height:24px;margin:20.5px 0 2px;font:700 15px/1 'Playfair Display',Georgia,serif;letter-spacing:.12em;color:#dbbf97;background:none;-webkit-text-fill-color:#dbbf97}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,169,120,0) 0%,rgba(201,169,120,.35) 15%,#bca586 55%,rgba(201,169,120,.25) 85%,rgba(201,169,120,0) 100%)}
+.list{row-gap:8px;column-gap:14px}.list>.item{margin:0}
+.item{position:relative;display:grid;grid-template-columns:64.5px minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:0;min-height:82px;padding:9px;border-radius:8px;border:1px solid #2b2622;background:#181410;box-shadow:none;align-items:start}
+.item .th{grid-row:1/4;width:64.5px;height:64.5px;border-radius:6px;align-self:start}
+.item h3{grid-column:2;margin:1px 0 0;font:700 17px/1.2 'Playfair Display',Georgia,serif;color:#fffcf3;letter-spacing:0}
+.item>.hit,.item>span:empty{grid-column:3;grid-row:1;margin-top:2px}
+.item.hitc{padding-bottom:12px}.item.hitc .meta{margin-top:9px}
+.item p{grid-column:2/-1;margin:5px 0 0;font:400 11px/1.38 Inter,Manrope,system-ui,sans-serif;color:#bfb8b0;opacity:1;max-width:none;letter-spacing:0}
+.item.txt{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px}
+.item.txt p,.item.txt .meta,.item.txt .wt{grid-column:1/-1}
+.item.hitc{border-color:#b89c72;background:#1a1613;box-shadow:none}
+.hit{box-sizing:border-box;display:inline-flex;align-items:center;height:19.5px;padding:0 9.5px;border-radius:999px;background:#d8b079;border:0;color:#2a1c0e;font:500 10.5px/1 Inter,Manrope,system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
+.hit.new{background:#2e2219;border:1px solid #574330;color:#e6cdb2;font-size:9.5px;font-weight:500}
+.meta{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.meta .pr,.item .pr{order:0;margin:0;font:600 12px/1 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;color:var(--mgold);white-space:nowrap}
+.meta .rec{order:-1;margin:0;padding:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 11px/1 Inter,Manrope,system-ui,sans-serif;color:#d9ae80;opacity:1;background:none;border:0}
 .meta .rec b{font-weight:600}
-.item .wt{grid-column:2/-1;font-size:11px;color:#8d857c}
-.feat{border-radius:16px;border:1px solid rgba(217,184,134,.6);background:#16120f}
-.feat.alt{padding:16px}
+.meta:not(:has(.rec)){justify-content:flex-start}
+.item .wt{grid-column:2/-1;font:400 10px Inter,sans-serif;color:#8d857c}
+.feat{border-radius:12px;border:1px solid #b89c72;background:#1a1613}
 .feat h3{font-family:'Playfair Display',Georgia,serif}
 .feat .meta{margin-top:12px}
-.feat .meta .pr{font-size:22px}
-@media (max-width:760px){.item{grid-template-columns:72px minmax(0,1fr) auto;padding:10px 12px 10px 10px;gap:2px 12px}.item .th{width:72px;height:72px}.item h3{font-size:17.5px}.feat,.feat.alt{padding:12px}.feat h3{font-size:24px}}
-@media (min-width:761px){.item{grid-template-columns:88px minmax(0,1fr) auto;padding:12px 14px 12px 12px}.item .th{width:88px;height:88px}.item h3{font-size:20px}.item p{font-size:13.5px}}
+.feat .meta .pr{font-size:20px}
+@media (max-width:760px){.chips{margin-right:calc(-1 * max(5vw,16px));padding-right:max(5vw,16px)}}
+@media (min-width:761px){.item{grid-template-columns:80px minmax(0,1fr) auto;padding:11px;min-height:102px}.item .th{width:80px;height:80px}.item h3{font-size:20px}.item p{font-size:13px}.meta .pr{font-size:14px}.meta .rec{font-size:12.5px}.hit{height:22px;font-size:11px;padding:0 11px}}
 </style>
 
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(n&&n.type==='back_forward'))document.documentElement.classList.add('intro-on')})()</script>
@@ -445,7 +447,7 @@ const EXTRA={
   ['Салаты',[['Цезарь','Сочный, свежий, с фирменной заправкой.',''],['Салат с бурратой','Буррата, томаты, базилик и оливковое масло.',''],['Тёплый салат со стейком','Тёплые кусочки стейка, овощи и фирменная заправка.',''],['Мясной салат','Сочное мясо, зелень и сливочная заправка.','']]],
   ['Паста',[['Фетучини с курицей','Паста, куриное филе и сливочный соус.',''],['Паста болоньезе','Классика с мясным соусом.',''],['Паста карбонара','Сливочная классика.','']]],
   ['Пицца и бургеры',[['Пицца «Шоми Душанбе»','Фирменная пицца из печи.','Хит'],['Пицца пепперони','Тягучий сыр и пепперони.',''],['Бургер','Сочная котлета, овощи, сыр и фирменный соус.','']]],
-  ['Десерты',[['Чизкейк','Нежный сливочный крем на песочной основе.',''],['Турецкие десерты','Кюнефе и пахлава — восточная сладость.','Хит'],['Красный бархат','Бархатный бисквит и сливочный крем-чиз.','Новинка'],['Шоколадный торт','Шоколадный бисквит со слоями нежного крема.','Новинка'],['Ягодный торт','Воздушный крем и ягодная прослойка.','Новинка'],['Тирамису','Кофейная пропитка и крем маскарпоне.','Новинка'],['Десерт в стаканчике','Нежный крем и хрустящая крошка.','Новинка'],['Десерт с Oreo','Ягодный слой, крем и печенье Oreo.','Новинка']]],
+  ['Десерты',[['Чизкейк','Нежный сливочный крем с ванилью',''],['Турецкие десерты','Хрустящее кюнефе и медовая пахлава с фисташкой','Хит'],['Красный бархат','Бархатный бисквит и крем-чиз','Новинка'],['Шоколадный торт','Насыщенный ганаш из тёмного шоколада','Новинка'],['Ягодный торт','Воздушный крем и свежие лесные ягоды','Новинка'],['Тирамису','Кофейная пропитка и мусс маскарпоне','Новинка'],['Десерт в стаканчике','Нежный крем и хрустящая крошка.','Новинка'],['Десерт с Oreo','Ягодный слой, крем и печенье Oreo.','Новинка']]],
   ['Напитки',[['Oreo-шейк','Сладкий и кремовый.',''],['Мохито','Мята, лайм и лёд.',''],['Домашние лимонады','Сезонные, из свежих фруктов.',''],['Авторские коктейли','От нашего бармена.',''],['Фруктовый чай','Ароматный, в чайнике.','']]]],
  national:[['Горячее',[['Метровый шашлык','Легендарный шашлык длиной в метр — на большую компанию.','Хит'],['Шашлычное ассорти','Нежное мясо и ароматные специи на мангале.',''],['Рулька из баранины','Сочная, ароматная, с насыщенным вкусом.',''],['Бараньи семечки с чипсами','Нежное мясо и хрустящие картофельные чипсы.',''],['Баранина с овощами в фольге','Запечённая, с овощами и ароматом специй.',''],['Форель на мангале','Целая рыба на углях.',''],['Жареные говяжьи хвосты','По фирменному рецепту.',''],['Хавас в сливочном соусе','Одно из самых любимых блюд гостей.',''],['Тушёнка из говядины','Из отборного мяса, сытно и по-домашнему.',''],['Курица табака','Хрустящая корочка, сочное мясо.',''],['Жареный лагман','Вкус Центральной Азии.',''],['Бейти с картофелем фри','Фарш в лаваше под томатным соусом.',''],['Арабские ночи в кувшине','Нежное мясо и овощи в кувшине.','']]],
   ['На компанию',[['Ассорти «Трапеза»','Ассорти традиционных закусок.',''],['Ассорти «Турецкое»','Для компании из 2–3 персон.','']]],
