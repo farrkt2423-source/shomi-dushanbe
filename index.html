@@ -313,6 +313,24 @@ html.intro-on .hero .dishes{opacity:0}
   .htab[aria-selected=true]::after{left:2px;right:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#c9945e,#ecc995,#c9945e)}
   .hero::after{display:none}
 }
+
+/* единая навигация меню */
+.mnav{position:sticky;top:0;z-index:80;margin:22px calc(-1*max(5vw,16px)) 6px;padding:0 max(5vw,16px);background:#0d0b0a;border-bottom:1px solid rgba(243,234,217,.08);box-shadow:0 10px 18px -12px rgba(0,0,0,.9)}
+.mnav .tabs{margin:0;padding:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0;overflow:visible;flex-wrap:nowrap;width:100%;border-bottom:1px solid rgba(243,234,217,.06)}
+.mnav .tab{position:relative;flex:none;padding:13px 0 11px;border:0;border-radius:0;background:none;box-shadow:none;font:600 clamp(10px,2.75vw,15px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.05em;text-transform:uppercase;color:#d8b47e;opacity:.55;white-space:nowrap;overflow:visible;text-overflow:clip;transition:opacity .2s}
+.mnav .tab[aria-selected=true]{opacity:1;color:#ecc995;border:0;box-shadow:none}
+.mnav .tab[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#c9945e,#ecc995,#c9945e)}
+.chipwrap{position:relative;margin:0 calc(-1*max(5vw,16px));}
+.chipwrap::after,.chipwrap::before{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;z-index:2;transition:opacity .25s}
+.chipwrap::after{right:0;background:linear-gradient(90deg,rgba(13,11,10,0),#0d0b0a 85%)}
+.chipwrap::before{left:0;width:28px;background:linear-gradient(270deg,rgba(13,11,10,0),#0d0b0a 85%);opacity:0}
+.chipwrap.sl::before{opacity:1}
+.chipwrap.end::after{opacity:0}
+.mnav .chips{position:static;top:auto;z-index:auto;margin:0;padding:10px max(5vw,16px);border:0;background:none;-webkit-mask-image:none;mask-image:none;overflow-x:auto;scroll-snap-type:none;scroll-padding-inline:max(5vw,16px)}
+.mnav .chips::after{content:"";flex:0 0 24px}
+.mnav .chips button{flex:0 0 auto;max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap}
+.grp,.item,.feat,#list{scroll-margin-top:calc(var(--navh,110px) + 14px)}
+@media (min-width:761px){.mnav{margin:22px 0 6px;padding:0}.mnav .tabs{display:flex;gap:34px;justify-content:flex-start}.chipwrap{margin:0}.mnav .chips{padding:10px 0}}
 </style>
 
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(n&&n.type==='back_forward'))document.documentElement.classList.add('intro-on')})()</script>
@@ -343,12 +361,14 @@ html.intro-on .hero .dishes{opacity:0}
 
 <section class="menu" id="menu">
   <div class="mwrap">
-    <div class="tabs" role="tablist" id="tabs" aria-label="Кухни"></div>
     <div class="mban" id="mban">
       <div class="mb-txt"><div class="eyebrow" id="mkick"></div><h2 id="mtitle"></h2><p class="msub" id="msub"></p><p class="mnote">Новое меню «Осень–Зима 2026». Цены уточняйте при бронировании.</p></div>
       <div class="mb-img"><img id="mimg" alt=""></div>
     </div>
-    <div class="chips" id="chips"></div>
+    <div class="mnav" id="mnav">
+      <div class="tabs" role="tablist" id="tabs" aria-label="Кухни"></div>
+      <div class="chipwrap"><div class="chips" id="chips"></div></div>
+    </div>
     <div class="list" id="list"></div>
   </div>
   <p class="note" id="mnote" hidden>Блюда из прошлого меню — уточним, остались ли они в новом.</p>
@@ -542,7 +562,7 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
 htabs.addEventListener('click',e=>{const b=e.target.closest('.htab');if(!b)return;show(+b.dataset.i);b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.getElementById('g-'+b.dataset.g).scrollIntoView({behavior:'smooth'})});
 (function(){const ch=$('#chips');let raf=0,last=-1;
-  const spy=()=>{raf=0;const gs=[...document.querySelectorAll('#list .grp')];if(!gs.length)return;const lim=ch.getBoundingClientRect().bottom+24;let i=0;gs.forEach((g,j)=>{if(g.getBoundingClientRect().top<=lim)i=j});
+  const spy=()=>{raf=0;const gs=[...document.querySelectorAll('#list .grp')];if(!gs.length)return;const lim=document.getElementById('mnav').getBoundingClientRect().bottom+24;let i=0;gs.forEach((g,j)=>{if(g.getBoundingClientRect().top<=lim)i=j});
     const bs=ch.querySelectorAll('button');if(!bs.length)return;bs.forEach((b,j)=>b.classList.toggle('on',j===i));
     if(i!==last){last=i;const b=bs[i];if(b)ch.scrollTo({left:Math.max(0,b.offsetLeft-parseFloat(getComputedStyle(ch).paddingLeft)),behavior:'smooth'})}};
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(spy)},{passive:true});
@@ -572,6 +592,14 @@ function day(i){days.querySelectorAll('button').forEach((b,j)=>b.setAttribute('a
 days.addEventListener('click',e=>{const b=e.target.closest('button');if(b)day(+b.dataset.i)});
 const wd=new Date().getDay();day(wd>=1&&wd<=5?wd-1:0);
 }
+
+(function(){const nav=document.getElementById('mnav'),ch=document.getElementById('chips'),w=ch.parentElement;
+  const setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');
+  const edge=()=>{w.classList.toggle('sl',ch.scrollLeft>4);w.classList.toggle('end',ch.scrollLeft+ch.clientWidth>=ch.scrollWidth-4)};
+  new ResizeObserver(setH).observe(nav);setH();ch.addEventListener('scroll',edge,{passive:true});new MutationObserver(()=>{ch.scrollLeft=0;edge()}).observe(ch,{childList:true});addEventListener('resize',edge);edge();
+  // при смене кухни — вернуть к началу меню
+  document.getElementById('tabs').addEventListener('click',()=>{const m=document.getElementById('mnav');if(m.getBoundingClientRect().top<=1)requestAnimationFrame(()=>document.getElementById('list').scrollIntoView({block:'start'}))});
+})();
 </script>
 
 </html>
