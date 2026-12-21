@@ -563,14 +563,15 @@ function show(i){
   const ds=t=>String(t||'').trim().replace(/\.$/,'').replace(/(\S)-(\S)/g,'$1\u2011$2');
   const meta=m=>{const r=rec(m),q=pr(m);return (r||q)?`<div class="meta">${r||'<span></span>'}${q}</div>`:''};
   const card=(m,g)=>{const nm=dn(m[0],g),t=tag(m),hit=t.indexOf('>Хит<')>0;
-    if(hit&&BIG[m[0]]&&k.id!=='euro'&&!/^(Горячее|Салаты|Закуски)$/.test(g))return `<article class="feat hitc" id="${ids[m[0]]}"><img src="${BIG[m[0]]}" alt="${m[0]}" loading="lazy" width="800" height="600"><div class="ft">${t}<h3>${nm}</h3><p>${ds(m[1])}</p>${wt(m)}${meta(m)}</div></article>`;
+    if(hit&&BIG[m[0]]&&k.id!=='euro'&&(!/^(Горячее|Салаты|Закуски)$/.test(g)||MAIN.has(m[0])))return `<article class="feat hitc" id="${ids[m[0]]}"><img src="${BIG[m[0]]}" alt="${m[0]}" loading="lazy" width="800" height="600"><div class="ft">${t}<h3>${nm}</h3><p>${ds(m[1])}</p>${wt(m)}${meta(m)}</div></article>`;
     const ph=TH[m[0]]&&!(k.id==='euro'&&NOPH.has(m[0]))?`<img class="th" src="${TH[m[0]]}" alt="${m[0]}" loading="lazy" width="88" height="88">`:'';
     return `<div class="item${ph?'':' txt'}${hit?' hitc':''}${/^(Салаты|Закуски)$/.test(g)?' cmp':''}" id="${ids[m[0]]}">${ph}<div class="bd"><div class="hd"><h3>${nm}</h3>${t}</div><p>${ds(m[1])}</p>${wt(m)}${meta(m)}</div></div>`};
   let featN=0;
   const NOPH=new Set(k.id==='euro'?['Томагавк','Красный бархат','Шоколадный торт','Ягодный торт','Тирамису']:[]);
-  const rank=(m,gn)=>(k.id==='euro'||/^(Горячее|Салаты|Закуски)$/.test(gn))?((m[2]==='Хит'?0:2)+(TH[m[0]]&&!NOPH.has(m[0])?0:1)):(m[2]==='Хит'&&BIG[m[0]]?0:TH[m[0]]?1:2);
+  const MAIN=new Set(['Баранья лопатка','Метровый шашлык','Хачапури','Стейк с иликом']);
+  const rank=(m,gn)=>(k.id==='euro'||/^(Горячее|Салаты|Закуски)$/.test(gn))?(MAIN.has(m[0])?(BIG[m[0]]&&k.id!=='euro'?-6:-4):0)+((m[2]==='Хит'?0:2)+(TH[m[0]]&&!NOPH.has(m[0])?0:1)):(m[2]==='Хит'&&BIG[m[0]]?0:TH[m[0]]?1:2);
   const hasPr=false;
-  $('#list').innerHTML=(hasPr?'<p class="pnote">Цены в сомони</p>':'')+k.menu.map((g,gi)=>(newLeft=1,hitLeft=1,`<h4 class="grp" id="g-${gi}">${g[0]}</h4>`)+g[1].map((m,j)=>[m,j]).sort((a,b)=>rank(a[0],g[0])-rank(b[0],g[0])||a[1]-b[1]).map(([m])=>card(m,g[0])).join('')).join('');
+  $('#list').innerHTML=(hasPr?'<p class="pnote">Цены в сомони</p>':'')+k.menu.map((g,gi)=>(newLeft=1,hitLeft=g[0]==='Горячее'?2:1,`<h4 class="grp" id="g-${gi}">${g[0]}</h4>`)+g[1].map((m,j)=>[m,j]).sort((a,b)=>rank(a[0],g[0])-rank(b[0],g[0])||a[1]-b[1]).map(([m])=>card(m,g[0])).join('')).join('');
 }
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.rec');if(!b)return;const t=document.getElementById(b.dataset.to);if(!t)return;t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');t.offsetWidth;t.classList.add('flash')});
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;show(+b.dataset.i);b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});
