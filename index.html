@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Шоми Душанбе</title>
-<meta name="claude:search" content="Прототип первого экрана сайта ресторана с переключателем кухонь: европейская, национальная, грузинская и японская. При выборе кухни меняются цвет фона, акцент кнопок, заголовок и главное блюдо, а ниже открывается меню хитов этой кухни. Тёмная тема, заголовок с засечками, блюдо крупно справа с дымом и искрами.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -357,6 +356,10 @@ html.intro-on .hero .dishes{opacity:0}
 .item.soup>.pr{grid-column:3;grid-row:1;justify-self:end;align-self:center;margin:0 0 0 6px;font:600 14px/1 Inter,Manrope,system-ui,sans-serif;color:#e6c793;white-space:nowrap}
 .item.soup .hit{height:20px;padding:0 8px;font-size:10px}
 @media (min-width:761px){.item.soup{grid-template-columns:72px minmax(0,1fr) auto}.item.soup .th{width:72px;height:72px}.item.soup h3{font-size:18px}.item.soup p{font-size:13px}}
+
+/* iOS safe-area снизу */
+.foot{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.menu{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </style>
 
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(n&&n.type==='back_forward'))document.documentElement.classList.add('intro-on')})()</script>
@@ -397,7 +400,6 @@ html.intro-on .hero .dishes{opacity:0}
     </div>
     <div class="list" id="list"></div>
   </div>
-  <p class="note" id="mnote" hidden>Блюда из прошлого меню — уточним, остались ли они в новом.</p>
 </section>
 
 <section class="sec" id="atmos">
