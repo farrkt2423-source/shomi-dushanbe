@@ -414,6 +414,20 @@ body.has-cart .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .c-done pre{white-space:pre-wrap;text-align:left;font:400 13px/1.5 Inter,sans-serif;color:#cfc6bc;background:#0f0c0a;border:1px solid rgba(243,234,217,.08);border-radius:12px;padding:12px;margin:12px 0}
 .c-done .big-btn{margin-top:8px;display:flex;align-items:center;justify-content:center;text-decoration:none}
 body.lock{overflow:hidden}
+
+/* иконки категорий */
+.mnav .chips.cats{gap:8px;padding:10px max(5vw,16px) 12px}
+.mnav .chips.cats button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:74px;height:auto;min-height:84px;padding:8px 4px 9px;border-radius:16px;border:1px solid rgba(243,234,217,.08);background:#15110e;font:500 11px/1.15 Inter,Manrope,system-ui,sans-serif;color:#cfc4b6;white-space:nowrap;letter-spacing:0;transition:border-color .2s,background .2s,color .2s,transform .15s}
+.mnav .chips.cats button img{width:44px;height:44px;opacity:.82;transition:opacity .2s,transform .2s}
+.mnav .chips.cats button:active{transform:scale(.96)}
+.mnav .chips.cats button.on{border-color:rgba(212,168,106,.75);background:#1d1712;color:#f3dcb6;box-shadow:0 0 18px -6px rgba(212,168,106,.35)}
+.mnav .chips.cats button.on img{opacity:1;transform:scale(1.05)}
+.grp small{margin-left:8px;font:500 12px Inter,sans-serif;letter-spacing:0;color:rgba(216,180,126,.55);-webkit-text-fill-color:rgba(216,180,126,.55)}
+.cz{display:block;margin-top:2px;font:500 10.5px/1.2 Inter,Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8b7a64}
+.feat .cz{margin-top:4px}
+.item .cz+p{margin-top:3px}
+@media (min-width:761px){.mnav .chips.cats{padding:12px 0;justify-content:center}.mnav .chips.cats button{width:92px;min-height:96px;font-size:12.5px}.mnav .chips.cats button img{width:52px;height:52px}}
+.mnav .tabs[hidden]{display:none!important}
 </style>
 
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(n&&n.type==='back_forward'))document.documentElement.classList.add('intro-on')})()</script>
@@ -445,12 +459,12 @@ body.lock{overflow:hidden}
 <section class="menu" id="menu">
   <div class="mwrap">
     <div class="mban" id="mban">
-      <div class="mb-txt"><div class="eyebrow" id="mkick"></div><h2 id="mtitle"></h2><p class="msub" id="msub"></p><p class="mnote">Новое меню «Осень–Зима 2026»</p></div>
+      <div class="mb-txt"><div class="eyebrow" id="mkick">Четыре кухни · одно меню</div><h2 id="mtitle">Меню</h2><p class="msub" id="msub">Европейская, национальная, грузинская и японская кухня — выберите, что хочется</p><p class="mnote">Новое меню «Осень–Зима 2026»</p></div>
       <div class="mb-img"><img id="mimg" alt=""></div>
     </div>
     <div class="mnav" id="mnav">
-      <div class="tabs" role="tablist" id="tabs" aria-label="Кухни"></div>
-      <div class="chipwrap"><div class="chips" id="chips"></div></div>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Кухни" hidden></div>
+      <div class="chipwrap"><div class="chips cats" id="chips" role="tablist" aria-label="Категории"></div></div>
     </div>
     <div class="list" id="list"></div>
   </div>
@@ -633,12 +647,21 @@ function show(i){
   for(const [p,v] of Object.entries(k.th))root.style.setProperty(p,v);
   const ld=$('#lead');ld.classList.add('out');setTimeout(()=>{ld.innerHTML=`<span>${k.lead[0]}</span><i> · </i><span>${k.lead[1]}</span>`;ld.classList.remove('out')},ld.innerHTML?250:0);
   const fc=$('#fact');fc.classList.add('out');setTimeout(()=>{fc.innerHTML=`<b>${k.fact[0]}</b>${k.fact[1]}`;fc.classList.remove('out')},250);
-  $('#mtitle').textContent=k.tab+' кухня';$('#mkick').textContent=k.kicker;$('#msub').textContent=k.sub;
-  const im=$('#mimg');im.src=k.ban;im.alt=k.label[0];
-  ['#mban','#list'].forEach(q=>{const e=$(q);e.classList.remove('fade');e.offsetWidth;e.classList.add('fade')});
-  $('#chips').innerHTML=k.menu.length>1?k.menu.map((g,gi)=>`<button data-g="${gi}">${g[0]}</button>`).join(''):'';
-  const ids={};let n=0;k.menu.forEach(g=>g[1].forEach(m=>{ids[m[0]]=ids[m[0]]||'d'+(n++)}));
-  const grpOf={};k.menu.forEach(g=>g[1].forEach(m=>grpOf[m[0]]=g[0]));
+  if(!window.__mi){window.__mi=1;const im=$('#mimg');im.src=K[0].ban;im.alt='Меню Шоми Душанбе';renderMenu('all')}
+}
+
+const CATS=[['all','Все','all'],['soup','Супы','soup'],['salad','Салаты и закуски','salad'],['hot','Горячее','hot'],['grill','Мангал','grill'],['rolls','Роллы и суши','rolls'],['dessert','Десерты','dessert'],['drinks','Напитки','drinks']];
+const CLBL={soup:'Супы',salad:'Салаты',hot:'Горячее',grill:'Мангал',rolls:'Роллы',dessert:'Десерты',drinks:'Напитки',all:'Все'};
+const GRILL=new Set(['Томагавк','Стейк с иликом','Стейк T-Bone','Стейк Миньон','Баранья лопатка','Метровый шашлык','Бараньи рёбрышки','Баранья шея','Казы-кебаб','Люля-кебаб на лаваше','Говяжьи котлеты на мангале','Шашлычное ассорти','Форель на мангале','Люля-кебаб по-грузински','Ассорти «Трапеза»','Ассорти «Турецкое»']);
+const catOf=(g,n)=>GRILL.has(n)?'grill':g==='Супы'?'soup':/^(Салаты|Закуски)$/.test(g)?'salad':g==='Напитки'?'drinks':g==='Десерты'?'dessert':/роллы|^Суши$|^Сеты$/i.test(g)?'rolls':'hot';
+const CZ={euro:'Европейская',national:'Национальная',georgian:'Грузинская',japanese:'Японская'};
+const ALL=[];K.forEach((k,ki)=>k.menu.forEach(g=>g[1].forEach((m,j)=>ALL.push({m,k,ki,g:g[0],c:catOf(g[0],m[0]),o:ALL.length}))));
+const ids={};ALL.forEach((x,n)=>{ids[x.m[0]]=ids[x.m[0]]||'d'+n});
+$('#chips').innerHTML=CATS.map(([c,l,ic])=>`<button type="button" data-c="${c}" role="tab"><img src="icons/${ic}.webp" alt="" width="56" height="56"><span>${CLBL[c]}</span></button>`).join('');
+let curCat='';
+function renderMenu(cat){
+  if(cat===curCat)return;curCat=cat;
+  $('#chips').querySelectorAll('button').forEach(b=>{const on=b.dataset.c===cat;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   const RS={'Томаты с моцареллой и песто':'Томаты с моцареллой','Грибной крем-суп в хлебе':'Грибной крем-суп','Ассорти «Трапеза»':'«Трапеза»','Хачапури по-мегрельски':'Мегрельский хачапури'};
   const sd=n=>RS[n]||DN[n]||NM[n]||n;
   const rec=m=>REC[m[0]]&&ids[REC[m[0]]]?`<button class="rec" type="button" data-to="${ids[REC[m[0]]]}">Пара: ${sd(REC[m[0]])} →</button>`:'';
@@ -648,28 +671,30 @@ function show(i){
   const wt=m=>m[4]?`<span class="wt">${fw(m[4])}</span>`:'';
   const ds=t=>String(t||'').trim().replace(/\.$/,'').replace(/(\S)-(\S)/g,'$1\u2011$2');
   const meta=m=>{const r=rec(m),q=pr(m);return (r||q)?`<div class="meta">${r||'<span></span>'}${q}</div>`:''};
-  const card=(m,g)=>{const nm=dn(m[0],g),t=tag(m),hit=t.indexOf('>Хит<')>0;window.DISHES=window.DISHES||{};DISHES[ids[m[0]]]={n:nm,d:ds(m[1]),p:+(m[3]||PRICE[m[0]]||0),img:NOPH.has(m[0])?'':(k.id==='euro'?TH[m[0]]:(BIG[m[0]]||TH[m[0]]))||'',th:NOPH.has(m[0])?'':(TH[m[0]]||'')};
-    if(hit&&BIG[m[0]]&&k.id!=='euro'&&(k.id!=='japanese'||m[0]==='Сет «Шоми Душанбе»')&&(!/^(Горячее|Салаты|Закуски|Супы)$/.test(g)||MAIN.has(m[0])))return `<article class="feat hitc" id="${ids[m[0]]}"><img src="${BIG[m[0]]}" alt="${m[0]}" loading="lazy" width="800" height="600"><div class="ft">${t}<h3>${nm}</h3><p>${ds(m[1])}</p>${wt(m)}${meta(m)}</div></article>`;
-    const soup=g==='Супы';
-    const ph=soup&&!(TH[m[0]]&&!(k.id==='euro'&&NOPH.has(m[0])))?'<span class="th sph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 15h22a11 11 0 0 1-22 0Z"/><path d="M10 26h12"/><path d="M12 11c0-2 2-2 2-4M17 11c0-2 2-2 2-4"/></svg></span>':TH[m[0]]&&!(k.id==='euro'&&NOPH.has(m[0]))?`<img class="th" src="${TH[m[0]]}" alt="${m[0]}" loading="lazy" width="88" height="88">`:'';
-    return soup?`<div class="item soup${hit&&k.id!=='japanese'?' hitc':''}" id="${ids[m[0]]}">${ph}<div class="bd"><div class="hd"><h3>${nm}</h3>${t}</div><p>${ds(m[1])}</p></div>${pr(m)}</div>`:`<div class="item${ph?'':' txt'}${hit&&k.id!=='japanese'?' hitc':''}${/^(Салаты|Закуски)$/.test(g)||k.id==='japanese'?' cmp':''}" id="${ids[m[0]]}">${ph}<div class="bd"><div class="hd"><h3>${nm}</h3>${t}</div><p>${ds(m[1])}</p>${wt(m)}${meta(m)}</div></div>`};
-  let featN=0;
-  const NOPH=new Set(k.id==='euro'?['Томагавк']:[]);
-  const MAIN=new Set(['Баранья лопатка','Метровый шашлык','Хачапури','Стейк с иликом']);
-  const rank=(m,gn)=>(k.id==='euro'||/^(Горячее|Салаты|Закуски|Супы)$/.test(gn))?(MAIN.has(m[0])?(BIG[m[0]]&&k.id!=='euro'?-6:-4):0)+((m[2]==='Хит'?0:2)+(TH[m[0]]&&!NOPH.has(m[0])?0:1)):(m[2]==='Хит'&&BIG[m[0]]?0:TH[m[0]]?1:2);
-  const hasPr=false;
-  $('#list').innerHTML=(hasPr?'<p class="pnote">Цены в сомони</p>':'')+k.menu.map((g,gi)=>(newLeft=1,hitLeft=g[0]==='Горячее'?2:1,`<h4 class="grp" id="g-${gi}">${g[0]}</h4>`)+g[1].map((m,j)=>[m,j]).sort((a,b)=>rank(a[0],g[0])-rank(b[0],g[0])||a[1]-b[1]).map(([m])=>card(m,g[0])).join('')).join('');
+  const NOPH=new Set(['Томагавк']);
+  const FEAT=new Set(['Баранья лопатка','Сет «Шоми Душанбе»']);
+  const MAIN=new Set(['Баранья лопатка','Метровый шашлык','Хачапури','Стейк с иликом','Сет «Шоми Душанбе»','Турецкие десерты']);
+  const hasTh=x=>TH[x.m[0]]&&!NOPH.has(x.m[0]);
+  const card=x=>{const m=x.m,k=x.k,c=x.c,nm=dn(m[0],x.g),t=tag(m),hit=t.indexOf('>Хит<')>0,cz=`<span class="cz">${CZ[k.id]}</span>`;
+    window.DISHES=window.DISHES||{};DISHES[ids[m[0]]]={n:nm,d:ds(m[1]),p:+(m[3]||PRICE[m[0]]||0),img:NOPH.has(m[0])?'':(k.id==='euro'?TH[m[0]]:(BIG[m[0]]||TH[m[0]]))||'',th:NOPH.has(m[0])?'':(TH[m[0]]||'')};
+    if(hit&&BIG[m[0]]&&FEAT.has(m[0]))return `<article class="feat hitc" id="${ids[m[0]]}"><img src="${BIG[m[0]]}" alt="${m[0]}" loading="lazy" width="800" height="600"><div class="ft">${t}<h3>${nm}</h3>${cz}<p>${ds(m[1])}</p>${wt(m)}${meta(m)}</div></article>`;
+    if(c==='soup'){const ph=hasTh(x)?`<img class="th" src="${TH[m[0]]}" alt="${m[0]}" loading="lazy" width="88" height="88">`:'<span class="th sph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 15h22a11 11 0 0 1-22 0Z"/><path d="M10 26h12"/><path d="M12 11c0-2 2-2 2-4M17 11c0-2 2-2 2-4"/></svg></span>';
+      return `<div class="item soup${hit?' hitc':''}" id="${ids[m[0]]}">${ph}<div class="bd"><div class="hd"><h3>${nm}</h3>${t}</div>${cz}<p>${ds(m[1])}</p></div>${pr(m)}</div>`}
+    const ph=hasTh(x)?`<img class="th" src="${TH[m[0]]}" alt="${m[0]}" loading="lazy" width="88" height="88">`:'';
+    return `<div class="item${ph?'':' txt'}${hit?' hitc':''}${/^(salad|rolls)$/.test(c)?' cmp':''}" id="${ids[m[0]]}">${ph}<div class="bd"><div class="hd"><h3>${nm}</h3>${t}</div>${cz}<p>${ds(m[1])}</p>${wt(m)}${meta(m)}</div></div>`};
+  const rank=x=>(FEAT.has(x.m[0])&&BIG[x.m[0]]?-8:MAIN.has(x.m[0])?-6:0)+(x.m[2]==='Хит'?0:2)+(hasTh(x)?0:1);
+  const cats=(cat==='all'?CATS.slice(1).map(c=>c[0]):[cat]);
+  $('#list').innerHTML=cats.map(c=>{const xs=ALL.filter(x=>x.c===c).sort((a,b)=>rank(a)-rank(b)||a.ki-b.ki||a.o-b.o);if(!xs.length)return '';newLeft=1;hitLeft=/hot|grill/.test(c)?2:1;
+    return `<h4 class="grp" id="g-${c}">${CATS.find(z=>z[0]===c)[1]}<small>${xs.length}</small></h4>`+xs.map(card).join('')}).join('');
+  const l=$('#list');l.classList.remove('fade');l.offsetWidth;l.classList.add('fade');
 }
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;renderMenu(b.dataset.c);const ch=$('#chips');ch.scrollTo({left:b.offsetLeft-ch.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});
+  const nav=document.getElementById('mnav');if(nav.getBoundingClientRect().top<=2||true){const y=document.getElementById('list').getBoundingClientRect().top+scrollY-nav.offsetHeight-10;if(Math.abs(scrollY-y)>4&&nav.getBoundingClientRect().top<=2)scrollTo({top:y,behavior:'smooth'})}});
+
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.rec');if(!b)return;const t=document.getElementById(b.dataset.to);if(!t)return;t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');t.offsetWidth;t.classList.add('flash')});
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;show(+b.dataset.i);b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});
 htabs.addEventListener('click',e=>{const b=e.target.closest('.htab');if(!b)return;show(+b.dataset.i);b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.getElementById('g-'+b.dataset.g).scrollIntoView({behavior:'smooth'})});
-(function(){const ch=$('#chips');let raf=0,last=-1;
-  const spy=()=>{raf=0;const gs=[...document.querySelectorAll('#list .grp')];if(!gs.length)return;const lim=document.getElementById('mnav').getBoundingClientRect().bottom+24;let i=0;gs.forEach((g,j)=>{if(g.getBoundingClientRect().top<=lim)i=j});
-    const bs=ch.querySelectorAll('button');if(!bs.length)return;bs.forEach((b,j)=>b.classList.toggle('on',j===i));
-    if(i!==last){last=i;const b=bs[i];if(b)ch.scrollTo({left:Math.max(0,b.offsetLeft-parseFloat(getComputedStyle(ch).paddingLeft)),behavior:'smooth'})}};
-  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(spy)},{passive:true});
-  new MutationObserver(()=>{last=-1;spy()}).observe(ch,{childList:true});spy();})();
+
 let start=Math.max(0,K.findIndex(k=>k.id==='euro'));
 show(start);
 
