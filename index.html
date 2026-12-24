@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <meta name="theme-color" content="#030202" id="tcol">
 <script>try{if(localStorage.getItem('shomi_theme')==='light'){document.documentElement.dataset.theme='light';document.getElementById('tcol').content='#f5f2ea'}}catch(e){}</script>
 <style>
@@ -489,6 +489,45 @@ html[data-theme=light] .tgl::before{background:#fdfaf4;box-shadow:0 2px 5px rgba
 html.vt *:not(.tgl):not(.tgl *),html.vt .cl::before{transition:none!important}
 html.vt .fade{animation:none}
 html.th-fade body,html.th-fade .hero,html.th-fade .menu,html.th-fade .mnav,html.th-fade .item,html.th-fade .feat,html.th-fade .card,html.th-fade .chips button,html.th-fade h3,html.th-fade p{transition:background-color .6s ease,color .6s ease,border-color .6s ease!important}
+
+/* ===== первый экран по макету: линия под шапкой, строгие цифры и кнопки ===== */
+body{font-variant-numeric:lining-nums}
+.hero .side{font:500 13px/1.3 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#b99a72;text-shadow:none}
+.hero .side b{font:700 32px/1.1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:0;color:#e6c793;margin-bottom:4px}
+.hero .side.r b{color:#f3ead9}
+.hero .btn,.hero .bron{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:.02em;text-shadow:none;border-radius:8px;box-shadow:none}
+.hero .btn-accent{background:#d8b47e;color:#1c130b;border:1px solid #d8b47e}
+.hero .btn-ghost{background:transparent;color:#f3ead9;border:1px solid rgba(216,180,126,.6)}
+.hero .bron{background:transparent;color:#e6c793;border:1px solid rgba(216,180,126,.6)}
+html[data-theme=light] .hero .side{color:#8f6b45}
+html[data-theme=light] .hero .side b{color:#a8763a}
+html[data-theme=light] .hero .side.r b{color:#221715}
+html[data-theme=light] .hero .btn-accent{background:#221715;color:#dcb479;border-color:#c19a62;box-shadow:0 6px 14px -8px rgba(60,36,14,.6)}
+html[data-theme=light] .hero .btn-ghost{color:#221715;border-color:#c19a62}
+html[data-theme=light] .hero .bron{color:#a8763a;border-color:#c19a62}
+@media (max-width:760px){
+  .hero{padding-left:20px;padding-right:20px}
+  .hero .nav{width:calc(100% + 40px);margin:0 -20px;padding:0 20px 12px;border-bottom:1px solid rgba(216,180,126,.2)}
+  html[data-theme=light] .hero .nav{border-color:#e7dad1}
+  .hero .bron{font-size:13.5px;padding:0 15px;height:36px;display:flex;align-items:center}
+  .navr .tgl{top:calc(50% - 6px)}
+  .hero h1{margin-top:24px;font:700 clamp(33px,9.75vw,44px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.005em;white-space:nowrap}
+  .hero h1 span{display:inline}
+  .hero h1 .goldtxt,.hero h1 .coptxt{background-image:linear-gradient(180deg,#f6e3c2,#d8b47e)}
+  html[data-theme=light] .hero h1 .goldtxt,html[data-theme=light] .hero h1 .coptxt{background:none;-webkit-text-fill-color:#3b2618;color:#3b2618;text-shadow:1px 1px 0 #e3cba6}
+  .hero .lead-h{margin-top:6px;font:400 clamp(10.5px,3.4vw,16px)/1.4 Inter,system-ui,sans-serif;white-space:nowrap}
+  .dishes{width:calc(100% + 40px)}
+  .hero .sides{gap:12px;padding-top:10px}
+  .hero .side{min-height:64px;padding:9px 6px 10px;gap:0;border-radius:8px;border:1px solid rgba(216,180,126,.2);background:rgba(243,234,217,.035);font-size:clamp(10.5px,2.9vw,12.5px);line-height:1.25}
+  html[data-theme=light] .hero .side{background:#fbf9f5;border-color:#ebe1d7}
+  .hero .side b{font-size:clamp(22px,6.1vw,26px);line-height:1.05;margin-bottom:4px}
+  .hero .side.l svg{display:none}
+  .hero .side.r svg{position:absolute;right:10px;top:15px;width:14px;height:14px;margin:0;color:#c19a62}
+  .hero .bottom{margin-top:14px}
+  .hero .ctas{gap:12px;grid-template-columns:1.08fr 1fr}
+  .hero .ctas .btn{height:44px;font-size:clamp(10px,3.2vw,13.5px);letter-spacing:0}
+}
+@media (max-width:350px){.hero .side.r svg{display:none}.hero .side{font-size:9.5px}}
 </style>
 
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(n&&n.type==='back_forward'))document.documentElement.classList.add('intro-on')})()</script>
