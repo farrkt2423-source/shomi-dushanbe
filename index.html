@@ -428,6 +428,9 @@ body.lock{overflow:hidden}
 .item .cz+p{margin-top:3px}
 @media (min-width:761px){.mnav .chips.cats{padding:12px 0;justify-content:center}.mnav .chips.cats button{width:92px;min-height:96px;font-size:12.5px}.mnav .chips.cats button img{width:52px;height:52px}}
 .mnav .tabs[hidden]{display:none!important}
+#htabs[hidden],#mban[hidden]{display:none!important}
+.menu .mnav{margin-top:0}
+.menu{padding-top:8px}
 </style>
 
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(n&&n.type==='back_forward'))document.documentElement.classList.add('intro-on')})()</script>
@@ -452,13 +455,13 @@ body.lock{overflow:hidden}
   <div class="bottom">
     <p class="tag">Мангал и гриль на углях • Банкеты до 40 гостей • Четыре кухни</p>
     <div class="ctas"><a class="btn btn-accent" href="tel:+992718181111">Забронировать стол</a><a class="btn btn-ghost" href="#menu">Смотреть меню</a></div>
-    <div class="htabs" role="tablist" id="htabs" aria-label="Кухни"></div>
+    <div class="htabs" role="tablist" id="htabs" aria-label="Кухни" hidden></div>
   </div>
 </section>
 
 <section class="menu" id="menu">
   <div class="mwrap">
-    <div class="mban" id="mban">
+    <div class="mban" id="mban" hidden>
       <div class="mb-txt"><div class="eyebrow" id="mkick">Четыре кухни · одно меню</div><h2 id="mtitle">Меню</h2><p class="msub" id="msub">Европейская, национальная, грузинская и японская кухня — выберите, что хочется</p><p class="mnote">Новое меню «Осень–Зима 2026»</p></div>
       <div class="mb-img"><img id="mimg" alt=""></div>
     </div>
