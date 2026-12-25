@@ -555,7 +555,9 @@ html[data-theme=light] .hero .bron{color:#a8763a;border-color:#c19a62}
 .more{grid-column:1/-1;width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid rgba(var(--gl),.32);background:none;color:var(--go);font:500 13.5px/1.3 Inter,system-ui,sans-serif;cursor:pointer}
 .more:active{background:var(--sf2)}
 .subs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.subs button{height:34px;padding:0 13px;border-radius:99px;border:1px solid rgba(var(--ink),.14);background:var(--sf);color:var(--tx);font:500 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+.subs button img{width:28px;height:28px;margin-left:-4px}.subs button{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px;border-radius:99px;border:1px solid rgba(var(--ink),.14);background:var(--sf);color:var(--tx);font:500 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+.item .th.ico{display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--in);border:1px solid rgba(var(--gl),.16)}.item .th.ico img{width:74%;height:74%;object-fit:contain;background:none;border-radius:0}
+html[data-theme=light] .th.ico img,html[data-theme=light] .subs img{filter:brightness(.6) saturate(1.35)}
 .d-w{margin-top:4px;font:400 13px Inter,system-ui,sans-serif;color:var(--mu2)}.d-w:empty{display:none}
 .d-v{display:flex;gap:8px;margin-top:16px}.d-v[hidden]{display:none}
 .d-v button{flex:1 1 0;min-width:0;padding:10px 6px;border-radius:12px;border:1px solid rgba(var(--ink),.14);background:var(--in);color:var(--tx);font-family:Inter,system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:center}
@@ -1006,6 +1008,8 @@ function show(i){
 
 const CATS=[['all','Всё меню','Все'],['salad','Салаты и закуски','Салаты'],['soup','Супы','Супы'],['hot','Горячее','Горячее'],['grill','Мангал и стейки','Мангал'],['fish','Рыба и морепродукты','Рыба'],['pizza','Пицца и бургеры','Пицца'],['rolls','Роллы и суши','Роллы'],['side','Гарниры и хлеб','Гарниры'],['dessert','Десерты и фрукты','Десерты'],['drinks','Напитки','Напитки'],['coffee','Чай и кофе','Чай, кофе']];
 const PAIR={a3:'a73',a7:'a42',a32:'b16',a39:'b49',a50:'a24',a62:'a116',a67:'a142',a72:'a24',a73:'a16',a74:'a3',a75:'a32',a78:'a120',a81:'a83',a83:'a86',a87:'a131',a95:'a131',a101:'a1',b2:'a19',b24:'a163',b29:'a24',b46:'a41'};
+const SUBI={'Салаты':'salad','Закуски':'cheese','Мясные блюда':'stew','Курица':'chicken','Грузинская кухня':'khinkali','Паста и лапша':'pasta','Шашлыки и мангал':'grill','Баранина':'lamb','Стейки':'steak','На компанию':'feast','Пицца':'pizza','Бургеры':'burger','Сеты':'rolls','Холодные роллы':'rolls','Запечённые роллы':'baked','Жареные роллы':'baked','Суши':'sushi','Гарниры':'side','Торты и десерты':'dessert','Мороженое и фрукты':'icecream','Лимонады':'drinks','Мохито и коктейли':'drinks','Милкшейки':'shake','Соки и вода':'drinks','Кофе':'coffee','Чай':'tea','Айс кофе':'coffee','Смузи':'shake'};
+const icoOf=m=>/рёбра/i.test(m.n)?'lamb':/Филе с яйцом|Куриное/.test(m.n)?'chicken':/Стейк|бон филе/.test(m.n)?'steak':SUBI[m.g]||m.c;
 const BYID={};M.forEach((m,o)=>{m.o=o;BYID[m.id]=m});window.DISHES=BYID;
 $('#chips').innerHTML=CATS.map(([c,,l])=>`<button type="button" data-c="${c}" role="tab"><img src="icons/${c}.webp" alt="" width="56" height="56"><span>${l}</span></button>`).join('');
 const nb=t=>String(t||'').replace(/(\S)-(\S)/g,'$1\u2011$2');
@@ -1018,7 +1022,7 @@ function card(m){
   const p=PAIR[m.id]&&BYID[PAIR[m.id]],rec=p?`<button class="rec" type="button" data-to="${p.id}">Пара: ${p.n} →</button>`:'',sz=sizes(m),wt=sz?`<span class="wt">${sz}</span>`:'';
   if(BIGC.has(m.id))return `<article class="feat hitc" id="${m.id}">${pic(m,1)}<div class="ft">${badge(m)}<h3>${nb(m.n)}</h3><p>${nb(m.d)}</p>${wt}<div class="meta">${rec||'<span></span>'}${priceOf(m)}</div></div></article>`;
   if(/^(drinks|coffee)$/.test(m.c)&&m.i)return `<div class="item tile" id="${m.id}">${pic(m)}<h3>${m.n.replace('Черносм','Черно\u00adсм')}</h3><div class="meta">${wt}${priceOf(m)}</div></div>`;
-  return `<div class="item${m.i?'':' txt'}${m.t==='h'?' hitc':''}" id="${m.id}">${m.i?pic(m):''}<div class="bd"><div class="hd"><h3>${nb(m.n)}</h3>${badge(m)}</div>${m.d?`<p>${nb(m.d)}</p>`:''}<div class="meta"><span class="ml">${wt}${rec}</span>${priceOf(m)}</div></div></div>`}
+  return `<div class="item${m.t==='h'?' hitc':''}" id="${m.id}">${m.i?pic(m):`<span class="th ico"><img src="icons/${icoOf(m)}.webp" alt="" loading="lazy"></span>`}<div class="bd"><div class="hd"><h3>${nb(m.n)}</h3>${badge(m)}</div>${m.d?`<p>${nb(m.d)}</p>`:''}<div class="meta"><span class="ml">${wt}${rec}</span>${priceOf(m)}</div></div></div>`}
 const rank=m=>(BIGC.has(m.id)?-8:0)+(m.t==='h'?-2:0)+(m.i?0:4)+(m.v.length?0:2);
 const sorted=c=>M.filter(m=>m.c===c).sort((a,b)=>rank(a)-rank(b)||a.o-b.o);
 const words=(n,a,b,c)=>{const x=n%100,y=n%10;return n+' '+(x>10&&x<20?c:y===1?a:y>1&&y<5?b:c)};
@@ -1030,7 +1034,7 @@ function renderMenu(cat){
   if(cat==='all')l.innerHTML=CATS.slice(1).map(([c,t])=>{const xs=sorted(c);let top=xs.slice(0,/drinks|coffee/.test(c)?4:4);
     return `<h4 class="grp" id="g-${c}">${t}<small>${xs.length}</small></h4>`+top.map(card).join('')+(xs.length>top.length?`<button class="more" type="button" data-more="${c}">${t}: показать ещё ${xs.length-top.length} →</button>`:'')}).join('');
   else{const xs=sorted(cat),gs=[...new Set(M.filter(m=>m.c===cat).sort((a,b)=>a.o-b.o).map(m=>m.g))].sort((a,b)=>(b==='Пицца')-(a==='Пицца')),t=CATS.find(z=>z[0]===cat)[1];
-    l.innerHTML=(gs.length>1?`<div class="subs">${gs.map((g,i)=>`<button type="button" data-sub="${i}">${g}</button>`).join('')}</div>`:'')+gs.map((g,i)=>{const ys=xs.filter(m=>m.g===g);return `<h4 class="grp" id="s-${i}">${g||t}<small>${ys.length}</small></h4>`+ys.map(card).join('')}).join('')}
+    l.innerHTML=(gs.length>1?`<div class="subs">${gs.map((g,i)=>`<button type="button" data-sub="${i}">${SUBI[g]?`<img src="icons/${SUBI[g]}.webp" alt="" width="28" height="28">`:''}${g}</button>`).join('')}</div>`:'')+gs.map((g,i)=>{const ys=xs.filter(m=>m.g===g);return `<h4 class="grp" id="s-${i}">${g||t}<small>${ys.length}</small></h4>`+ys.map(card).join('')}).join('')}
   l.classList.remove('fade');l.offsetWidth;l.classList.add('fade');
 }
 const navH=()=>document.getElementById('mnav').offsetHeight;
