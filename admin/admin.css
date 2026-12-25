@@ -206,3 +206,13 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
 
 .mid:has(.smp)>.demo{display:none}.full .demo{max-width:1120px;width:100%}
 @media (min-width:700px){.kp{justify-content:start;column-gap:clamp(28px,6vw,80px)}.cols{display:block;columns:2;column-gap:14px}.cols>.bx{break-inside:avoid;margin-bottom:14px}.cols{margin-bottom:-14px}}
+
+/* ===== гайд ===== */
+.vr2{display:flex;gap:6px;align-items:center;flex:none}.ib.q{border:1px solid var(--ln2);font-weight:600;font-size:17px;text-align:center}
+.calm{background:var(--pn);border-color:var(--ln2);color:var(--mu)}.calm svg{color:var(--go)}
+.gl1{display:grid;gap:10px}.gg{font:600 20px/1.2 Georgia,"Times New Roman",serif;margin:16px 0 2px}
+.gd{padding:0 16px;display:block}.gd>summary{min-height:54px;font-size:16px;font-weight:600;color:var(--tx);justify-content:space-between;list-style:none}.gd>summary::-webkit-details-marker{display:none}.gd>summary::after{content:"";width:9px;height:9px;border:solid var(--go);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 5px 0 12px;flex:none}.gd[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.gd .gb{padding:2px 0 18px}.gb{display:grid;gap:12px;max-width:68ch}.gb>.b{justify-self:start}.gb p{color:var(--tx)}.gb h3{font-size:15px;font-weight:600;color:var(--go);margin-top:6px}
+.gs{padding-left:22px;display:grid;gap:8px}.gs li::marker{color:var(--go);font-weight:600}.gs li{padding-left:4px}
+.gu{list-style:none;padding:0;display:grid;gap:11px}.gu b{display:block;font-weight:600}.gu span{color:var(--mu)}
+.gb .gw{padding:11px 14px;border-radius:12px;background:rgba(227,184,102,.1);border:1px solid rgba(227,184,102,.3);color:#ecd5a8}
