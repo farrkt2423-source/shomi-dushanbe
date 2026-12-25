@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <meta name="theme-color" content="#030202" id="tcol">
+<script>/* всегда открываем с первого экрана */try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}addEventListener('pageshow',e=>{if(!e.persisted)scrollTo(0,0)});addEventListener('load',()=>{if(document.documentElement.classList.contains('intro-on'))scrollTo(0,0)});</script>
 <script>try{if(localStorage.getItem('shomi_theme')==='light'){document.documentElement.dataset.theme='light';document.getElementById('tcol').content='#f5f2ea'}}catch(e){}</script>
 <style>
 /* VOICE occasion: вечер в ресторане
@@ -1061,7 +1062,7 @@ show(start);
   const load=Promise.all([...srcs].filter(Boolean).map(u=>{const im=new Image();im.decoding='async';im.src=u;return im.decode().catch(()=>{})}))
     .then(()=>document.fonts&&document.fonts.ready);
   const min=new Promise(r=>setTimeout(r,2750)),max=new Promise(r=>setTimeout(r,4500));
-  let gone=false;const finish=()=>{if(gone)return;gone=true;el.classList.add('done');root.classList.remove('intro-on');setTimeout(()=>el.remove(),750)};
+  let gone=false;const finish=()=>{if(gone)return;gone=true;scrollTo({top:0,behavior:'instant'});el.classList.add('done');root.classList.remove('intro-on');setTimeout(()=>el.remove(),750)};
   Promise.race([Promise.all([load,min]),max]).then(finish);
   el.addEventListener('click',finish);
 })();
