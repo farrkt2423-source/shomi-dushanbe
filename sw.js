@@ -1,5 +1,5 @@
 /* Меню открывается и при плохой связи: страница и данные сначала из сети, при обрыве из памяти; фото из памяти сразу */
-const V='shomi-1';
+const V='shomi-2';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url),base=new URL('./',self.location).pathname;if(r.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(base))return;const p=u.pathname.slice(base.length);if(p.startsWith('admin'))return;

@@ -1,49 +1,48 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-v="home">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://firestore.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Шоми Душанбе: меню, бронь стола, банкеты</title>
 <meta name="description" content="Ресторан «Шоми Душанбе». Стейки на углях, национальная, европейская, грузинская и японская кухня. Меню с ценами, бронь стола, банкеты.">
-<meta name="theme-color" content="#151312" id="tcol">
+<meta name="theme-color" content="#1d1a19" id="tcol">
 <link rel="icon" href="img/logo.webp" type="image/webp">
-<link rel="preload" as="image" href="cloth/hero-night.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/forum-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/golos-text-cyrillic-wght-normal.woff2" crossorigin>
-<script src="js/boot.js?v=1"></script>
-<link rel="stylesheet" href="css/site.css?v=1">
+<script src="js/boot.js?v=2"></script>
+<link rel="preload" as="script" href="content.js?v=3">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
-<div class="splash" aria-hidden="true"><img src="img/logo.webp" alt="" width="380" height="230"></div>
 
 <header class="top" id="top">
-  <button type="button" class="logo" data-go="home" aria-label="На главную"><img src="img/logo.webp" alt="Шоми Душанбе" width="380" height="230"></button>
+  <button type="button" class="logo" data-go="home" aria-label="На главную"><img src="img/logo-s.webp" alt="Шоми Душанбе" width="252" height="152"></button>
+  <p class="open" data-open></p>
   <nav class="tnav" aria-label="Разделы сайта"><button type="button" data-go="menu">Меню</button><button type="button" data-sec="atmos">Зал</button><button type="button" data-sec="events">Банкеты</button><button type="button" data-sec="contacts">Контакты</button></nav>
   <div class="tact">
     <span class="tbl" id="tbl" hidden></span>
     <button type="button" class="ic" id="tg" aria-label="Светлая тема" aria-pressed="false"><svg viewBox="0 0 24 24" class="sm"><mask id="mm"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17" cy="7" r="6.500" fill="#000"/></mask><circle class="disc" cx="12" cy="12" r="8" mask="url(#mm)"/><g class="rays"><path d="M12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.700 1.700M17.700 17.700l1.700 1.700M4.600 19.400l1.700-1.700M17.700 6.300l1.700-1.700"/></g></svg></button>
     <a class="ic call" data-tel href="tel:+992718181111" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M5 4h4l1.500 5-2.300 1.500a12 12 0 0 0 5.300 5.300L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.600 1.500A15.500 15.500 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4z"/></svg><span data-t="hero.call"></span></a>
-    <button type="button" class="btn sm bk" data-act="book">Забронировать</button>
-    <button type="button" class="btn sm gold cbtn" data-act="cart">Корзина <b data-cn hidden></b></button>
+    <button type="button" class="btn sm bk" data-act="book" data-t="hero.btn1">Забронировать стол</button>
+    <button type="button" class="btn sm cbtn" data-act="cart">Корзина <b data-cn hidden></b></button>
   </div>
 </header>
 
 <main id="home" class="view">
   <section class="hero" id="hero">
-    <div class="hpic" id="dishes"><img class="night" id="hN" alt="Стейк на углях" width="960" height="960"><img class="day" id="hD" alt="" width="960" height="960"><i class="coal" aria-hidden="true"></i></div>
+    <div class="hpic" id="dishes"><img class="night" id="hN" fetchpriority="high" src="cloth/hero-night.webp" alt="Стейк на углях" width="960" height="960"><img class="day" id="hD" alt="" width="960" height="960"><i class="coal" aria-hidden="true"></i></div>
     <div class="htx">
       <h1><span data-t="hero.t1">Shomi</span> <span data-t="hero.t2">Dushanbe</span></h1>
-      <p class="lead"><span data-t="hero.lead1"></span><i>. </i><span data-t="hero.lead2"></span></p>
-      <p class="open" id="open"></p>
-      <div class="hb"><button type="button" class="btn gold" data-go="menu" data-t="hero.btn2"></button><button type="button" class="btn" data-act="book" data-t="hero.btn1"></button></div>
+      <p class="lead"><span data-t="hero.lead1">Стейки на углях</span><i>. </i><span data-t="hero.lead2">Четыре кухни в сердце Душанбе</span></p>
+      <button type="button" class="btn gold wide hcta" data-go="menu" data-t="hero.btn2">Смотреть меню</button>
     </div>
+    <div class="rbh" id="secs"><nav class="rb" id="rb" aria-label="Разделы меню"><div class="rb-t" id="rbT"><span class="sk-c"></span><span class="sk-c"></span><span class="sk-c"></span><span class="sk-c"></span><span class="sk-c"></span></div></nav></div>
   </section>
   <div class="strip" id="strip"><b data-t="hero.fact1"></b><span data-t="hero.fact2"></span></div>
   <div id="again" class="wrap"></div>
-  <section class="sec" id="secs"><div class="wrap"><div class="hd"><h2>Меню</h2><p id="secn"></p></div><button type="button" class="find" data-act="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span>Найти блюдо</span></button><div class="med" id="med"></div></div></section>
   <section class="sec" id="promo" hidden><div class="wrap"><div class="hd"><h2 data-t="promoTitle"></h2></div><div id="plist"></div></div></section>
-  <section class="sec" id="hits"><div class="wrap"><div class="hd"><h2>С чего начать</h2><p>Блюда, которые отмечает сам ресторан</p></div><div id="hl"></div></div></section>
+  <section class="sec" id="hits"><div class="wrap"><div class="hd"><h2>С чего начать</h2><p>Блюда, которые отмечает сам ресторан</p></div><div id="hl"><div class="sk-f"></div><div class="sk-l"></div><div class="sk-l s"></div><div class="tls"><div><div class="sk-q"></div><div class="sk-l"></div></div><div><div class="sk-q"></div><div class="sk-l"></div></div></div></div></div></section>
   <div id="blocks">
     <section class="sec blk" id="atmos"><div class="wrap"><div class="hd"><h2 data-t="atmos.title"></h2><p data-t="atmos.lead"></p></div></div><div class="mos" id="gal"></div><div class="wrap"><p class="award"><b data-t="atmos.award"></b><span data-t="atmos.awardNote"></span></p></div></section>
     <section class="sec blk" id="lunch"><div class="wrap"><div class="hd"><h2 data-t="lunch.title"></h2><p data-t="lunch.kick"></p></div><div class="days" id="days" role="group" aria-label="День недели"></div><div class="lu"><ul id="lunchList"></ul><p class="lp"><b data-t="lunch.price"></b><span data-t="lunch.note"></span></p></div><p class="mut" data-t="lunch.lead"></p></div></section>
@@ -57,7 +56,7 @@
 </main>
 
 <main id="menu" class="view" hidden>
-  <div class="rail" id="rail"><div class="tr" id="tr" role="tablist" aria-label="Разделы меню"></div></div>
+  <div class="rail" id="rail"></div>
   <div class="mw"><aside class="mside" id="mside"></aside><div id="list"></div></div>
 </main>
 
@@ -74,18 +73,21 @@
   <button type="button" data-dock="cart" id="cartbar" aria-label="Корзина"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.200 12H6.200zM9 8V7a3 3 0 0 1 6 0v1"/></svg><b data-cn hidden></b><span id="ctx">Корзина</span></button>
 </nav>
 
+<p class="late" role="note">Меню загружается дольше обычного. Заказать и забронировать можно по телефону <a href="tel:+992718181111">+992 71 818 11 11</a></p>
+
 <div class="ov" id="ov" hidden></div>
-<section class="sh" id="s-sec" role="dialog" aria-modal="true" aria-label="Разделы меню" hidden><i class="grab"></i><div class="shb"><h2>Разделы</h2><div class="med" id="med2"></div></div></section>
+<section class="sh" id="s-sec" role="dialog" aria-modal="true" aria-label="Разделы меню" hidden><i class="grab"></i><div class="shb"><h2>Разделы</h2><p class="mut" id="secn"></p><button type="button" class="find" data-act="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span>Найти блюдо или продукт</span></button><div class="med" id="med2"></div></div></section>
 <section class="sh dish" id="s-dish" role="dialog" aria-modal="true" aria-labelledby="d-n" hidden><i class="grab"></i><button type="button" class="ic x" data-act="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="shb"><div id="d-img" class="dimg"></div><div class="dtx"><h2 id="d-n"></h2><p id="d-d"></p><p class="mut" id="d-w"></p><div id="d-v" class="vars" role="radiogroup" aria-label="Порция"></div><div id="d-pair"></div></div></div><div class="shf"><div class="qty" id="d-qty"><button type="button" data-q="-1" aria-label="Меньше">−</button><b id="d-q">1</b><button type="button" data-q="1" aria-label="Больше">+</button></div><button type="button" class="btn gold" id="d-add"></button></div></section>
 <section class="sh cart" id="s-cart" role="dialog" aria-modal="true" aria-label="Корзина" hidden><i class="grab"></i><button type="button" class="ic x" data-act="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="shb" id="c-body"></div><div class="shf" id="c-foot"></div></section>
 <section class="sh" id="s-book" role="dialog" aria-modal="true" aria-label="Бронь стола" hidden><i class="grab"></i><button type="button" class="ic x" data-act="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="shb" id="b-body"></div><div class="shf" id="b-foot"></div></section>
 <section class="sh full" id="s-gal" role="dialog" aria-modal="true" aria-label="Фото зала" hidden><button type="button" class="ic x" data-act="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="shb" id="g-body"></div></section>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:24px">Чтобы открыть меню, включите JavaScript в браузере или позвоните: +992 71 818 11 11.</p></noscript>
-<script src="config.js?v=3"></script>
-<script src="content.js?v=2"></script>
-<script src="js/data.js?v=1"></script>
-<script src="js/app.js?v=1"></script>
-<script src="js/order.js?v=1"></script>
+<script defer src="config.js?v=3"></script>
+<script defer src="content.js?v=3"></script>
+<script defer src="js/data.js?v=2"></script>
+<script defer src="js/ribbon.js?v=2"></script>
+<script defer src="js/app.js?v=2"></script>
+<script defer src="js/order.js?v=2"></script>
 </body>
 </html>

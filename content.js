@@ -3,7 +3,7 @@ window.CONTENT={
 v:1,
 hero:{"t1":"Shomi","t2":"Dushanbe","lead1":"Стейки на углях","lead2":"Четыре кухни в сердце Душанбе","fact1":"−15%","fact2":"стейки по пятницам","time1":"11:00–23:00","time2":"ежедневно","tag":"Мангал и гриль на углях • Банкеты до 40 гостей • Четыре кухни","btn1":"Забронировать стол","btn2":"Смотреть меню","call":"Позвонить","night":"cloth/hero-night.webp","day":"cloth/hero-day.webp"},
 phone:"+992 71 818 11 11",
-look:{"theme":"dark","move":true,"speed":26,"prev":4,"intro":true,"introText":"Стейки · Четыре кухни · Душанбе"},
+look:{"theme":"dark","move":true,"speed":26,"prev":6},
 order:[{"id":"atmos","on":true},{"id":"lunch","on":true},{"id":"newyear","on":true},{"id":"events","on":true},{"id":"kids","on":true},{"id":"delivery","on":true},{"id":"contacts","on":true}],
 promoTitle:"Акции",
 promos:[{"id":"p1","on":false,"badge":"−15%","t":"Стейки по пятницам","d":"Каждую пятницу скидка 15% на все стейки.","img":"dish/096-w.webp","from":"","to":"","days":[5],"btn":"Смотреть стейки","href":"menu:grill","pct":0,"scope":"g:grill/Стейки"}],
