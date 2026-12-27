@@ -21,6 +21,8 @@ const PH=(()=>{let db;const mem={},open=()=>db=db||new Promise((ok,no)=>{const r
   new MutationObserver(l=>l.forEach(m=>{if(m.type==='attributes')return m.target.dataset.ph&&load(m.target);m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches('img[data-ph]'))io.observe(n);n.querySelectorAll('img[data-ph]').forEach(i=>io.observe(i))}})})).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-ph']});
   return {set:(im,u)=>{u=okImg(u);if(im.dataset.u===u)return;im.dataset.u=u;if(u.startsWith('ph:')){im.src=BLANK;im.dataset.ph=u.slice(3)}else{im.removeAttribute('data-ph');im.src=u||BLANK}}}})();
 
+/* название на сайте одно, как на логотипе. Раньше опубликованная версия могла хранить старое латинское */
+const heroFix=r=>{const h=r&&r.hero;if(!h||h.v)return r;const o={...h,v:2};if(h.t1==='Shomi'&&h.t2==='Dushanbe'){o.t1='Шоми';o.t2='Душанбе'}if(h.btn1==='Забронировать стол')o.btn1='Забронировать';return {...r,hero:o}};
 let C,M=[],CATS=[],SUBI={},BYID={};
 /* время Душанбе (UTC+5): по нему включаются акции и день обеда */
 const dush=()=>{const d=new Date(Date.now()+18e6);return {iso:d.toISOString().slice(0,10),wd:d.getUTCDay()||7}};
