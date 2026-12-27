@@ -136,7 +136,7 @@ const box=(t,b,o='')=>`<section class="bx" ${o}>${t?`<h2>${t}</h2>`:''}${b}</sec
 
 /* ================= экраны ================= */
 const V={};
-const TABS=[['home','Обзор','home'],['money','Деньги','money'],['control','Контроль','shield'],['till','Касса','till'],['dishes','Блюда','dish'],['promos','Акции','promo'],['ribbon','Лента и разделы','rib'],['hero','Главный экран','hero'],['lunch','Бизнес-ланч','lunch'],['page','Блоки страницы','page'],['gal','Фото зала','gal'],['look','Оформление','look'],['hist','История и копии','hist'],['access','Вход и доступ','key'],['guide','Гайд','page']];
+const TABS=[['home','Обзор','home'],['money','Деньги','money'],['control','Контроль','shield'],['till','Касса','till'],['dishes','Блюда','dish'],['promos','Акции','promo'],['ribbon','Лента и разделы','rib'],['hero','Главный экран','hero'],['lunch','Бизнес-ланч','lunch'],['page','Блоки страницы','page'],['gal','Фото зала','gal'],['look','Оформление','look'],['qr','QR на столы','rib'],['hist','История и копии','hist'],['access','Вход и доступ','key'],['guide','Гайд','page']];
 const FL={noprice:['Без цены',m=>!m.v.length||m.v.every(x=>!(+x[1]>0))],nophoto:['Без фото',m=>!m.i],stop:['Сегодня нет',m=>m.stop],hide:['Скрытые',m=>m.hide],hit:['Хиты',m=>m.t==='h'],neu:['Новинки',m=>m.t==='n']};
 let Q={s:'',c:'',f:''},sel=null,ordM=false;
 const cnt=k=>D.items.filter(FL[k][1]).length;
@@ -207,7 +207,7 @@ function newPromo(){snap();const id='p'+Date.now().toString(36);D.promos.unshift
 /* --- лента и разделы --- */
 let oC=null;const ICONS=['all','salad','soup','hot','grill','steak','lamb','feast','stew','chicken','fish','sushi','rolls','baked','pizza','burger','pasta','khinkali','cheese','bread','side','dessert','icecream','shake','drinks','tea','coffee'];
 const icoB=(l,p)=>`<div class="ico"><span class="lb">${l}</span><button type="button" class="cir" data-a="ico" data-pp="${p}" aria-label="Сменить иконку: ${esc(l)}">${im(icon(get(p)))}</button></div>`;
-V.ribbon=()=>head('Лента и разделы','Круглые иконки в меню. Порядок здесь такой же, как на сайте.',`<button type="button" class="b gold" data-a="newcat">${ic('plus')}Раздел</button>`)
+V.ribbon=()=>head('Лента и разделы','Круглые иконки разделов. Порядок здесь такой же, как на сайте.',`<button type="button" class="b gold" data-a="newcat">${ic('plus')}Раздел</button>`)
  +`<div class="rbp">${[D.all,...D.cats.filter(c=>!c.hide)].map((c,i)=>`<span class="rbi"><i class="cir${i?'':' on'}">${im(icon(c.ico))}</i><small>${esc(c.l)}</small></span>`).join('')}</div>`
  +box('Первая кнопка',`<div class="cr">${icoB('Иконка','all.ico')}<div class="g2">${f('Под иконкой','all.l')}${f('Полное название','all.t')}</div></div>`)
  +D.cats.map((c,i)=>{const n=D.items.filter(m=>m.c===c.id).length,gs=groups(c.id);return `<section class="bx ac${oC===c.id?' op':''}${c.hide?' hid':''}"><div class="ah"><button type="button" class="cir" data-a="ico" data-pp="cats.${c.id}.ico" aria-label="Сменить иконку: ${esc(c.t)}">${im(icon(c.ico))}</button><button type="button" class="at" data-a="ctog" data-id="${c.id}" aria-expanded="${oC===c.id}"><span><b>${esc(c.t)}</b><i>${pl(n,'блюдо','блюда','блюд')}${c.hide?' · скрыт':n?'':' · пустой, на сайте не виден'}</i></span></button>${mv('cats',i,D.cats.length,{nodel:n>0})}</div>${oC===c.id?`<div class="ab"><div class="g2">${f('Под иконкой, коротко',`cats.${c.id}.l`)}${f('Заголовок в меню',`cats.${c.id}.t`)}</div>${sw('Показывать на сайте',`cats.${c.id}.hide`,{inv:1,re:1})}
@@ -220,7 +220,7 @@ function pickIco(cur,name,done){const own=[...new Set([...D.cats.map(c=>c.ico),.
 V.hero=()=>head('Главный экран','Первое, что видит гость.')
  +box('Название',`<div class="g2">${f('Первое слово','hero.t1')}${f('Второе слово','hero.t2')}</div><div class="g2">${f('Строка под названием, начало','hero.lead1')}${f('Продолжение','hero.lead2')}</div>`)
  +box('Главное фото',`<div class="g2">${phf('Тёмная тема','hero.night','hero')}${phf('Светлая тема','hero.day','hero')}</div>`)
- +box('Два блока под фото',`<div class="g2">${f('Слева крупно','hero.fact1')}${f('Слева мелко','hero.fact2')}${f('Часы работы','hero.time1')}${f('Под часами','hero.time2')}</div>${f('Строка внизу','hero.tag')}`)
+ +box('Выгода и часы работы',`<div class="g2">${f('Выгода крупно','hero.fact1')}${f('Выгода мелко','hero.fact2')}${f('Часы работы','hero.time1',{h:'Пиши так: 11:00–23:00. По ним сайт сам показывает «Открыто» и время для брони'})}${f('Дни работы','hero.time2')}</div>${f('Строка в самом низу страницы','hero.tag')}`)
  +box('Кнопки и телефон',`${f('Телефон для всех кнопок и корзины','phone',{t:'tel'})}<div class="g2">${f('Главная кнопка','hero.btn1')}${f('Вторая кнопка','hero.btn2')}${f('Кнопка в шапке','hero.call')}</div>`);
 
 /* --- бизнес-ланч --- */
@@ -242,11 +242,9 @@ V.gal=()=>head('Фото зала','Не ставь фото гостей без
  +`<div class="gl">${D.atmos.gal.map((g,i)=>`<div class="gi2${g.hide?' hid':''}"><button type="button" class="phb gal" data-a="photo" data-pp="atmos.gal.${i}.i" data-kind="gal" aria-label="Заменить фото">${im(g.i)}</button><input data-p="atmos.gal.${i}.c" data-k="text" value="${esc(g.c)}" placeholder="Подпись" aria-label="Подпись">${mv('atmos.gal',i,D.atmos.gal.length)}</div>`).join('')}</div>`;
 
 V.look=()=>head('Оформление','')
- +box('Заказы с сайта',`${sw('Гость может отправить заказ прямо в «Кассу»','look.orders')}<small>Включай, только если в ресторане кто-то смотрит в «Кассу». Пока выключено, гость собирает заказ и звонит, как сейчас.${DEMO?' Заработает после подключения Firebase.':''}</small>`)
- +box('Лента с иконками',`${sw('Лента едет сама','look.move')}<label class="f"><span>Скорость</span><input type="range" min="10" max="60" data-p="look.speed" data-k="num" value="${D.look.speed}"><small>Как только гость коснётся ленты, она остановится.</small></label>`)
- +box('Меню',f('Сколько блюд видно в разделе до кнопки «Показать ещё»','look.prev',{t:'sel',o:[2,3,4,5,6,8,10,12].map(x=>[x,x])}))
+ +box('Заказы с сайта',`${sw('Гость может отправить заказ и бронь прямо в «Кассу»','look.orders')}<small>Включай, только если в ресторане кто-то смотрит в «Кассу». Пока выключено, гость собирает заказ или бронь и звонит.${DEMO?' Заработает после подключения Firebase.':''}</small>`)
  +box('Тема для новых гостей',f('Открывать сайт','look.theme',{t:'sel',o:[['dark','В тёмной теме'],['light','В светлой теме']],h:'Гость всё равно может переключить сам, и сайт это запомнит.'}))
- +box('Заставка',`${sw('Показывать заставку с подписью','look.intro')}${f('Строка под подписью','look.introText')}`);
+ +box('Заставка',`${sw('Показывать логотип при первом входе','look.intro')}<small>Меньше двух секунд и только один раз за визит.</small>`);
 
 let hv=null;V.hist=()=>head('История и копии','Любую прошлую версию можно вернуть.')+box('Опубликованные версии',`<div id="hv">${hv?hv.length?`<ul class="hs">${hv.map((v,i)=>`<li><div><b>${new Date(v.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</b>${i?'':' <em>сейчас на сайте</em>'}<span>${esc(v.note||'')}</span></div><button type="button" class="b sm" data-a="rest" data-id="${esc(v.id)}">${i?'Вернуть':'Открыть'}</button></li>`).join('')}</ul>`:'<p class="em">Публикаций ещё не было.</p>':'<p class="em">Загружаю…</p>'}</div>`)
  +box('Копия файлом',`<p>Сохрани копию на телефон или компьютер. В файле все тексты, цены и настройки, свои фото остаются в базе.</p><div class="row wrap"><button type="button" class="b sm" data-a="exp">Скачать копию</button><label class="b sm file"><span>Загрузить копию</span><input type="file" accept="application/json,.json" id="imp"></label><button type="button" class="b sm" data-a="csv">Скачать цены таблицей</button></div>`)
@@ -260,7 +258,7 @@ let ad=null;V.access=()=>DEMO?head('Вход и доступ','')+box('Сейч�
 /* ================= каркас ================= */
 let ready=false,pvTheme='dark';
 const pvw=()=>{const i=$('#pvf');return i&&i.contentWindow};
-const ANCH={hero:'hero',promos:'promo',ribbon:'menu:all',dishes:'menu:all',lunch:'lunch',gal:'atmos',home:'hero'};
+const ANCH={hero:'hero',promos:'promo',ribbon:'menu:all',dishes:'menu:all',look:'hero',lunch:'lunch',gal:'atmos',home:'hero'};
 function pv(to){const w=pvw();if(!w||!ready)return;w.postMessage({k:'shomi',c:to?undefined:D,to,theme:pvTheme},location.origin)}
 addEventListener('message',e=>{if(e.origin===location.origin&&e.source===pvw()&&e.data&&e.data.k==='shomi-ready'){ready=true;pv();setTimeout(()=>pv(openD?'dish:'+openD.dataset.id:ANCH[view]||oB),250)}});
 const wide=()=>innerWidth>=1240;
@@ -268,7 +266,7 @@ function preview(on){const b=$('#pv');if(!b)return;document.body.classList.toggl
 function pvSize(){const b=$('#pv'),p=$('.ph',b),i=$('#pvf');if(!i)return;const pc=b.classList.contains('pc'),w=pc?1280:390,W=p.clientWidth,k=Math.min(1,W/w);i.style.width=w+'px';i.style.height=p.clientHeight/k+'px';i.style.transform=`scale(${k})`;i.style.marginLeft=Math.max(0,(W-w*k)/2)+'px'}
 addEventListener('resize',pvSize);
 function bar(){const n=diff().length,b=$('#bar');if(!b)return;b.classList.toggle('dirty',n>0);$('#bt').textContent=n?`${pl(n,'правка','правки','правок')} не ${DEMO?'сохранено':'опубликовано'}`:DEMO?'Всё сохранено':'На сайте всё свежее';$('#go').disabled=!n;$('#un').disabled=!U.length;$('#re').disabled=!R.length}
-const FULL=['money','control','till','guide'],TB=()=>role==='kassa'?TABS.filter(t=>['till','access','guide'].includes(t[0])):TABS,MT=()=>role==='kassa'?TB():[TABS[0],TABS[1],TABS[3],TABS[4],['more','Ещё','more']];
+const FULL=['money','control','till','guide','qr'],TB=()=>role==='kassa'?TABS.filter(t=>['till','access','guide'].includes(t[0])):TABS,MT=()=>role==='kassa'?TB():[TABS[0],TABS[1],TABS[3],TABS[4],['more','Ещё','more']];
 function shell(){document.body.classList.toggle('kas',role==='kassa');$('#app').innerHTML=`<aside class="side"><div class="lg"><img src="logo.webp" alt="Шоми Душанбе" width="380" height="230"></div><nav aria-label="Разделы админки">${TB().map(([k,t,i])=>`<button type="button" data-go="${k}">${ic(i)}<span>${t}</span></button>`).join('')}</nav></aside>
  <div class="mid"><div class="bar" id="bar"><span id="bt"></span><span class="bb"><button type="button" class="ib" id="un" aria-label="Отменить шаг">${ic('undo')}</button><button type="button" class="ib" id="re" aria-label="Вернуть шаг">${ic('redo')}</button><button type="button" class="b sm" id="see">${ic('eye')}<span>Как на сайте</span></button><button type="button" class="b gold" id="go">${DEMO?'Сохранить':'Опубликовать'}</button></span></div>${DEMO?'<div class="demo">Пробный режим: на сайт пока ничего не уходит, пароля ещё нет.</div>':''}<main id="main" tabindex="-1"></main></div>
  <aside id="pv" aria-label="Предпросмотр"><div class="pvh"><div class="seg"><button type="button" data-pv="m" class="on">Телефон</button><button type="button" data-pv="pc">Компьютер</button></div><button type="button" class="b sm" id="pvt">Светлая тема</button><button type="button" class="ib" id="pvx" aria-label="Закрыть предпросмотр">${ic('del')}</button></div><div class="ph"></div></aside>
@@ -277,6 +275,10 @@ function shell(){document.body.classList.toggle('kas',role==='kassa');$('#app').
  $('#pvt').onclick=e=>{pvTheme=pvTheme==='dark'?'light':'dark';e.currentTarget.textContent=pvTheme==='dark'?'Светлая тема':'Тёмная тема';const w=pvw();if(w)w.postMessage({k:'shomi',theme:pvTheme},location.origin)};
  $$('[data-pv]').forEach(b=>b.onclick=()=>{$('#pv').classList.toggle('pc',b.dataset.pv==='pc');$$('[data-pv]').forEach(x=>x.classList.toggle('on',x===b));pvSize()});
  if(wide()&&role!=='kassa')preview(true)}
+/* --- QR на столы --- */
+let qa=1,qb=20;const site=()=>new URL('../',location.href).href.split(/[?#]/)[0];
+const qsvg=u=>{const q=window.qrcode(0,'M');q.addData(u);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+2} ${y+2}h1v1h-1z`;return `<svg viewBox="0 0 ${n+4} ${n+4}" class="qs" shape-rendering="crispEdges"><path d="M0 0h${n+4}v${n+4}H0z" fill="#fff"/><path d="${d}" fill="#000"/></svg>`};
+V.qr=()=>head('QR на столы','Гость наводит камеру, открывается меню, а номер стола уже вписан.')+box('Какие столы',`<div class="g2 two"><label class="f"><span>С номера</span><input id="qa" inputmode="numeric" value="${qa}"></label><label class="f"><span>По номер</span><input id="qb" inputmode="numeric" value="${qb}"></label></div><div class="row wrap"><button type="button" class="b" data-a="qrs">Показать</button><button type="button" class="b gold" data-a="qrp">Печать</button></div><small>Адрес внутри кода: ${esc(site())}. Если сайт переедет на другой адрес, коды надо напечатать заново.</small>`)+`<div class="qrs">${Array.from({length:Math.max(0,Math.min(200,qb-qa+1))},(_,i)=>`<figure>${qsvg(site()+'?stol='+(qa+i))}<figcaption><b>Стол ${qa+i}</b>Меню и заказ</figcaption></figure>`).join('')}</div>`;
 /* --- гайд --- */
 const KG=['till','access','faq','guest'],gset=()=>window.GUIDE.filter(g=>role!=='kassa'||KG.includes(g.id));let gq='',gopen='start';
 const gbody=g=>g.b+(TB().some(t=>t[0]===g.id)?`<button type="button" class="b sm" data-go="${g.id}">Открыть «${g.t}»</button>`:'');
@@ -318,6 +320,7 @@ const A={
  gmv:b=>{const c=b.dataset.c,g=groups(c),i=+b.dataset.g,j=i+ +b.dataset.d;snap();[g[i],g[j]]=[g[j],g[i]];const xs=g.flatMap(n=>D.items.filter(m=>m.c===c&&(m.g||'')===n)),at=D.items.findIndex(m=>m.c===c);D.items=D.items.filter(m=>m.c!==c);D.items.splice(at,0,...xs);touch();redraw()},
  reset:async()=>{if(await ask('Отменить все правки?','Вернётся то, что сейчас опубликовано.','Отменить правки',1)){snap();D=copy(P);touch();redraw();toast('Правки отменены','Вернуть',()=>step(U,R))}},
  rest:async b=>{b.disabled=true;try{const c=await verJson(b.dataset.id);if(!good(c))throw new Error('Эта версия повреждена');snap();D=full(c);touch();redraw();toast('Версия открыта как черновик. Проверь и опубликуй','Не надо',()=>step(U,R))}catch(e){toast(e.message)}b.disabled=false},
+ qrs:()=>{const n=x=>Math.max(1,Math.min(999,parseInt($(x).value)||1));qa=n('#qa');qb=Math.max(qa,Math.min(qa+199,n('#qb')));redraw()},qrp:()=>{A.qrs();setTimeout(()=>print(),150)},
  exp:()=>file(`shomi-${dNow().iso}.json`,JSON.stringify(D),'application/json'),
  csv:()=>file(`shomi-prices-${dNow().iso}.csv`,'\ufeff'+[['Раздел','Подраздел','Блюдо','Порция','Цена'],...D.items.flatMap(m=>(m.v.length?m.v:[[m.w||'','']]).map(x=>[(cat(m.c)||{}).t,m.g,m.n,x[0]||m.w||'',x[1]]))].map(r=>r.map(x=>{x=String(x==null?'':x);if(/^[=+\-@]/.test(x))x="'"+x;return `"${x.replace(/"/g,'""')}"`}).join(';')).join('\r\n'),'text/csv'),
  fact:async()=>{if(await ask('Вернуть исходный сайт?','Все твои тексты, цены и фото заменятся исходными в черновике.','Вернуть',1)){snap();D=copy(DEF);touch();redraw();toast('Исходный сайт в черновике','Не надо',()=>step(U,R))}},

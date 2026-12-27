@@ -216,3 +216,8 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
 .gs{padding-left:22px;display:grid;gap:8px}.gs li::marker{color:var(--go);font-weight:600}.gs li{padding-left:4px}
 .gu{list-style:none;padding:0;display:grid;gap:11px}.gu b{display:block;font-weight:600}.gu span{color:var(--mu)}
 .gb .gw{padding:11px 14px;border-radius:12px;background:rgba(227,184,102,.1);border:1px solid rgba(227,184,102,.3);color:#ecd5a8}
+
+p.gw{padding:10px 14px;border-radius:10px;background:rgba(227,184,102,.1);color:#ecd5a8}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.qrs figure{margin:0;background:#fff;color:#000;border-radius:12px;padding:12px;text-align:center}.qs{width:100%;height:auto;stroke:none}.qrs b{display:block;font-size:20px}.qrs figcaption{font-size:13px}
+@media print{body{background:#fff}.side,.tabs,.bar,.demo,.vh,.bx,#pv,#toast{display:none!important}#app,.mid,main{display:block!important;padding:0!important;max-width:none!important}.qrs{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.qrs figure{border:1px dashed #bbb;border-radius:0;break-inside:avoid;padding:8mm 6mm}}
+main a:not(.b),dialog a:not(.b){color:var(--go)}

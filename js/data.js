@@ -1,0 +1,52 @@
+/* Данные: content.js, поверх него опубликованное из админки. Здесь же проверка всего, что пришло из базы */
+'use strict';
+/* ===== данные: content.js, поверх него то, что опубликовано в админке ===== */
+const FB=window.SHOMI_FB||{},LSC='shomi_content',PREVIEW=START.preview;
+// тексты из базы никогда не становятся разметкой, ссылки и картинки только разрешённых видов
+const tidy=v=>typeof v==='string'?v.replace(/[<>`]/g,'').replace(/"([^"]*)"/g,'«$1»').replace(/"/g,''):Array.isArray(v)?v.map(tidy):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([k])=>/^[^<>"'`]+$/.test(k)).map(([k,x])=>[k,tidy(x)])):v;
+const okImg=u=>/^(ph:[\w-]+|(dish|gal|cloth|icons)\/[\w-]+\.(webp|png|jpg))$/.test(u||'')?u:'';
+const okId=x=>/^[\w-]{1,40}$/.test(x||'');
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const src=u=>(u=okImg(u))?u.startsWith('ph:')?`src="${BLANK}" data-ph="${u.slice(3)}"`:`src="${u}"`:`src="${BLANK}"`;
+const ico=x=>/^ph:/.test(x||'')?x:`icons/${/^[\w-]+$/.test(x||'')?x:'all'}.webp`;
+
+/* загруженные через админку фото: сначала память браузера, потом база */
+const PH=(()=>{let db;const mem={},open=()=>db=db||new Promise((ok,no)=>{const r=indexedDB.open('shomi',1);r.onupgradeneeded=()=>['ph','ver'].forEach(n=>r.result.createObjectStore(n));r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  const st=(m,f)=>open().then(d=>new Promise((ok,no)=>{const q=f(d.transaction('ph',m).objectStore('ph'));q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
+  const get=id=>mem[id]=mem[id]||(async()=>{let u=await st('readonly',s=>s.get(id)).catch(()=>0);if(u)return u;if(!FB.pid)throw 0;
+    const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/photos/${id}?key=${FB.key}`);if(!r.ok){delete mem[id];throw r.status}
+    const f=(await r.json()).fields;u=`data:${/^image\/(webp|png|jpeg)$/.test(f.t.stringValue)?f.t.stringValue:'image/webp'};base64,${f.b.bytesValue}`;st('readwrite',s=>s.put(u,id)).catch(()=>{});return u})();
+  const load=im=>{const id=im.dataset.ph;if(!okId(id))return;get(id).then(u=>{if(im.dataset.ph===id){im.src=u;im.removeAttribute('data-ph')}}).catch(()=>{delete mem[id]})};
+  const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:'700px'});
+  new MutationObserver(l=>l.forEach(m=>{if(m.type==='attributes')return m.target.dataset.ph&&load(m.target);m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches('img[data-ph]'))io.observe(n);n.querySelectorAll('img[data-ph]').forEach(i=>io.observe(i))}})})).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-ph']});
+  return {set:(im,u)=>{u=okImg(u);if(im.dataset.u===u)return;im.dataset.u=u;if(u.startsWith('ph:')){im.src=BLANK;im.dataset.ph=u.slice(3)}else{im.removeAttribute('data-ph');im.src=u||BLANK}}}})();
+
+let C,M=[],CATS=[],SUBI={},BYID={};
+/* время Душанбе (UTC+5): по нему включаются акции и день обеда */
+const dush=()=>{const d=new Date(Date.now()+18e6);return {iso:d.toISOString().slice(0,10),wd:d.getUTCDay()||7}};
+const inDates=p=>{const t=dush().iso;return p.on&&(!p.from||p.from<=t)&&(!p.to||t<=p.to)};
+const inDay=p=>!(p.days&&p.days.length)||p.days.includes(dush().wd);
+const hits=(p,m)=>{const [k,...r]=(p.scope||'').split(':'),v=r.join(':');return k==='all'||k==='c'&&m.c===v||k==='g'&&m.c+'/'+m.g===v||k==='i'&&v.split(',').includes(m.id)};
+function data(raw){
+  C=raw;SUBI=C.subico||{};BYID={};
+  const cs=C.cats.filter(c=>!c.hide&&okId(c.id)),vis=new Set(cs.map(c=>c.id)),sale=C.promos.filter(p=>+p.pct>0&&inDates(p)&&inDay(p));
+  M=C.items.filter(m=>!m.hide&&okId(m.id)&&vis.has(m.c)).map(m=>{
+    const x={...m,d:m.d||'',g:m.g||'',i:okImg(m.i),l:okImg(m.l)||okImg(m.i),v:(m.v||[]).filter(a=>+a[1]>0).map(a=>[String(a[0]||''),+a[1]])};
+    const pct=Math.min(90,Math.max(0,...sale.filter(p=>hits(p,m)).map(p=>+p.pct)));
+    if(pct&&x.v.length){x.pct=pct;x.old=x.v.map(a=>a[1]);x.v=x.v.map(a=>[a[0],Math.max(1,Math.round(a[1]*(1-pct/100)))])}
+    return BYID[x.id]=x});
+CATS=cs.filter(c=>M.some(m=>m.c===c.id)).map(c=>({id:c.id,t:c.t,l:c.l||c.t,ico:c.ico,n:M.filter(m=>m.c===c.id).length}));
+  window.DISHES=BYID;window.SHOMI={phone:C.phone,src,orders:!!(C.look.orders&&FB.pid&&!PREVIEW),fb:FB}}
+
+/* ===== мелочи, нужные всем ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),WIDE=matchMedia('(min-width:960px)');
+const nb=t=>String(t).replace(/(^|[\s«(])([а-яё]{1,2}|\d+) (?=\S)/gi,'$1$2\u00a0');
+const pl=(n,a,b,c)=>{const x=n%100,y=n%10;return n+' '+(x>10&&x<20?c:y===1?a:y>1&&y<5?b:c)};
+const num=n=>(Math.round(n*100)/100).toLocaleString('ru-RU'),money=n=>num(n)+'\u00a0TJS';
+const dig=t=>String(t).replace(/[^+\d]/g,''),low=t=>String(t).toLowerCase().replace(/ё/g,'е');
+const buzz=(n=8)=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* цифры меняются прокруткой, а не скачком */
+function roll(el,t){const o=el.dataset.v||'';if(o===t)return;el.dataset.v=t;const up=parseFloat(dig(t))>=parseFloat(dig(o)||0);if(!o||RM.matches||!el.animate){el.textContent=t;return}
+  el.innerHTML=[...t].map((c,i)=>`<span class="rd">${c===' '?'\u00a0':c}</span>`).join('');const a=[...t].reverse(),b=[...o].reverse();[...el.children].reverse().forEach((s,i)=>{if(a[i]!==b[i])s.animate([{transform:`translateY(${up?70:-70}%)`,opacity:0},{transform:'none',opacity:1}],{duration:320,delay:i*22,fill:'backwards',easing:'cubic-bezier(.2,.9,.3,1)'})})}
