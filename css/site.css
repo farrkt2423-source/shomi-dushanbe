@@ -5,7 +5,7 @@
 /* фото проявляется на скатерти */
 .it .cl img{transition:opacity .28s}.it .cl img:not(.in){opacity:0}
 /* открыта клавиатура: панель не мешает, шторка стоит над клавишами */
-.kb .dock{display:none}.kb .sh.on{bottom:var(--kb,0px);max-height:calc(100dvh - var(--kb,0px) - 8px)}.kb .shf{padding-bottom:12px}.kb #toast{bottom:calc(var(--kb,0px) + 12px)}
+.kb .sh.on{bottom:var(--kb,0px);max-height:calc(100dvh - var(--kb,0px) - 8px)}.kb .shf{padding-bottom:12px}.kb #toast{bottom:calc(var(--kb,0px) + 12px)}
 
 /* секции главной */
 .sec{padding:58px 0 0}.hd{margin-bottom:22px}.hd p{color:var(--mut);margin-top:9px;max-width:52ch}
@@ -72,7 +72,11 @@ html[data-v=find] .top{display:none}
 .grab{position:absolute;z-index:3;top:0;left:50%;width:120px;height:26px;margin-left:-60px}.grab::before{content:"";position:absolute;left:39px;top:9px;width:42px;height:5px;border-radius:3px;background:var(--ln2)}
 .sh .x{position:absolute;z-index:4;right:10px;top:10px;background:var(--dock);box-shadow:0 0 0 1px var(--ln)}
 .shb{overflow-y:auto;overscroll-behavior:contain;padding:34px 20px 24px;flex:1 1 auto}.shf{padding:12px 20px calc(14px + var(--sb));border-top:1px solid var(--ln);background:var(--bg);flex:none}
-#s-sec .med{margin-top:20px;padding-bottom:var(--sb)}#s-sec h2{font-size:30px}#s-sec .mut{margin:6px 0 16px}
+#s-sec .med{margin-top:18px}#s-sec h2{font-size:30px}
+/* «Разделы» выезжают из-за панели, а она остаётся на месте: вторым нажатием закрыть, соседним перейти */
+@media (max-width:959px){[data-sh=sec] .dock{z-index:51}#s-sec{bottom:var(--dk);max-height:calc(94dvh - var(--dk))}#s-sec .shb{padding-bottom:16px}#s-sec:not(.on){transform:translate3d(0,calc(100% + var(--dk)),0)}}
+.abt{display:grid;grid-template-columns:repeat(4,auto);gap:6px;margin-top:22px;padding-top:12px;border-top:1px solid var(--ln)}.abt button{min-height:48px;border-radius:12px;text-align:center;font-size:15px;color:var(--mut);transition:background-color .16s,color .16s}.abt button:active{background:var(--pn);color:var(--ink)}
+#s-sec .mut{margin:6px 0 16px}
 .dish .shb{padding:0 0 22px}.dimg .cl{border-radius:0;aspect-ratio:1/.9;max-height:48dvh;width:100%}.dimg .cl{position:relative}.dimg img{position:absolute;inset:0}.dimg .hi{z-index:1;opacity:0;transition:opacity .25s}.dimg .hi.in{opacity:1}.dimg .hi.in+.lo{opacity:0;transition:opacity .2s .25s}.dimg[hidden]+.dtx{padding-top:52px}.dtx{padding:20px 20px 0}.dtx h2{font-size:34px;line-height:1.04}.dtx p{color:var(--mut);margin-top:10px}
 .dish .grab::before{background:rgba(243,234,221,.55)}
 .vars{display:grid;gap:8px;margin-top:18px}.vars button{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 18px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ln2);transition:box-shadow .16s}.vars b{font-weight:600}.vars .on{box-shadow:inset 0 0 0 2px var(--br)}

@@ -5,32 +5,35 @@ const VW={home:$('#home'),menu:$('#menu'),find:$('#find')};
 let cur={v:'home',c:''},sheet=null,back0=null;const pos={},key=s=>s.v+':'+(s.v==='menu'?s.c:'');
 const put=(st,rep)=>{if(PREVIEW)return;try{history[rep?'replaceState':'pushState'](st,'')}catch(e){}};
 put(cur,true);
-function show(st,dir=0){const same=key(st)===key(cur),was=cur;cur={v:st.v,c:st.c||''};
+function show(st,dir=0,keep=false){const same=key(st)===key(cur),was=cur;cur={v:st.v,c:st.c||''};
   if(!same||dir===2){for(const k in VW)VW[k].hidden=k!==cur.v;root.dataset.v=cur.v;Ribbon.move(cur.v,cur.c);if(cur.v==='menu')drawMenu(cur.c);
-    const y=dir===1||dir===2?0:pos[key(cur)]||0;scrollTo({top:y,behavior:'instant'});lastY=y;root.classList.remove('dn');edge(y);
+    const y=!keep&&(dir===1||dir===2)?0:pos[key(cur)]||0;scrollTo({top:y,behavior:'instant'});lastY=y;root.classList.remove('dn');edge(y);
     const el=cur.v==='menu'?$('#list'):VW[cur.v],a=CATS.findIndex(c=>c.id===was.c),b=CATS.findIndex(c=>c.id===cur.c),d=was.v==='menu'&&cur.v==='menu'?(b>=a?1:-1):cur.v==='home'?-1:1;
     if(!RM.matches&&el.animate&&!PREVIEW)el.animate([{opacity:0,transform:`translate3d(${d*28}px,0,0)`},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}
   dock()}
 /* переход вперёд. Если открыта шторка, новый экран занимает её место в истории */
-function nav(v,c=''){if(v==='menu'&&!c)c=lastCat&&CATS.some(x=>x.id===lastCat)?lastCat:CATS[0].id;const st={v,c},re=!!sheet;pos[key(cur)]=scrollY;if(sheet)hide();
-  if(key(st)===key(cur)){if(re)put(st,true);scrollTo({top:0,behavior:RM.matches?'instant':'smooth'});return dock()}put(st,re);show(st,1)}
+function nav(v,c='',keep=false){if(v==='menu'&&!c)c=lastCat&&CATS.some(x=>x.id===lastCat)?lastCat:CATS[0].id;const st={v,c},re=!!sheet;pos[key(cur)]=scrollY;if(sheet)hide();
+  if(key(st)===key(cur)){if(re)put(st,true);scrollTo({top:0,behavior:RM.matches?'instant':'smooth'});return dock()}put(st,re);show(st,1,keep)}
 let closing=false;
-function openS(id,o={}){const st={...cur,sh:id};if(sheet&&sheet.id==='s-'+id)return;if(sheet){hide(true);put(st,true)}else put(st);back0=document.activeElement;const el=$('#s-'+id);sheet=el;el.hidden=false;$('#ov').hidden=false;el.style.transform='';const b=$('.shb',el);if(b)b.scrollTop=0;
+function openS(id,o={}){const st={...cur,sh:id};if(sheet&&sheet.id==='s-'+id)return;if(sheet){hide(true);put(st,true)}else put(st);back0=document.activeElement;const el=$('#s-'+id);sheet=el;root.dataset.sh=id;el.hidden=false;$('#ov').hidden=false;el.style.transform='';const b=$('.shb',el);if(b)b.scrollTop=0;
   root.classList.add('lock');void el.offsetWidth;el.classList.add('on');$('#ov').classList.add('on');dock();el.tabIndex=-1;if(!o.keep)el.focus({preventScroll:true})}
-function hide(swap){const el=sheet;if(!el)return;sheet=null;el.classList.remove('on');el.style.transform='';if(!swap){$('#ov').classList.remove('on');root.classList.remove('lock')}
+function hide(swap){const el=sheet;if(!el)return;sheet=null;el.classList.remove('on');el.style.transform='';if(!swap){$('#ov').classList.remove('on');root.classList.remove('lock');if(el.id==='s-sec')setTimeout(()=>{if(!sheet)delete root.dataset.sh},RM.matches?0:320);else delete root.dataset.sh}
   setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true;if(!sheet)$('#ov').hidden=true},RM.matches?0:340);if(!swap&&back0&&back0.isConnected)back0.focus({preventScroll:true});dispatchEvent(new CustomEvent('shomi:closed',{detail:el.id}));dock()}
 function closeS(){if(!sheet)return;if(history.state&&history.state.sh)history.back();hide()}
 addEventListener('popstate',e=>{const st=e.state||{v:'home',c:''};if(sheet&&!st.sh)hide();if(st.sh&&!sheet)put({v:st.v,c:st.c},true);if(key(st)!==key(cur)){pos[key(cur)]=scrollY;show(st,0)}});
 $('#ov').addEventListener('click',closeS);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeS();if(e.key==='Tab'&&sheet){const f=$$('button,a[href],input,textarea',sheet).filter(x=>x.offsetParent&&!x.disabled),i=f.indexOf(document.activeElement);if(f.length&&(e.shiftKey?i<=0:i===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeS();if(e.key==='Tab'&&sheet){const f=[...$$('button,a[href],input,textarea',sheet),...(sheet.id==='s-sec'?$$('#dock button'):[])].filter(x=>x.offsetParent&&!x.disabled),i=f.indexOf(document.activeElement);if(f.length&&(e.shiftKey?i<=0:i===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
 /* шторку тянут вниз пальцем: за ручку всегда, за содержимое только когда оно докручено до верха */
 $$('.sh').forEach(sh=>{let y0=null,t0=0,dy=0,x0=0,ok=false;const b=$('.shb',sh);
   sh.addEventListener('touchstart',e=>{const inB=b&&b.contains(e.target);if(sh.classList.contains('full')||e.target.closest('input,textarea')||inB&&b.scrollTop>0||WIDE.matches){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;t0=e.timeStamp;dy=0;ok=!inB},{passive:true});
   sh.addEventListener('touchmove',e=>{if(y0===null)return;const d=e.touches[0].clientY-y0;if(!ok){if(d<-6||Math.abs(e.touches[0].clientX-x0)>Math.abs(d)+4){y0=null;return}if(d<8)return;ok=true}dy=Math.max(0,d);if(dy>0&&e.cancelable)e.preventDefault();sh.classList.add('drag');sh.style.transform=`translate3d(0,${dy}px,0)`;$('#ov').style.opacity=Math.max(.15,1-dy/520)},{passive:false});
   const end=e=>{if(y0===null)return;y0=null;sh.classList.remove('drag');$('#ov').style.opacity='';const v=dy/Math.max(1,e.timeStamp-t0);if(dy>110||dy>28&&v>.55)closeS();else sh.style.transform=''};sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)});
 
-/* нижняя панель: на экране меню кнопка «Меню» превращается в «Разделы» */
-function dock(){const a=sheet&&{'s-cart':'cart','s-book':'book'}[sheet.id]||cur.v;$$('#dock button').forEach(b=>{const on=b.dataset.dock===a;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('#dock').classList.toggle('inm',cur.v==='menu')}
+/* без этого Safari на iPhone не показывает нажатие кнопок */
+document.addEventListener('touchstart',()=>{},{passive:true});
+(()=>{const d=$('#dock'),off=()=>$$('.press',d).forEach(b=>b.classList.remove('press'));d.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b)b.classList.add('press')},{passive:true});['pointerup','pointercancel','pointerleave'].forEach(k=>d.addEventListener(k,()=>setTimeout(off,90),{passive:true}))})();
+/* нижняя панель: метка на открытом экране или шторке, на главной ни одна кнопка не горит */
+function dock(){const o=sheet&&{'s-cart':'cart','s-sec':'secs'}[sheet.id],a=o||cur.v,B=$$('#dock button');let i=-1;B.forEach((b,n)=>{const k=b.dataset.dock,on=k===a;if(on)i=n;b.classList.toggle('on',on);k===cur.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(b.hasAttribute('aria-expanded'))b.setAttribute('aria-expanded',k===o)});const d=$('#dock');if(i>=0)d.style.setProperty('--i',i);d.classList.toggle('act',i>=0)}
 /* верх прячется при движении вниз и возвращается при движении вверх */
 let lastY=0,acc=0;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-lastY;lastY=y;if(root.classList.contains('lock'))return;acc=d>0===acc>0?acc+d:d;if(y<90)root.classList.remove('dn');else if(acc>14)root.classList.add('dn');else if(acc<-26)root.classList.remove('dn');edge(y);if(cur.v==='menu'&&Ribbon.state().auto){Ribbon.stop();Ribbon.center()}},{passive:true});
 /* пока видно большое название, логотип в шапке не повторяем */
@@ -38,7 +41,9 @@ function edge(y){root.classList.toggle('sc',y>8);root.classList.toggle('past',cu
 /* полоска вокруг часов телефона одного цвета с тем, что под ней */
 function BAR(){const c=root.dataset.theme==='light'?'#f3efe8':cur.v==='home'&&scrollY<=8&&!WIDE.matches?'#030202':'#1d1a19',m=$('#tcol');if(m.content!==c)m.content=c}
 /* клавиатура: нижняя панель уходит, шторка с полем поднимается над клавиатурой */
-if(window.visualViewport){const vv=visualViewport,H={};const kb=()=>{const w=Math.round(vv.width*vv.scale),h=vv.height*vv.scale;H[w]=Math.max(H[w]||0,h);const t=document.activeElement,on=H[w]-h>120&&vv.scale<1.05&&t&&t.matches('input,textarea');root.classList.toggle('kb',!!on);root.style.setProperty('--kb',on?Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop))+'px':'0px')};kb();vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);document.addEventListener('focusout',()=>setTimeout(kb,60))}
+if(window.visualViewport){const vv=visualViewport,H={},fld=()=>{const t=document.activeElement;return t&&t.matches('input:not([type=checkbox]),textarea')};let pre=0;
+  const kb=()=>{const w=Math.round(vv.width*vv.scale),h=vv.height*vv.scale;H[w]=Math.max(H[w]||0,h);const up=H[w]-h>120&&vv.scale<1.05&&fld();root.classList.toggle('kb',!!(up||fld()&&Date.now()<pre));root.style.setProperty('--kb',up?Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop))+'px':'0px')};kb();vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);
+  document.addEventListener('focusin',()=>{if(fld()&&matchMedia('(pointer:coarse)').matches){pre=Date.now()+700;kb();setTimeout(kb,720)}});document.addEventListener('focusout',()=>{pre=0;setTimeout(kb,60)})}
 document.addEventListener('focusin',e=>{if(sheet&&e.target.matches('.fd input'))setTimeout(()=>e.target.isConnected&&e.target.scrollIntoView({block:'center',behavior:RM.matches?'instant':'smooth'}),320)});
 /* фото проявляется, когда загрузилось; до этого видна скатерть */
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&!e.target.dataset.ph)e.target.classList.add('in')},true);
@@ -66,7 +71,7 @@ const tailP=g=>g.cut<g.r.length?EXP.has(g.k)?endP(g):moreB(g):'';
 function drawMenu(c){if(!CATS.some(x=>x.id===c))c=CATS[0].id;lastCat=cur.c=c;const i=CATS.findIndex(x=>x.id===c),k=CATS[i],nx=CATS[(i+1)%CATS.length];G=groups(c);
   $('#list').innerHTML=`<header class="lh"><h1>${k.t}</h1><p>${pl(k.n,'блюдо','блюда','блюд')}</p></header>${G.length>1?`<div class="chips jmp">${G.map(g=>`<button type="button" data-j="${g.j}">${g.g||'Другое'} <small>${g.n}</small></button>`).join('')}</div>`:''}
    ${G.map(g=>`<section class="gr" id="g-${g.j}">${G.length>1?`<h2>${g.g||'Другое'}</h2>`:''}${g.L?feat(g.L,1):''}<div class="rows">${g.r.slice(0,EXP.has(g.k)?undefined:g.cut).map(m=>row(m,1)).join('')}</div>${tailP(g)}</section>`).join('')}
-   <div class="nx"><button type="button" class="nxb" data-cat="${nx.id}"><i class="mdi"><img ${src(ico(nx.ico))} alt="" width="40" height="40"></i><span><small>Следующий раздел</small>${nx.t}</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="btn" data-act="secs">Все разделы</button></div>`;
+   <div class="nx"><button type="button" class="nxb" data-cat="${nx.id}"><i class="mdi"><img ${src(ico(nx.ico))} alt="" width="40" height="40"></i><span><small>Следующий раздел</small>${nx.t}</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
   $$('#mside [data-cat]').forEach(x=>x.classList.toggle('on',x.dataset.cat===c));dispatchEvent(new Event('shomi:draw'))}
 function expand(j,anim=true){const g=G[j];if(!g||EXP.has(g.k)||g.cut>=g.r.length)return;EXP.add(g.k);const s=$('#g-'+j),rows=$('.rows',s),n=rows.children.length;$('.more',s)?.remove();rows.insertAdjacentHTML('beforeend',g.r.slice(g.cut).map(m=>row(m,1)).join(''));s.insertAdjacentHTML('beforeend',endP(g));
   if(anim&&!RM.matches)[...rows.children].slice(n,n+6).forEach((e,i)=>e.animate([{opacity:0,transform:'translate3d(0,18px,0)'},{opacity:1,transform:'none'}],{duration:300,delay:i*35,fill:'backwards',easing:'cubic-bezier(.2,.85,.25,1)'}));dispatchEvent(new Event('shomi:draw'));if(anim)rows.children[n]?.querySelector('h3 button').focus({preventScroll:true})}
@@ -89,9 +94,11 @@ function drawFind(){const r=found();$('#qx').hidden=!$('#q').value;$$('#fch butt
 $('#q').addEventListener('input',()=>{drawFind();scrollTo({top:0,behavior:'instant'})});$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 $('#qx').addEventListener('click',()=>{$('#q').value='';drawFind();$('#q').focus()});
 $('#fch').innerHTML=FI.map(f=>`<button type="button" data-k="${f.k}" aria-pressed="false">${f.t}</button>`).join('');
-$('#fch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fil=fil===b.dataset.k?'':b.dataset.k;drawFind()});
+$('#fch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fil=fil===b.dataset.k?'':b.dataset.k;viaK=false;drawFind()});
 /* запрос и фильтр помним: ушёл в карточку, корзину или меню, вернулся, всё на месте */
-function goFind(k){if(k){fil=k;$('#q').value=''}nav('find');drawFind();if(!k){const q=$('#q');q.focus();if(q.value)q.select()}}
+/* пустой поиск сразу открывает клавиатуру. Если запрос уже был, показываем его результат на том же месте, второе нажатие ставит курсор */
+let viaK=false;/* «Хиты» из ленты это не фильтр гостя: обычный поиск начинается без него */
+function goFind(k){if(k){fil=k;$('#q').value=''}else if(viaK)fil='';viaK=!!k;const q=$('#q'),had=!k&&(q.value||fil);if(!had){nav('find');drawFind();if(!k)q.focus();return}const y=pos['find:']||0;nav('find','',true);drawFind();scrollTo({top:y,behavior:'instant'})}
 
 /* ================= главная ================= */
 const at=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],C),telA=t=>`<a href="tel:${dig(t)}">${t}</a>`,okUrl=u=>/^https:\/\/[^\s"']+$/.test(u||'')?u:'';
@@ -130,7 +137,7 @@ function home(){
   const bl=$('#blocks');C.order.forEach(o=>{const s=okId(o.id)&&document.getElementById(o.id);if(s&&s.matches('.blk')){s.hidden=!o.on;bl.appendChild(s);$$(`.tnav [data-sec="${o.id}"]`).forEach(a=>a.hidden=!o.on)}});}
 $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lunchDay([...b.parentNode.children].indexOf(b))});
 $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;openS('gal');const f=$('#gf-'+b.dataset.g);$('#g-body').scrollTop=f.offsetTop-60});
-const toSec=id=>{const go=()=>{const e=document.getElementById(id);if(e&&!e.hidden)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-(id==='hero'?0:70)),behavior:PREVIEW||RM.matches?'instant':'smooth'})};if(cur.v!=='home'){nav('home');requestAnimationFrame(go)}else go()};
+const toSec=id=>{if(sheet&&cur.v==='home')closeS();const go=()=>{const e=document.getElementById(id);if(e&&!e.hidden)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-(id==='hero'?0:70)),behavior:PREVIEW||RM.matches?'instant':'smooth'})};if(cur.v!=='home'){nav('home');requestAnimationFrame(go)}else go()};
 
 /* ================= нажатия ================= */
 function pick(c){if(c==='*h')return sheet?(put({...cur},true),hide(),goFind('h')):goFind('h');nav('menu',c)}
@@ -141,7 +148,10 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
   if(b=q('[data-go]'))return nav(b.dataset.go);if(b=q('[data-sec]'))return toSec(b.dataset.sec);
   if(b=q('[data-j]')){buzz();return toG(+b.dataset.j)}
   if(b=q('[data-pgo]')){const [k,v]=b.dataset.pgo.split(':');if(k==='dish')return toDish(v,1);const [c,g]=v.split('/');nav('menu',c);if(g)requestAnimationFrame(()=>{const x=G.find(x=>x.g===g);if(x&&x.j)toG(x.j,1)});return}
-  if(b=q('#dock button')){buzz();const k=b.dataset.dock;if(k==='menu'&&cur.v==='menu'&&!sheet)return ACT.secs();if(k==='find'){if(cur.v!=='find')return goFind();if(sheet)closeS();$('#q').focus();return scrollTo({top:0})}if(k==='book'||k==='cart')return ACT[k]();if(k===cur.v&&sheet)return closeS();nav(k)}});
+  if(b=q('#dock button')){buzz();const k=b.dataset.dock;if(k==='secs')return sheet&&sheet.id==='s-sec'?closeS():ACT.secs();if(k==='cart')return ACT.cart();
+    if(k==='find'){if(cur.v!=='find')return goFind();if(sheet)closeS();const f=$('#q');f.focus();f.select();return scrollTo({top:0,behavior:'instant'})}
+    /* «Меню»: открыть там, где остановился; ещё раз, к началу раздела */
+    if(cur.v==='menu')return sheet?closeS():(root.classList.remove('dn'),scrollTo({top:0,behavior:RM.matches?'instant':'smooth'}));nav('menu','',true)}});
 
 /* ================= тема ================= */
 (()=>{const b=$('#tg'),isL=()=>root.dataset.theme==='light',paint=()=>{b.setAttribute('aria-pressed',isL());b.setAttribute('aria-label',isL()?'Тёмная тема':'Светлая тема');BAR()},set=l=>{if(l)root.dataset.theme='light';else delete root.dataset.theme;paint();try{localStorage.setItem('shomi_theme',l?'light':'dark')}catch(e){}};paint();let busy=false;window.THEME=paint;
