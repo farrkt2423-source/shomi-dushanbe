@@ -5,14 +5,26 @@ const VW={home:$('#home'),menu:$('#menu'),find:$('#find')};
 let cur={v:'home',c:''},sheet=null,back0=null;const pos={},key=s=>s.v+':'+(s.v==='menu'?s.c:'');
 const put=(st,rep)=>{if(PREVIEW)return;try{history[rep?'replaceState':'pushState'](st,'')}catch(e){}};
 put(cur,true);
+/* Куда бы ни прыгали, садимся одинаково: лента видна, цель ровно под ней (отступ берём из scroll-margin-top).
+   Высота карточек за экраном примерная и уточняется по дороге, поэтому после остановки сверяемся с целью. Коснулся пальцем, прыжок отменён */
+let jmp=0,hold=false,lastY=0,acc=0;const HM=()=>WIDE.matches?80:$('#rail').offsetHeight;
+function land(t,{smooth=false,off=null}={}){if(!t)return;const id=++jmp,sm=smooth&&!RM.matches&&!PREVIEW,o=()=>off!=null?off:parseFloat(getComputedStyle(t).scrollMarginTop)||0,end=()=>{if(id===jmp){hold=false;anchor()}['touchstart','wheel'].forEach(k=>removeEventListener(k,stop))},stop=()=>{if(id===jmp){hold=false;jmp++}end()},go=b=>scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-o()),behavior:b});
+  hold=true;acc=0;root.classList.remove('dn');['touchstart','wheel'].forEach(k=>addEventListener(k,stop,{passive:true}));go(sm?'smooth':'instant');let y=-1,same=0,n=0;
+  const f=()=>{if(id!==jmp)return;if(!t.isConnected||++n>300)return end();same=scrollY===y?same+1:0;y=scrollY;if(same<4)return requestAnimationFrame(f);const d=t.getBoundingClientRect().top-o(),fin=d>0?innerHeight+scrollY>=root.scrollHeight-2:scrollY<=0;if(Math.abs(d)>1.5&&!fin){go('instant');same=0;y=-1;return requestAnimationFrame(f)}end()};requestAnimationFrame(f)}
+/* место гостя это блюдо на экране, а не число пикселей: так «назад» и поворот телефона возвращают к тому же блюду */
+function mark(){const top=cur.v==='menu'?HM():0,L=cur.v==='home'?$$('#home>section,#blocks>section'):$$('.it',VW[cur.v]),e=L.find(e=>e.offsetParent&&e.getBoundingClientRect().bottom>top+40);return {y:scrollY,e,d:e&&e.dataset.d,top:e?e.getBoundingClientRect().top:0}}
+const save=()=>{pos[key(cur)]=mark()};
+function restore(){const p=pos[key(cur)];if(!p||p.y<2)return scrollTo({top:0,behavior:'instant'});scrollTo({top:p.y,behavior:'instant'});const e=p.d&&cur.v!=='home'?$$('.it',VW[cur.v]).find(e=>e.dataset.d===p.d):null;if(e)land(e,{off:p.top})}
+let AN=null,anT=0,vw0=innerWidth;const anchor=()=>{clearTimeout(anT);anT=setTimeout(()=>{if(!hold)AN=scrollY>90?mark():null},120)};
+addEventListener('resize',()=>{if(innerWidth===vw0)return;vw0=innerWidth;const p=AN;clearTimeout(anT);if(!p||!p.e||!p.e.isConnected||!p.e.offsetParent)return;requestAnimationFrame(()=>land(p.e,{off:Math.max(-p.e.offsetHeight*.8,Math.min(p.top,innerHeight*.45))}))});
 function show(st,dir=0,keep=false){const same=key(st)===key(cur),was=cur;cur={v:st.v,c:st.c||''};
   if(!same||dir===2){for(const k in VW)VW[k].hidden=k!==cur.v;root.dataset.v=cur.v;Ribbon.move(cur.v,cur.c);if(cur.v==='menu')drawMenu(cur.c);
-    const y=!keep&&(dir===1||dir===2)?0:pos[key(cur)]||0;scrollTo({top:y,behavior:'instant'});lastY=y;root.classList.remove('dn');edge(y);
+    jmp++;hold=false;root.classList.remove('dn');if(!keep&&(dir===1||dir===2))scrollTo({top:0,behavior:'instant'});else restore();lastY=scrollY;edge(scrollY);
     const el=cur.v==='menu'?$('#list'):VW[cur.v],a=CATS.findIndex(c=>c.id===was.c),b=CATS.findIndex(c=>c.id===cur.c),d=was.v==='menu'&&cur.v==='menu'?(b>=a?1:-1):cur.v==='home'?-1:1;
     if(!RM.matches&&el.animate&&!PREVIEW)el.animate([{opacity:0,transform:`translate3d(${d*28}px,0,0)`},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}
   dock()}
 /* переход вперёд. Если открыта шторка, новый экран занимает её место в истории */
-function nav(v,c='',keep=false){if(v==='menu'&&!c)c=lastCat&&CATS.some(x=>x.id===lastCat)?lastCat:CATS[0].id;const st={v,c},re=!!sheet;pos[key(cur)]=scrollY;if(sheet)hide();
+function nav(v,c='',keep=false){if(v==='menu'&&!c)c=lastCat&&CATS.some(x=>x.id===lastCat)?lastCat:CATS[0].id;const st={v,c},re=!!sheet;save();if(sheet)hide();
   if(key(st)===key(cur)){if(re)put(st,true);scrollTo({top:0,behavior:RM.matches?'instant':'smooth'});return dock()}put(st,re);show(st,1,keep)}
 let closing=false;
 function openS(id,o={}){const st={...cur,sh:id};if(sheet&&sheet.id==='s-'+id)return;if(sheet){hide(true);put(st,true)}else put(st);back0=document.activeElement;const el=$('#s-'+id);sheet=el;root.dataset.sh=id;el.hidden=false;$('#ov').hidden=false;el.style.transform='';const b=$('.shb',el);if(b)b.scrollTop=0;
@@ -20,7 +32,7 @@ function openS(id,o={}){const st={...cur,sh:id};if(sheet&&sheet.id==='s-'+id)ret
 function hide(swap){const el=sheet;if(!el)return;sheet=null;el.classList.remove('on');el.style.transform='';if(!swap){$('#ov').classList.remove('on');root.classList.remove('lock');if(el.id==='s-sec')setTimeout(()=>{if(!sheet)delete root.dataset.sh},RM.matches?0:320);else delete root.dataset.sh}
   setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true;if(!sheet)$('#ov').hidden=true},RM.matches?0:340);if(!swap&&back0&&back0.isConnected)back0.focus({preventScroll:true});dispatchEvent(new CustomEvent('shomi:closed',{detail:el.id}));dock()}
 function closeS(){if(!sheet)return;if(history.state&&history.state.sh)history.back();hide()}
-addEventListener('popstate',e=>{const st=e.state||{v:'home',c:''};if(sheet&&!st.sh)hide();if(st.sh&&!sheet)put({v:st.v,c:st.c},true);if(key(st)!==key(cur)){pos[key(cur)]=scrollY;show(st,0)}});
+addEventListener('popstate',e=>{const st=e.state||{v:'home',c:''};if(sheet&&!st.sh)hide();if(st.sh&&!sheet)put({v:st.v,c:st.c},true);if(key(st)!==key(cur)){save();show(st,0)}});
 $('#ov').addEventListener('click',closeS);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeS();if(e.key==='Tab'&&sheet){const f=[...$$('button,a[href],input,textarea',sheet),...(sheet.id==='s-sec'?$$('#dock button'):[])].filter(x=>x.offsetParent&&!x.disabled),i=f.indexOf(document.activeElement);if(f.length&&(e.shiftKey?i<=0:i===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
 /* шторку тянут вниз пальцем: за ручку всегда, за содержимое только когда оно докручено до верха */
@@ -35,7 +47,7 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 /* нижняя панель: метка на открытом экране или шторке, на главной ни одна кнопка не горит */
 function dock(){const o=sheet&&{'s-cart':'cart','s-sec':'secs'}[sheet.id],a=o||cur.v,B=$$('#dock button');let i=-1;B.forEach((b,n)=>{const k=b.dataset.dock,on=k===a;if(on)i=n;b.classList.toggle('on',on);k===cur.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(b.hasAttribute('aria-expanded'))b.setAttribute('aria-expanded',k===o)});const d=$('#dock');if(i>=0)d.style.setProperty('--i',i);d.classList.toggle('act',i>=0)}
 /* верх прячется при движении вниз и возвращается при движении вверх */
-let lastY=0,acc=0;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-lastY;lastY=y;if(root.classList.contains('lock'))return;acc=d>0===acc>0?acc+d:d;if(y<90)root.classList.remove('dn');else if(acc>14)root.classList.add('dn');else if(acc<-26)root.classList.remove('dn');edge(y);if(cur.v==='menu'&&Ribbon.state().auto){Ribbon.stop();Ribbon.center()}},{passive:true});
+addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-lastY;lastY=y;if(root.classList.contains('lock'))return;anchor();if(hold){edge(y);return}acc=d>0===acc>0?acc+d:d;if(y<90)root.classList.remove('dn');else if(acc>14)root.classList.add('dn');else if(acc<-26)root.classList.remove('dn');edge(y);if(cur.v==='menu'&&Ribbon.state().auto){Ribbon.stop();Ribbon.center()}},{passive:true});
 /* пока видно большое название, логотип в шапке не повторяем */
 function edge(y){root.classList.toggle('sc',y>8);root.classList.toggle('past',cur.v!=='home'||y>innerHeight*.45);BAR()}
 /* полоска вокруг часов телефона одного цвета с тем, что под ней */
@@ -62,27 +74,28 @@ const medal=(c,on)=>`<button type="button" class="md${on?' on':''}" data-cat="${
 let lastCat='';const hit=()=>M.filter(m=>m.t==='h');
 const drawSide=()=>{$('#mside').innerHTML=CATS.map(c=>`<button type="button" data-cat="${c.id}"><img ${src(ico(c.ico))} alt="" width="34" height="34"><span>${c.t}</span><small>${c.n}</small></button>`).join('')};
 /* длинные подразделы свёрнуты; что гость раскрыл, помним, чтобы «назад» вернул на то же место */
-const EXP=new Set(),upH=()=>root.classList.contains('dn')||WIDE.matches?0:$('#rail').offsetHeight;let G=[];
+const EXP=new Set();let G=[];
 function groups(c){const xs=M.filter(m=>m.c===c),lead=xs.find(m=>m.big&&m.l&&!m.stop)||xs.find(m=>m.t==='h'&&m.l&&m.v.length&&!m.stop)||null,n=Math.max(3,Math.min(20,C.look.prev|0||6)),gs=[...new Set(xs.map(m=>m.g))];return gs.map((g,j)=>{const ys=xs.filter(m=>m.g===g),L=ys.includes(lead)?lead:null,r=ys.filter(m=>m!==L);return {g,j,L,r,n:ys.length,cut:r.length>n+2?n:r.length,k:c+'/'+g}})}
 /* конец раскрытого списка: выйти, подняться или идти дальше, не листая обратно */
-const endP=g=>{const i=CATS.findIndex(c=>c.id===cur.c),x=G[g.j+1]&&CATS[(i+1)%CATS.length];return `<div class="endp" data-end="${g.j}"><button type="button" data-less="${g.j}"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>Свернуть</button><button type="button" data-top><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>К категориям</button>${x?`<button type="button" class="w" data-cat="${x.id}"><span>Следующий раздел: ${x.l}</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}</div>`};
+const endP=g=>{const i=CATS.findIndex(c=>c.id===cur.c),x=G[g.j+1]&&CATS[(i+1)%CATS.length];return `<div class="endp" data-end="${g.j}"><button type="button" data-less="${g.j}"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>Свернуть</button><button type="button" data-top><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>К началу раздела</button>${x?`<button type="button" class="w" data-cat="${x.id}"><span>Следующий раздел: ${x.l}</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}</div>`};
+/* самый низ раздела: отсюда тоже можно свернуть и подняться */
+const nxr=()=>{const e=$('#nxr');if(!e)return;const l=G[G.length-1],own=l&&EXP.has(l.k)&&l.cut<l.r.length,any=G.some(g=>EXP.has(g.k)&&g.cut<g.r.length);e.hidden=own;e.innerHTML=(any?'<button type="button" data-less="all"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>Свернуть</button>':'')+'<button type="button" data-top><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>К началу раздела</button>'};
 const moreB=g=>`<button type="button" class="more" data-more="${g.j}"><span>Показать ещё ${pl(g.r.length-g.cut,'блюдо','блюда','блюд')}</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`;
 const tailP=g=>g.cut<g.r.length?EXP.has(g.k)?endP(g):moreB(g):'';
 function drawMenu(c){if(!CATS.some(x=>x.id===c))c=CATS[0].id;lastCat=cur.c=c;const i=CATS.findIndex(x=>x.id===c),k=CATS[i],nx=CATS[(i+1)%CATS.length];G=groups(c);
   $('#list').innerHTML=`<header class="lh"><h1>${k.t}</h1><p>${pl(k.n,'блюдо','блюда','блюд')}</p></header>${G.length>1?`<div class="chips jmp">${G.map(g=>`<button type="button" data-j="${g.j}">${g.g||'Другое'} <small>${g.n}</small></button>`).join('')}</div>`:''}
    ${G.map(g=>`<section class="gr" id="g-${g.j}">${G.length>1?`<h2>${g.g||'Другое'}</h2>`:''}${g.L?feat(g.L,1):''}<div class="rows">${g.r.slice(0,EXP.has(g.k)?undefined:g.cut).map(m=>row(m,1)).join('')}</div>${tailP(g)}</section>`).join('')}
-   <div class="nx"><button type="button" class="nxb" data-cat="${nx.id}"><i class="mdi"><img ${src(ico(nx.ico))} alt="" width="40" height="40"></i><span><small>Следующий раздел</small>${nx.t}</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
-  $$('#mside [data-cat]').forEach(x=>x.classList.toggle('on',x.dataset.cat===c));dispatchEvent(new Event('shomi:draw'))}
-function expand(j,anim=true){const g=G[j];if(!g||EXP.has(g.k)||g.cut>=g.r.length)return;EXP.add(g.k);const s=$('#g-'+j),rows=$('.rows',s),n=rows.children.length;$('.more',s)?.remove();rows.insertAdjacentHTML('beforeend',g.r.slice(g.cut).map(m=>row(m,1)).join(''));s.insertAdjacentHTML('beforeend',endP(g));
+   <div class="nx"><div class="endp" id="nxr"></div><button type="button" class="nxb" data-cat="${nx.id}"><i class="mdi"><img ${src(ico(nx.ico))} alt="" width="40" height="40"></i><span><small>Следующий раздел</small>${nx.t}</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+  nxr();$$('#mside [data-cat]').forEach(x=>x.classList.toggle('on',x.dataset.cat===c));dispatchEvent(new Event('shomi:draw'))}
+function expand(j,anim=true){const g=G[j];if(!g||EXP.has(g.k)||g.cut>=g.r.length)return;EXP.add(g.k);const s=$('#g-'+j),rows=$('.rows',s),n=rows.children.length;$('.more',s)?.remove();rows.insertAdjacentHTML('beforeend',g.r.slice(g.cut).map(m=>row(m,1)).join(''));s.insertAdjacentHTML('beforeend',endP(g));nxr();if(anim)Ribbon.stop();
   if(anim&&!RM.matches)[...rows.children].slice(n,n+6).forEach((e,i)=>e.animate([{opacity:0,transform:'translate3d(0,18px,0)'},{opacity:1,transform:'none'}],{duration:300,delay:i*35,fill:'backwards',easing:'cubic-bezier(.2,.85,.25,1)'}));dispatchEvent(new Event('shomi:draw'));if(anim)rows.children[n]?.querySelector('h3 button').focus({preventScroll:true})}
-/* сворачиваем и встаём на заголовок этого же подраздела, а не в начало страницы */
-function collapse(j){const g=G[j],s=$('#g-'+j);EXP.delete(g.k);const rows=$('.rows',s);while(rows.children.length>g.cut)rows.lastChild.remove();$('.endp',s)?.remove();s.insertAdjacentHTML('beforeend',moreB(g));root.classList.remove('dn');const t=$('h2',s)||$('.lh');scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-upH()-14),behavior:'instant'});lastY=scrollY;acc=0;if(!RM.matches)s.animate([{opacity:.25},{opacity:1}],{duration:260});$('.more',s).focus({preventScroll:true})}
-/* прыжок к подразделу. Высота карточек за экраном примерная и уточняется по дороге, поэтому после остановки сверяемся с целью */
-let jmp=0;const toG=(j,now)=>{const s=$('#g-'+j),t=s&&($('h2',s)||s);if(!t)return;const id=++jmp,quick=now||RM.matches||PREVIEW,up=t.getBoundingClientRect().top<0,off=()=>16+(up&&!WIDE.matches?$('#rail').offsetHeight:WIDE.matches?80:0),go=b=>scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-off()),behavior:b});go(quick?'instant':'smooth');
-  let y=-1,same=0,n=0;const stop=()=>{jmp++};['touchstart','wheel'].forEach(k=>addEventListener(k,stop,{once:true,passive:true}));const f=()=>{if(id!==jmp||!t.isConnected||++n>240)return;same=scrollY===y?same+1:0;y=scrollY;if(same<4)return requestAnimationFrame(f);const d=t.getBoundingClientRect().top-off(),end=innerHeight+scrollY>=root.scrollHeight-2;if(Math.abs(d)>3&&!(d>0&&end)){go('instant');same=0;y=-1;if(n<200)requestAnimationFrame(f)}};requestAnimationFrame(f)};
-$('#list').addEventListener('click',e=>{let b;if(b=e.target.closest('[data-more]')){buzz();return expand(+b.dataset.more)}if(b=e.target.closest('[data-less]')){buzz();return collapse(+b.dataset.less)}if(e.target.closest('[data-top]')){buzz();root.classList.remove('dn');scrollTo({top:0,behavior:RM.matches?'instant':'smooth'})}});
+/* сворачиваем и встаём на заголовок. Первый список начинается сразу под названием раздела, поэтому для него это само название */
+function fold(j){const g=G[j],s=$('#g-'+j);if(!g||!EXP.delete(g.k)||g.cut>=g.r.length)return;const rows=$('.rows',s);while(rows.children.length>g.cut)rows.lastChild.remove();$(':scope>.endp',s)?.remove();s.insertAdjacentHTML('beforeend',moreB(g))}
+function collapse(j){const all=j==='all';all?G.forEach(g=>fold(g.j)):fold(+j);nxr();const t=!all&&+j?$('#g-'+j+' h2'):$('.lh h1');land(t);if(!RM.matches)$('#list').animate([{opacity:.25},{opacity:1}],{duration:260});t.tabIndex=-1;t.focus({preventScroll:true})}
+const toG=(j,now)=>{const s=$('#g-'+j);land(s&&($('h2',s)||s),{smooth:!now})};
+$('#list').addEventListener('click',e=>{let b;if(b=e.target.closest('[data-more]')){buzz();return expand(+b.dataset.more)}if(b=e.target.closest('[data-less]')){buzz();return collapse(b.dataset.less)}if(e.target.closest('[data-top]')){buzz();land($('.lh h1'),{smooth:true})}});
 /* перейти к блюду и подсветить его */
-function toDish(id,open){const m=BYID[id];if(!m)return;if(cur.v!=='menu'||cur.c!==m.c)nav('menu',m.c);else if(sheet)closeS();requestAnimationFrame(()=>{const g=G.find(g=>g.r.includes(m));if(g&&!document.getElementById(id))expand(g.j,false);const e=document.getElementById(id);if(!e)return;scrollTo({top:e.getBoundingClientRect().top+scrollY-innerHeight*.3,behavior:'instant'});e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl');if(open)dispatchEvent(new CustomEvent('shomi:dish',{detail:{id}}))})}
+function toDish(id,open){const m=BYID[id];if(!m)return;if(cur.v!=='menu'||cur.c!==m.c)nav('menu',m.c);else if(sheet)closeS();requestAnimationFrame(()=>{const g=G.find(g=>g.r.includes(m));if(g&&!document.getElementById(id))expand(g.j,false);const e=document.getElementById(id);if(!e)return;land(e,{off:innerHeight*.3});e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl');if(open)dispatchEvent(new CustomEvent('shomi:dish',{detail:{id}}))})}
 
 /* ================= поиск ================= */
 let fil='';const FI=[['h','Хиты',m=>m.t==='h'],['n','Новинки',m=>m.t==='n'],['30','До 30 TJS',m=>m.v.length&&m.v[0][1]<=30],['60','До 60 TJS',m=>m.v.length&&m.v[0][1]<=60],['co','На компанию',m=>/компан|сет/i.test(m.g)]].map(([k,t,f])=>({k,t,f}));
@@ -98,7 +111,7 @@ $('#fch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 /* запрос и фильтр помним: ушёл в карточку, корзину или меню, вернулся, всё на месте */
 /* пустой поиск сразу открывает клавиатуру. Если запрос уже был, показываем его результат на том же месте, второе нажатие ставит курсор */
 let viaK=false;/* «Хиты» из ленты это не фильтр гостя: обычный поиск начинается без него */
-function goFind(k){if(k){fil=k;$('#q').value=''}else if(viaK)fil='';viaK=!!k;const q=$('#q'),had=!k&&(q.value||fil);if(!had){nav('find');drawFind();if(!k)q.focus();return}const y=pos['find:']||0;nav('find','',true);drawFind();scrollTo({top:y,behavior:'instant'})}
+function goFind(k){if(k){fil=k;$('#q').value=''}else if(viaK)fil='';viaK=!!k;const q=$('#q'),had=!k&&(q.value||fil);if(!had){nav('find');drawFind();if(!k)q.focus();return}nav('find','',true);drawFind();restore()}
 
 /* ================= главная ================= */
 const at=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],C),telA=t=>`<a href="tel:${dig(t)}">${t}</a>`,okUrl=u=>/^https:\/\/[^\s"']+$/.test(u||'')?u:'';
@@ -140,13 +153,13 @@ $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!
 const toSec=id=>{if(sheet&&cur.v==='home')closeS();const go=()=>{const e=document.getElementById(id);if(e&&!e.hidden)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-(id==='hero'?0:70)),behavior:PREVIEW||RM.matches?'instant':'smooth'})};if(cur.v!=='home'){nav('home');requestAnimationFrame(go)}else go()};
 
 /* ================= нажатия ================= */
-function pick(c){if(c==='*h')return sheet?(put({...cur},true),hide(),goFind('h')):goFind('h');nav('menu',c)}
-const ACT={find:()=>goFind(),back:()=>!PREVIEW&&cur.v!=='home'?history.back():nav('home'),close:closeS,secs:()=>{$$('#med2 .md').forEach(b=>b.classList.toggle('on',cur.v==='menu'&&b.dataset.cat===cur.c));openS('sec')}};
+function pick(c){Ribbon.stop();if(c==='*h')return sheet?(put({...cur},true),hide(),goFind('h')):goFind('h');nav('menu',c)}
+const ACT={find:()=>goFind(),back:()=>!PREVIEW&&cur.v!=='home'?history.back():nav('home'),close:closeS,secs:()=>{Ribbon.stop();$$('#med2 .md').forEach(b=>b.classList.toggle('on',cur.v==='menu'&&b.dataset.cat===cur.c));openS('sec')}};
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
   if(b=q('[data-cat]')){buzz();return pick(b.dataset.cat)}
   if(b=q('[data-act]')){const f=ACT[b.dataset.act];if(f)f(b);return}
   if(b=q('[data-go]'))return nav(b.dataset.go);if(b=q('[data-sec]'))return toSec(b.dataset.sec);
-  if(b=q('[data-j]')){buzz();return toG(+b.dataset.j)}
+  if(b=q('[data-j]')){buzz();Ribbon.stop();return toG(+b.dataset.j)}
   if(b=q('[data-pgo]')){const [k,v]=b.dataset.pgo.split(':');if(k==='dish')return toDish(v,1);const [c,g]=v.split('/');nav('menu',c);if(g)requestAnimationFrame(()=>{const x=G.find(x=>x.g===g);if(x&&x.j)toG(x.j,1)});return}
   if(b=q('#dock button')){buzz();const k=b.dataset.dock;if(k==='secs')return sheet&&sheet.id==='s-sec'?closeS():ACT.secs();if(k==='cart')return ACT.cart();
     if(k==='find'){if(cur.v!=='find')return goFind();if(sheet)closeS();const f=$('#q');f.focus();f.select();return scrollTo({top:0,behavior:'instant'})}
