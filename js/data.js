@@ -4,7 +4,7 @@
 const FB=window.SHOMI_FB||{},LSC='shomi_content',PREVIEW=START.preview;
 // тексты из базы никогда не становятся разметкой, ссылки и картинки только разрешённых видов
 const tidy=v=>typeof v==='string'?v.replace(/[<>`]/g,'').replace(/"([^"]*)"/g,'«$1»').replace(/"/g,''):Array.isArray(v)?v.map(tidy):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([k])=>/^[^<>"'`]+$/.test(k)).map(([k,x])=>[k,tidy(x)])):v;
-const okImg=u=>/^(ph:[\w-]+|(dish|gal|cloth|icons)\/[\w-]+\.(webp|png|jpg))$/.test(u||'')?u:'';
+const okImg=u=>/^(ph:[\w-]+|(dish|gal|cloth|icons|plates)\/[\w-]+\.(webp|png|jpg))$/.test(u||'')?u:'';
 const okId=x=>/^[\w-]{1,40}$/.test(x||'');
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const src=u=>(u=okImg(u))?u.startsWith('ph:')?`src="${BLANK}" data-ph="${u.slice(3)}"`:`src="${u}"`:`src="${BLANK}"`;
