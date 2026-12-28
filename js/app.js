@@ -155,7 +155,7 @@ b.addEventListener('click',()=>{if(busy)return;const l=!isL(),r0=b.getBoundingCl
 
 /* ================= запуск и свежие данные ================= */
 function use(raw){data(tidy(raw));drawSide();Ribbon.refresh();home();if(cur.v==='menu')drawMenu(cur.c);if(cur.v==='find')drawFind();dispatchEvent(new Event('shomi:content'))}
-const full=r=>{r=heroFix(r);const D=window.CONTENT,o={...D};for(const k in r)o[k]=r[k]&&typeof r[k]==='object'&&!Array.isArray(r[k])&&k!=='subico'?{...D[k],...r[k]}:r[k];return o},okC=c=>c&&Array.isArray(c.items)&&Array.isArray(c.cats)&&Array.isArray(c.promos)&&c.hero;
+const full=r=>{r=lookFix(heroFix(r));const D=window.CONTENT,o={...D};for(const k in r)o[k]=r[k]&&typeof r[k]==='object'&&!Array.isArray(r[k])&&k!=='subico'?{...D[k],...r[k]}:r[k];return o},okC=c=>c&&Array.isArray(c.items)&&Array.isArray(c.cats)&&Array.isArray(c.promos)&&c.hero;
 function boot(){root.dataset.v='home';let saved=FB.pid?ls.get(LSC):null;try{use(saved&&okC(saved.c)?full(saved.c):window.CONTENT)}catch(e){use(window.CONTENT)}
   try{if(!localStorage.getItem('shomi_theme')&&C.look.theme==='light'){root.dataset.theme='light';THEME()}}catch(e){}
   /* фото из готовой страницы: загруженные показываем сразу, остальные проявятся */

@@ -22,6 +22,8 @@ const PH=(()=>{let db;const mem={},open=()=>db=db||new Promise((ok,no)=>{const r
   return {set:(im,u)=>{u=okImg(u);if(im.dataset.u===u)return;im.dataset.u=u;if(u.startsWith('ph:')){im.src=BLANK;im.dataset.ph=u.slice(3)}else{im.removeAttribute('data-ph');im.src=u||BLANK}}}})();
 
 /* название на сайте одно, как на логотипе. Раньше опубликованная версия могла хранить старое латинское */
+/* в ленте разделов теперь значки-кнопки. Опубликованные раньше настройки переводим один раз, дальше решает переключатель в «Оформлении» */
+const lookFix=r=>r&&r.look&&!r.look.v?{...r,look:{...r.look,plates:false,v:2}}:r;
 const heroFix=r=>{const h=r&&r.hero;if(!h||h.v>=3)return r;const o={...h,v:3};if(h.t1==='Шоми'&&h.t2==='Душанбе'){o.t1='Shomi';o.t2='Dushanbe'}if(h.btn1==='Забронировать стол'||h.btn1==='Забронировать')o.btn1='Бронь';return {...r,hero:o}};
 let C,M=[],CATS=[],SUBI={},BYID={};
 /* время Душанбе (UTC+5): по нему включаются акции и день обеда */

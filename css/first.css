@@ -84,23 +84,26 @@ html[data-v=menu] .top{position:absolute}.dn .top{transform:translate3d(0,-105%,
 
 
 /* лента круглых медальонов: одна на весь сайт */
-.rb{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}.rb::-webkit-scrollbar{display:none}.rb.snap{scroll-snap-type:x proximity}.rb-i{scroll-snap-align:center}
-.rb.loop{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 16px,#000 48px,#000 calc(100% - 48px),rgba(0,0,0,.35) calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 16px,#000 48px,#000 calc(100% - 48px),rgba(0,0,0,.35) calc(100% - 16px),transparent)}
-.rb-t{position:relative;display:flex;width:max-content;min-width:100%;justify-content:center;padding:12px 0 12px}.rb.loop .rb-t{justify-content:flex-start;padding-left:14px;will-change:transform}
-.rb-i{flex:0 0 88px;width:88px;display:flex;flex-direction:column;align-items:center;gap:9px;-webkit-touch-callout:none}
+.rb{--rw:clamp(70px,calc((100vw - 14px)/4.5),92px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}.rb::-webkit-scrollbar{display:none}
+@supports (width:round(down,1px,1px)){.rb{--rw:round(down,clamp(70px,calc((100vw - 14px)/4.5),92px),1px)}}/* целые пиксели: круг без шва */
+/* край растворяется только там, где за ним есть ещё разделы */
+.rb.loop,.rb.ml,.rb.mr{--ml:#000;--mr:#000;-webkit-mask-image:linear-gradient(90deg,var(--ml) 0,#000 36px,#000 calc(100% - 36px),var(--mr));mask-image:linear-gradient(90deg,var(--ml) 0,#000 36px,#000 calc(100% - 36px),var(--mr))}.rb.loop,.rb.ml{--ml:transparent}.rb.loop,.rb.mr{--mr:transparent}
+.rb-t{position:relative;display:flex;width:max-content;min-width:100%;justify-content:center;padding:12px 0 12px}.rb.loop .rb-t,.rb.long .rb-t{justify-content:flex-start;padding-left:14px;padding-right:14px}.rb.loop .rb-t{padding-right:0;will-change:transform}
+.rb-i{flex:0 0 var(--rw);width:var(--rw);display:flex;flex-direction:column;align-items:center;gap:9px;-webkit-touch-callout:none;transition:opacity .22s}.rb-i.bye{opacity:0}
 /* раздел это настоящая тарелка на столе: ни кружка, ни рамки. Выбранную поднимают под свет */
 .rb-c{position:relative;width:68px;height:68px;display:grid;place-items:center;transition:transform .42s var(--spring)}
-.rb-c::before,.rb-c::after{content:"";position:absolute;pointer-events:none}.rb-c::before{inset:20% -4% -16% 0;background:radial-gradient(closest-side,var(--shd),transparent)}.rb-c::after{inset:-44%;background:radial-gradient(closest-side,rgba(255,200,122,.5),rgba(255,190,110,.16) 55%,transparent);opacity:0;transition:opacity .35s}
+.rb-c::before{content:"";position:absolute;pointer-events:none;inset:20% -4% -16% 0;background:radial-gradient(closest-side,var(--shd),transparent)}
 .rb-c img{position:relative;z-index:1;width:68px;height:68px;object-fit:contain;transition:transform .5s var(--spring),filter .35s}
 .rb-l{font:400 16px/18px var(--d);white-space:nowrap;transition:color .25s}
-#rail .rb-i:not(.on) img{filter:brightness(.72) saturate(.85)}#rail .rb-i:not(.on) .rb-l{color:var(--mut)}
-.rb-i.on .rb-c::after{opacity:1}.rb-i.on img{transform:translateY(-3px) scale(1.12)}.rb-i.on .rb-l{color:var(--br)}
+#rail .rb-i:not(.on) .rb-l{color:var(--mut)}
+.rb-i.on .rb-l{color:var(--br)}
 .rb-i:active .rb-c,.rb-i.press .rb-c{transform:scale(.9);transition-duration:.08s}
 .rb-i:focus-visible{outline:0}.rb-i:focus-visible .rb-l{outline:1px solid var(--br);outline-offset:4px}
-#rail .rb-t{padding:12px 0 6px}#rail .rb-c,#rail .rb-c img{width:60px;height:60px}#rail .rb-i{gap:10px}
-[data-theme=light] #rail .rb-i:not(.on) img{filter:none;opacity:.82}[data-theme=light] .rb-c::after{background:radial-gradient(closest-side,rgba(222,160,70,.42),transparent)}
-/* если в админке выбраны золотые значки вместо тарелок */
-.lin .rb-c,i.lin{border-radius:50%;background:radial-gradient(ellipse 78% 58% at 50% 4%,rgba(255,238,208,.22),transparent 78%),linear-gradient(180deg,#38322f,#171413);box-shadow:inset 0 1px 0 rgba(255,240,214,.16),0 0 0 1px rgba(183,153,90,.5)}.lin .rb-c img,i.lin img{width:62%!important;height:62%!important}[data-theme=light] .lin .rb-c,[data-theme=light] i.lin{background:linear-gradient(180deg,#fff,#ece2d0)}[data-theme=light] .lin img{filter:brightness(.6)!important}
+#rail .rb-t{padding:12px 0 6px}#rail .rb.long .rb-t{padding-left:14px;padding-right:14px}#rail .rb-c,#rail .rb-c img{width:60px;height:60px}#rail .rb-i{gap:10px}
+/* значок раздела это кнопка: выпуклый круг с золотым ободком. Выбранный раздел залит золотом */
+.lin .rb-c,i.lin{border-radius:50%;background:linear-gradient(180deg,#403834,#211d1b);box-shadow:inset 0 0 0 1px rgba(220,185,130,.55),inset 0 2px 1px rgba(255,240,214,.14),0 5px 10px -3px rgba(0,0,0,.6)}.lin .rb-c::before,i.lin::before{display:none}.rb-i .rb-c{transition:transform .42s var(--spring),background-color .2s}.lin .rb-c img,i.lin img{width:72%!important;height:72%!important;filter:brightness(1.12)}
+.lin.on .rb-c,.lin.press .rb-c,.md.on i.lin{background:var(--brass);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 5px 10px -3px rgba(0,0,0,.6)}.lin.on img,.lin.press img,.md.on i.lin img{filter:brightness(0)}
+[data-theme=light] .lin .rb-c,[data-theme=light] i.lin{background:linear-gradient(180deg,#fff,#efe6d6);box-shadow:inset 0 0 0 1px rgba(135,90,28,.5),0 5px 10px -3px rgba(74,50,24,.32)}[data-theme=light] .lin:not(.on) img,[data-theme=light] .md:not(.on) i.lin img{filter:brightness(.4) saturate(1.2)}[data-theme=light] .lin.on .rb-c,[data-theme=light] .lin.press .rb-c,[data-theme=light] .md.on i.lin{background:linear-gradient(180deg,#eecb8f,#c99a55)}[data-theme=light] .lin.on img,[data-theme=light] .lin.press img,[data-theme=light] .md.on i.lin img{filter:brightness(0)}
 .wait{animation:sk .6s ease-in-out infinite alternate}
 /* пока данные едут: силуэты на своих местах, чтобы ничего не прыгало */
 .sk-c{flex:0 0 58px;height:58px;margin:0 9px 22px;border-radius:50%}.sk-f{aspect-ratio:1/.92;margin:0 -20px}.sk-t{height:83px;overflow:hidden}.sk-t.f{height:191px;padding-top:4px}.sk-b{height:54px;border-radius:14px}.sk-l{display:block;height:20px;margin-top:14px;border-radius:6px;width:70%}.sk-l.s{width:40%;height:15px;margin-top:10px}.sk-q{aspect-ratio:1;border-radius:16px}
@@ -112,10 +115,10 @@ html[data-v=menu] .top{position:absolute}.dn .top{transform:translate3d(0,-105%,
 .dock{position:fixed;z-index:28;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:2px max(6px,env(safe-area-inset-right)) calc(2px + var(--sb)) max(6px,env(safe-area-inset-left));background:var(--dock);transition:transform .26s var(--ease),visibility 0s}
 .dock::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:34px;background:linear-gradient(transparent,var(--dock));opacity:.75;pointer-events:none}
 .dock button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;height:58px;font:400 18px/1 var(--d);color:var(--ink);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:color .2s}.dock span{white-space:nowrap;transition:transform .42s var(--spring)}
-.dock .on{color:var(--br)}.dock button::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 0,rgba(255,206,142,.3),transparent);opacity:0;transition:opacity .35s}.dock button:active::before,.dock .press::before{opacity:1;transition-duration:.04s}.dock button:active span,.dock .press span{transform:scale(.93);transition-duration:.08s}
+.dock .on{color:var(--br)}.dock button::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 78% at 50% 0,rgba(255,206,142,.3),transparent);opacity:0;transition:opacity .35s}.dock button:active::before,.dock .press::before{opacity:1;transition-duration:.04s}.dock button:active span,.dock .press span{transform:scale(.93);transition-duration:.08s}
 .dock button:focus-visible{outline-offset:-6px}
 /* свет падает на открытое */
-.dk{position:absolute;top:0;left:max(6px,env(safe-area-inset-left));width:calc((100% - max(6px,env(safe-area-inset-left)) - max(6px,env(safe-area-inset-right)))/4);height:58px;transform:translate3d(calc(var(--i,0)*100%),0,0);transition:transform .45s var(--ease),opacity .25s;opacity:0;pointer-events:none;background:radial-gradient(58% 80% at 50% 0,rgba(255,206,142,.26),transparent)}.dk::before{content:"";display:block;height:1px;margin:0 18%;background:linear-gradient(90deg,transparent,var(--br),transparent)}.act .dk{opacity:1}
+.dk{position:absolute;top:0;left:max(6px,env(safe-area-inset-left));width:calc((100% - max(6px,env(safe-area-inset-left)) - max(6px,env(safe-area-inset-right)))/4);height:58px;transform:translate3d(calc(var(--i,0)*100%),0,0);transition:transform .45s var(--ease),opacity .25s;opacity:0;pointer-events:none;background:radial-gradient(46% 72% at 50% 0,rgba(255,206,142,.26),transparent)}.dk::before{content:"";display:block;height:1px;margin:0 18%;background:linear-gradient(90deg,transparent,var(--br),transparent)}.act .dk{opacity:1}
 .dock b{position:absolute;top:7px;left:calc(50% + 24px);min-width:18px;color:var(--br);font:600 13px/18px var(--t);text-align:center;font-variant-numeric:tabular-nums}
 .kb .dock{transform:translate3d(0,110%,0);visibility:hidden;transition:transform .16s,visibility 0s .16s}
 @media (max-width:350px){.wrap,.htx{padding-left:16px;padding-right:16px}.cta .btn{padding:0 8px;font-size:18px}.pq+.pq{margin-left:14px;padding-left:14px}.pq b{font-size:22px}.pq span{font-size:12px}.open i{margin-right:5px}.dock button{font-size:16.500px}}

@@ -14,7 +14,7 @@ const RT={'dish/096-w.webp':'860/447','dish/f04.webp':'4/3','dish/f05.webp':'4/3
 const pic=u=>`<span class="cl"${ratio(u)}><img${soft(u)} ${src(u)} alt="" loading="lazy" decoding="async"></span>`;
 /* лицо раздела: тарелка с этим блюдом. Загрузили свой значок в админке, покажем его. Выключили тарелки, вернутся золотые значки */
 const PLT=new Set(['salad','soup','hot','grill','fish','pizza','rolls','side','dessert','drinks','coffee','*h']);
-const face=(c,big)=>{if(/^ph:/.test(c.ico||''))return {u:c.ico};if(C.look.plates===false)return {u:ico(c.ico),lin:1};const m=leadOf(M.filter(m=>c.id==='*h'?m.t==='h':m.c===c.id))||M.find(m=>m.c===c.id&&m.i);if(big&&m)return {u:m.l||m.i};if(PLT.has(c.id))return {u:`plates/${c.id==='*h'?'hits':c.id}.webp`};return m?{u:m.i||m.l}:{u:ico(c.ico),lin:1}};
+const face=(c,big)=>{if(/^ph:/.test(c.ico||''))return {u:c.ico};const m=leadOf(M.filter(m=>c.id==='*h'?m.t==='h':m.c===c.id))||M.find(m=>m.c===c.id&&m.i);if(big&&m)return {u:m.l||m.i};if(C.look.plates===false)return {u:ico(c.ico),lin:1};if(PLT.has(c.id))return {u:`plates/${c.id==='*h'?'hits':c.id}.webp`};return m?{u:m.i||m.l}:{u:ico(c.ico),lin:1}};
 /* каждое шестое блюдо в списке подаётся крупно */
 const bigAt=(m,i)=>i%6===3&&m.l&&m.l!==m.i&&!RT[m.l]&&!SOFT.has(m.l);
 const row=(m,id,big)=>`<article class="it${m.i?'':' np'}${big?' sp':''}${m.stop?' off':''}" data-d="${m.id}"${id?` id="${m.id}"`:''}>${big?`<div class="ph">${pic(m.l)}</div>`:''}<div class="tx"><h3><button type="button">${nb(m.n)}${tag(m)}</button></h3>${m.d?`<p>${nb(m.d)}</p>`:''}<div class="mt">${price(m)}${portion(m)?`<span>${portion(m)}</span>`:''}</div></div>${m.i&&!big?`<div class="ph">${pic(m.i)}</div>`:''}<div class="qa" data-qa="${m.id}"></div></article>`;
