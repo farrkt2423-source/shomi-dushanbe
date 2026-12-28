@@ -119,7 +119,7 @@ function factGo(){const h=C.hero,b=$('#pqA'),p=C.promos.find(p=>h.fact1&&p.badge
 /* фото на первом экране: сразу грузим только то, что нужно для темы, второе потом, в тишине */
 function heroPic(){const N=C.hero.night,D=C.hero.day||N,base=window.CONTENT.hero;[['#hN',N,base.night],['#hD',D,base.day]].forEach(([q,u,b])=>{const im=$(q);if(u!==b)$$('source',im.parentNode).forEach(s=>s.remove());PH.set(im,u);const got=()=>im.naturalWidth>1&&im.offsetParent&&root.classList.add('got');im.complete?got():im.addEventListener('load',got)})}
 setTimeout(()=>{const im=$(root.dataset.theme==='light'?'#hN':'#hD');im.loading='eager'},5000);
-new IntersectionObserver(a=>$('#hero').classList.toggle('rest',!a[0].isIntersecting)).observe($('.htx'));
+new IntersectionObserver(a=>$('#hero').classList.toggle('rest',!a[0].isIntersecting)).observe($('#dishes'));
 function home(){
   $$('[data-t]').forEach(e=>{const v=at(e.dataset.t);const t=v==null?'':nb(v);if(e.textContent!==t)e.textContent=t;if(e.matches('.btn,.mut'))e.hidden=!v});$$('[data-tel]').forEach(e=>{e.href='tel:'+dig(C.phone)});$('.hcall').setAttribute('aria-label',(C.hero.call||'Позвонить')+': '+C.phone);$('.hcall').hidden=!C.hero.call;
   $('.lead i').hidden=!C.hero.lead2;$('#pqA').hidden=!C.hero.fact1;$('#pqB').hidden=!C.hero.time1;factGo();$('.award').hidden=!C.atmos.award;$$('.foot p').forEach(p=>p.hidden=!p.textContent);

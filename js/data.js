@@ -22,7 +22,7 @@ const PH=(()=>{let db;const mem={},open=()=>db=db||new Promise((ok,no)=>{const r
   return {set:(im,u)=>{u=okImg(u);if(im.dataset.u===u)return;im.dataset.u=u;if(u.startsWith('ph:')){im.src=BLANK;im.dataset.ph=u.slice(3)}else{im.removeAttribute('data-ph');im.src=u||BLANK}}}})();
 
 /* название на сайте одно, как на логотипе. Раньше опубликованная версия могла хранить старое латинское */
-const heroFix=r=>{const h=r&&r.hero;if(!h||h.v)return r;const o={...h,v:2};if(h.t1==='Shomi'&&h.t2==='Dushanbe'){o.t1='Шоми';o.t2='Душанбе'}if(h.btn1==='Забронировать стол')o.btn1='Забронировать';return {...r,hero:o}};
+const heroFix=r=>{const h=r&&r.hero;if(!h||h.v>=3)return r;const o={...h,v:3};if(h.t1==='Шоми'&&h.t2==='Душанбе'){o.t1='Shomi';o.t2='Dushanbe'}if(h.btn1==='Забронировать стол'||h.btn1==='Забронировать')o.btn1='Бронь';return {...r,hero:o}};
 let C,M=[],CATS=[],SUBI={},BYID={};
 /* время Душанбе (UTC+5): по нему включаются акции и день обеда */
 const dush=()=>{const d=new Date(Date.now()+18e6);return {iso:d.toISOString().slice(0,10),wd:d.getUTCDay()||7}};

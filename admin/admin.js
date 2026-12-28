@@ -32,7 +32,7 @@ let P,D,ver=null,U=[],R=[],lastK='',lastT=0,view='home';
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('В браузере закончилось место, черновик не сохранился');return false}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const KD=DEMO?'shomi_demo_draft':'shomi_draft';
 /* название на сайте одно, как на логотипе. Раньше опубликованная версия могла хранить старое латинское */
-const heroFix=r=>{const h=r&&r.hero;if(!h||h.v)return r;const o={...h,v:2};if(h.t1==='Shomi'&&h.t2==='Dushanbe'){o.t1='Шоми';o.t2='Душанбе'}if(h.btn1==='Забронировать стол')o.btn1='Забронировать';return {...r,hero:o}};
+const heroFix=r=>{const h=r&&r.hero;if(!h||h.v>=3)return r;const o={...h,v:3};if(h.t1==='Шоми'&&h.t2==='Душанбе'){o.t1='Shomi';o.t2='Dushanbe'}if(h.btn1==='Забронировать стол'||h.btn1==='Забронировать')o.btn1='Бронь';return {...r,hero:o}};
 const full=r=>{r=heroFix(r);const o=copy(DEF);for(const k in r)o[k]=r[k]&&typeof r[k]==='object'&&!Array.isArray(r[k])&&k!=='subico'?{...o[k],...r[k]}:r[k];const x=copy(o),id=a=>(Array.isArray(a)?a:[]).filter(v=>v&&/^[\w-]{1,40}$/.test(v.id));x.items=id(x.items);x.cats=id(x.cats);x.promos=id(x.promos);x.order=id(x.order).filter(v=>DEF.order.some(d=>d.id===v.id));x.items.forEach(m=>{m.v=(Array.isArray(m.v)?m.v:[]).map(a=>[String(a&&a[0]||''),+(a&&a[1])||''])});x.promos.forEach(p=>{p.days=(Array.isArray(p.days)?p.days:[]).map(Number)});x.look.speed=+x.look.speed||26;return x};
 const good=c=>c&&Array.isArray(c.items)&&Array.isArray(c.cats)&&Array.isArray(c.promos)&&c.hero&&c.look;
 async function load(){
