@@ -34,10 +34,9 @@ h2{font-size:34px;line-height:1.08}
 .sc .top,html[data-v=menu] .top,html[data-v=find] .top{background:var(--bg)}
 html[data-v=menu] .top{position:absolute}.dn .top{transform:translate3d(0,-105%,0)}
 .logo img{height:46px;width:auto}html[data-theme=light] .logo img{filter:brightness(.55) saturate(1.5)}
-.tact{display:flex;align-items:center;gap:6px}.tnav,.bk,.cbtn,.fnd,.call.bkm{display:none}.tbl{font-size:14px;color:var(--br);padding:6px 12px;border:1px solid var(--ln2);border-radius:99px}.tbl:not([hidden])~.call span{display:none}
-.call{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:46px;padding:0 17px 0 13px;border-radius:99px;background:var(--gl);font-size:15px;font-weight:500}.call svg{width:21px;height:21px;color:var(--br)}.tbl:not([hidden])~.call{padding:0}
-/* в шапке одно действие: пока «Забронировать» видно на первом экране, здесь звонок, дальше бронь. Гостю за столом бронь не нужна */
-.past .tbl[hidden]~.call{display:none}.past .tbl[hidden]~.bkm{display:flex;padding:0 16px;color:var(--br);animation:bkm .24s var(--ease)}@keyframes bkm{from{opacity:.2}}.call:active{transform:scale(.95)}
+.tact{display:flex;align-items:center;gap:6px}.top .tnav{display:none}.tbl{font-size:14px;color:var(--br);padding:6px 12px;border:1px solid var(--ln2);border-radius:99px}
+/* одно действие в шапке, оно же единственная кнопка брони на сайте */
+.rsv{height:44px;padding:0 17px;border-radius:99px;background:var(--gl);color:var(--br);font-size:15px;font-weight:600;text-align:center;white-space:nowrap;transition:transform .42s var(--spring),background-color .16s}.rsv:active{transform:scale(.95);transition-duration:.09s}
 .sm .disc{fill:currentColor;stroke:none;transform-origin:center;transition:transform .5s var(--ease)}.sm .bite{transition:transform .5s var(--ease)}.sm .rays{transform-origin:center;transition:transform .5s var(--ease),opacity .3s;transform:scale(.4) rotate(-50deg);opacity:0}
 [data-theme=light] .sm .disc{transform:scale(.62)}[data-theme=light] .sm .bite{transform:translate(12px,-10px)}[data-theme=light] .sm .rays{transform:none;opacity:1}
 
@@ -63,7 +62,7 @@ html[data-v=menu] .top{position:absolute}.dn .top{transform:translate3d(0,-105%,
 .hero h1{font-size:clamp(52px,16.800vw,76px);line-height:.92;letter-spacing:-.012em}.hero h1 span{display:block}
 .lead{margin-top:11px;font-size:17px;line-height:1.35;text-wrap:balance;color:var(--ink)}.lead i{font-style:normal}
 /* главная кнопка залита золотом и шире, бронь рядом спокойнее */
-.cta{display:flex;gap:10px;margin-top:17px}.cta .btn{flex:1 1 0;padding:0 8px;white-space:nowrap}.cta .gold{flex-grow:1.45;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 22px rgba(220,185,130,.16)}
+.cta{display:flex;gap:10px;margin-top:17px}.cta .btn{flex:1 1 0;padding:0 8px;white-space:nowrap}.hcall svg{width:20px;height:20px;color:var(--br)}.cta .gold{flex-grow:1.45;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 22px rgba(220,185,130,.16)}
 /* две плашки по одной сетке с кнопками */
 .plq{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:10px}
 .pq{display:grid;align-content:center;gap:3px;min-height:64px;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg,#322d2a,#262120);box-shadow:inset 0 1px 0 rgba(255,240,214,.1),0 3px 8px rgba(0,0,0,.28);line-height:1.15;transition:transform .42s var(--spring)}button.pq:active{transform:scale(.965);transition-duration:.09s}[data-theme=light] .pq{background:linear-gradient(180deg,#fff,#f7f1e6);box-shadow:inset 0 1px 0 #fff,0 3px 9px rgba(110,78,36,.14)}
@@ -101,16 +100,20 @@ html[data-v=menu] .top{position:absolute}.dn .top{transform:translate3d(0,-105%,
 .dk{position:absolute;top:0;left:max(6px,env(safe-area-inset-left));width:calc((100% - max(6px,env(safe-area-inset-left)) - max(6px,env(safe-area-inset-right)))/4);height:3px;transform:translate3d(calc(var(--i,0)*100%),0,0);transition:transform .38s var(--ease),opacity .2s;opacity:0;pointer-events:none}.dk::before{content:"";display:block;width:30px;height:3px;margin:0 auto;border-radius:0 0 3px 3px;background:var(--gb);box-shadow:0 1px 9px rgba(220,185,130,.55)}.act .dk{opacity:1}
 .dock b{position:absolute;top:5px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gb);color:var(--gt);box-shadow:0 0 0 2px var(--dock);font-size:12px;font-weight:700;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
 .kb .dock{transform:translate3d(0,110%,0);visibility:hidden;transition:transform .16s,visibility 0s .16s}
-@media (max-width:350px){.wrap,.htx{padding-left:16px;padding-right:16px}.cta{gap:8px}.cta .btn{font-size:14px;padding:0 4px}.cta .gold{flex-grow:1.2}.plq{gap:8px}.pq,button.pq{padding:8px 10px}.pq b{font-size:18px}.pq span{font-size:12px}.open i{margin-right:5px}.call{padding:0 14px 0 11px}.past .tbl[hidden]~.bkm{padding:0 12px;font-size:14px}}
+@media (max-width:350px){.wrap,.htx{padding-left:16px;padding-right:16px}.cta{gap:8px}.cta .btn{font-size:14px;padding:0 4px}.cta .gold{flex-grow:1.2}.plq{gap:8px}.pq,button.pq{padding:8px 10px}.pq b{font-size:18px}.pq span{font-size:12px}.open i{margin-right:5px}.rsv{padding:0 13px;font-size:14px}}
 /* невысокий экран (Safari с панелями): название в одну строку, стейку остаётся место */
 @media (max-height:735px) and (max-width:959px){[data-theme=light] .hpic{--w:min(108vw,49svh)}.hero h1 span{display:inline}.hero h1{font-size:clamp(38px,13.400vw,62px)}.rbh .rb-t{padding:8px 0 9px}.rbh{min-height:97px}}
 @media (max-height:600px) and (max-width:959px){.hpic{min-height:25svh}.lead{margin-top:7px;font-size:16px}.cta{margin-top:12px}.pq{min-height:56px;padding:7px 12px}.rbh{margin-top:0}}
 @media (min-width:700px) and (max-width:959px){.hero h1 span{display:inline}.htx{max-width:680px;width:100%;margin:0 auto}}
 @media (min-width:960px){
- :root{--hh:80px;--rh:80px}body{padding-bottom:0}.dock{display:none}html[data-v=menu] .top{position:fixed}.top{padding:var(--st) 40px 0;max-width:1260px;margin:0 auto}.sc .top::before,html[data-v=menu] .top::before,html[data-v=find] .top::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:var(--bg);box-shadow:0 1px var(--ln)}.logo img{height:56px}
- .tnav{display:flex;gap:8px}.tnav button{min-height:46px;padding:0 16px;font-size:16px}.tact{gap:10px}.past .tbl[hidden]~.call{display:flex}.past .tbl[hidden]~.bkm{display:none}.fnd{display:grid}.call{background:none;padding:0 8px;font-size:16px;font-weight:400}.bk,.cbtn{display:inline-flex}.bk{order:-1}.cbtn b{font-weight:700}html[data-v=home]:not(.past) .bk{visibility:hidden}
+ :root{--hh:80px;--rh:80px}body{padding-bottom:0}html[data-v=menu] .top{position:fixed}.top{padding:var(--st) 40px 0;max-width:1260px;margin:0 auto}.sc .top::before,html[data-v=menu] .top::before,html[data-v=find] .top::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:var(--bg);box-shadow:0 1px var(--ln)}.logo img{height:56px}
+ .top .tnav{display:flex;gap:4px;margin-right:auto;margin-left:26px}.tnav button{min-height:46px;padding:0 14px;font-size:16px}.tact{gap:8px;margin-right:330px}
+ /* та же самая панель, что внизу на телефоне: на компьютере она стоит в шапке справа. Второй корзины и второго меню в коде нет */
+ .dock{z-index:31;top:var(--st);bottom:auto;left:auto;right:max(40px,calc(50vw - 590px));width:322px;height:80px;padding:0;display:flex;align-items:center;justify-content:flex-end;gap:2px;background:none;box-shadow:none}.dn .dock{transform:translate3d(0,-105%,0)}.dk,.dock [data-dock=secs]{display:none}
+ .dock button{display:flex;align-items:center;gap:8px;height:46px;padding:0 13px;font-size:16px;font-weight:400;color:var(--ink)}.dock button::before{inset:0;border-radius:12px}.dock .on{color:var(--br)}.dock [data-dock=find] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dock b{position:relative;top:auto;left:auto;order:3;box-shadow:none}
  .hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;min-height:min(800px,100svh);max-width:1260px;margin:0 auto;padding:90px 40px 14px;overflow:visible;background:none}[data-theme=light] .pan{width:auto;margin:0 auto}.hero::after{display:none}html:not([data-theme=light]) .hero::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:linear-gradient(#030202 0 55%,var(--bg))}.view{isolation:isolate}
  .hpic{order:2;margin:0;height:min(560px,calc(100svh - 250px));min-height:300px}.pan{left:0;right:0;top:0;width:auto;height:100%;aspect-ratio:auto;margin:0 auto}.zm{background-size:contain;background-position:50%;background-repeat:no-repeat}
  .htx{padding:0;max-width:520px}.hero h1{font-size:clamp(76px,8.200vw,116px)}.lead{font-size:20px}.cta{margin-top:28px}.plq{margin-top:12px}.rbh{order:3;grid-column:1/-1;min-width:0;padding-top:14px}
 }
+@media (min-width:960px) and (max-width:1100px){.top .tnav{gap:0;margin-left:14px}.tnav button{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*:not(.late),*::before,*::after{animation:none!important;transition:none!important}}

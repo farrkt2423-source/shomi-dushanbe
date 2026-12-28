@@ -31,7 +31,7 @@ const Ribbon=(()=>{
   new IntersectionObserver(a=>{seen=a[0].isIntersecting;play()}).observe(rb);setTimeout(()=>{ready=true;play()},1200);RM.addEventListener('change',build);
   new ResizeObserver(()=>{if(rb.clientWidth&&rb.clientWidth!==w0){w0=rb.clientWidth;build()}}).observe(rb);
   /* экран сменился: переезжаем и отмечаем раздел */
-  function move(v,c){const host=$(v==='menu'?'#rail':'#secs'),same=rb.parentNode===host;on=v==='menu'?c:'';if(!same){host.appendChild(rb);if(!auto&&w0===rb.clientWidth){rb.scrollLeft=sx;norm();paint();center(false)}else if(rb.clientWidth){w0=rb.clientWidth;build()}}else{paint();center()}}
+  function move(v,c){const host=$(v==='menu'&&!WIDE.matches?'#rail':'#secs'),same=rb.parentNode===host;on=v==='menu'?c:'';if(!same){host.appendChild(rb);if(!auto&&w0===rb.clientWidth){rb.scrollLeft=sx;norm();paint();center(false)}else if(rb.clientWidth){w0=rb.clientWidth;build()}}else{paint();center()}}
   return {move,stop,center,refresh:()=>{w0=rb.clientWidth;build()},state:()=>({auto,manual,loop,W,on})};
 })();
 window.ShomiRibbon=Ribbon;

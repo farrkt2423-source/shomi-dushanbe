@@ -26,10 +26,13 @@ function show(st,dir=0,keep=false){const same=key(st)===key(cur),was=cur;cur={v:
 /* переход вперёд. Если открыта шторка, новый экран занимает её место в истории */
 function nav(v,c='',keep=false){if(v==='menu'&&!c)c=lastCat&&CATS.some(x=>x.id===lastCat)?lastCat:CATS[0].id;const st={v,c},re=!!sheet;save();if(sheet)hide();
   if(key(st)===key(cur)){if(re)put(st,true);scrollTo({top:0,behavior:RM.matches?'instant':'smooth'});return dock()}put(st,re);show(st,1,keep)}
-let closing=false;
-function openS(id,o={}){const st={...cur,sh:id};if(sheet&&sheet.id==='s-'+id)return;if(sheet){hide(true);put(st,true)}else put(st);back0=document.activeElement;const el=$('#s-'+id);sheet=el;root.dataset.sh=id;el.hidden=false;$('#ov').hidden=false;el.style.transform='';const b=$('.shb',el);if(b)b.scrollTop=0;
+/* пока открыта шторка, всё под ней недоступно ни пальцу, ни клавиатуре, ни голосовому помощнику. Под «Разделами» нижняя панель остаётся живой */
+const behind=id=>{[$('#top'),...Object.values(VW)].forEach(e=>{e.inert=!!id});$('#dock').inert=!!id&&(id!=='sec'||WIDE.matches);const r=$('#rsv');if(r)r.setAttribute('aria-expanded',id==='book')};
+/* ссылки «Зал, Банкеты, Контакты» в одном экземпляре: на компьютере стоят в шапке, на телефоне в шторке «Разделы» */
+const place=()=>{const n=$('#tnav');WIDE.matches?$('#top .logo').after(n):$('#abt').append(n)};place();WIDE.addEventListener('change',()=>{place();drawSide();Ribbon.move(cur.v,cur.c)});
+function openS(id,o={}){const st={...cur,sh:id};if(sheet&&sheet.id==='s-'+id)return;if(sheet){hide(true);put(st,true)}else put(st);if(!sheet)back0=document.activeElement;const el=$('#s-'+id);sheet=el;root.dataset.sh=id;el.hidden=false;$('#ov').hidden=false;el.style.transform='';const b=$('.shb',el);if(b)b.scrollTop=0;behind(id);
   root.classList.add('lock');void el.offsetWidth;el.classList.add('on');$('#ov').classList.add('on');dock();el.tabIndex=-1;if(!o.keep)el.focus({preventScroll:true})}
-function hide(swap){const el=sheet;if(!el)return;sheet=null;el.classList.remove('on');el.style.transform='';if(!swap){$('#ov').classList.remove('on');root.classList.remove('lock');if(el.id==='s-sec')setTimeout(()=>{if(!sheet)delete root.dataset.sh},RM.matches?0:320);else delete root.dataset.sh}
+function hide(swap){const el=sheet;if(!el)return;sheet=null;el.classList.remove('on');el.style.transform='';if(!swap){behind('');$('#ov').classList.remove('on');root.classList.remove('lock');if(el.id==='s-sec')setTimeout(()=>{if(!sheet)delete root.dataset.sh},RM.matches?0:320);else delete root.dataset.sh}
   setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true;if(!sheet)$('#ov').hidden=true},RM.matches?0:340);if(!swap&&back0&&back0.isConnected)back0.focus({preventScroll:true});dispatchEvent(new CustomEvent('shomi:closed',{detail:el.id}));dock()}
 function closeS(){if(!sheet)return;if(history.state&&history.state.sh)history.back();hide()}
 addEventListener('popstate',e=>{const st=e.state||{v:'home',c:''};if(sheet&&!st.sh)hide();if(st.sh&&!sheet)put({v:st.v,c:st.c},true);if(key(st)!==key(cur)){save();show(st,0)}});
@@ -49,7 +52,7 @@ function dock(){const o=sheet&&{'s-cart':'cart','s-sec':'secs'}[sheet.id],a=o||c
 /* верх прячется при движении вниз и возвращается при движении вверх */
 addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-lastY;lastY=y;if(root.classList.contains('lock'))return;anchor();if(hold){edge(y);return}acc=d>0===acc>0?acc+d:d;if(y<90)root.classList.remove('dn');else if(acc>14)root.classList.add('dn');else if(acc<-26)root.classList.remove('dn');edge(y);if(cur.v==='menu'&&Ribbon.state().auto){Ribbon.stop();Ribbon.center()}},{passive:true});
 /* пока видно большое название, логотип в шапке не повторяем */
-function edge(y){root.classList.toggle('sc',y>8);root.classList.toggle('past',cur.v!=='home'||y>innerHeight*.45);BAR()}
+function edge(y){root.classList.toggle('sc',y>8);BAR()}
 /* полоска вокруг часов телефона одного цвета с тем, что под ней */
 function BAR(){const c=root.dataset.theme==='light'?'#f3efe8':cur.v==='home'&&scrollY<=8&&!WIDE.matches?'#030202':'#1d1a19',m=$('#tcol');if(m.content!==c)m.content=c}
 /* клавиатура: нижняя панель уходит, шторка с полем поднимается над клавиатурой */
@@ -72,7 +75,8 @@ const medal=(c,on)=>`<button type="button" class="md${on?' on':''}" data-cat="${
 
 /* ================= меню: один раздел на экран ================= */
 let lastCat='';const hit=()=>M.filter(m=>m.t==='h');
-const drawSide=()=>{$('#mside').innerHTML=CATS.map(c=>`<button type="button" data-cat="${c.id}"><img ${src(ico(c.ico))} alt="" width="34" height="34"><span>${c.t}</span><small>${c.n}</small></button>`).join('')};
+/* список слева только на компьютере, лента только на телефоне: в коде страницы второго списка нет */
+const drawSide=()=>{$('#mside').innerHTML=!WIDE.matches?'':CATS.map(c=>`<button type="button" data-cat="${c.id}"><img ${src(ico(c.ico))} alt="" width="34" height="34"><span>${c.t}</span><small>${c.n}</small></button>`).join('');$$('#mside [data-cat]').forEach(x=>x.classList.toggle('on',cur.v==='menu'&&x.dataset.cat===cur.c))};
 /* длинные подразделы свёрнуты; что гость раскрыл, помним, чтобы «назад» вернул на то же место */
 const EXP=new Set();let G=[];
 function groups(c){const xs=M.filter(m=>m.c===c),lead=xs.find(m=>m.big&&m.l&&!m.stop)||xs.find(m=>m.t==='h'&&m.l&&m.v.length&&!m.stop)||null,n=Math.max(3,Math.min(20,C.look.prev|0||6)),gs=[...new Set(xs.map(m=>m.g))];return gs.map((g,j)=>{const ys=xs.filter(m=>m.g===g),L=ys.includes(lead)?lead:null,r=ys.filter(m=>m!==L);return {g,j,L,r,n:ys.length,cut:r.length>n+2?n:r.length,k:c+'/'+g}})}
@@ -137,24 +141,23 @@ function heroPic(){const N=C.hero.night,D=C.hero.day||N,base=window.CONTENT.hero
 setTimeout(()=>{const im=$(root.dataset.theme==='light'?'#hN':'#hD');im.loading='eager'},5000);
 new IntersectionObserver(a=>$('#hero').classList.toggle('rest',!a[0].isIntersecting)).observe($('.htx'));
 function home(){
-  $$('[data-t]').forEach(e=>{const v=at(e.dataset.t);e.textContent=v==null?'':nb(v);if(e.matches('.btn,.mut'))e.hidden=!v});$$('[data-tel]').forEach(e=>{e.href='tel:'+dig(C.phone)});$('.call').setAttribute('aria-label','Позвонить в ресторан: '+C.phone);
+  $$('[data-t]').forEach(e=>{const v=at(e.dataset.t);e.textContent=v==null?'':nb(v);if(e.matches('.btn,.mut'))e.hidden=!v});$$('[data-tel]').forEach(e=>{e.href='tel:'+dig(C.phone)});$('.hcall').setAttribute('aria-label',(C.hero.call||'Позвонить')+': '+C.phone);$('.hcall').hidden=!C.hero.call;
   $('.lead i').hidden=!C.hero.lead2;$('#pqA').hidden=!C.hero.fact1;$('#pqB').hidden=!C.hero.time1;factGo();$('.award').hidden=!C.atmos.award;$$('.foot p').forEach(p=>p.hidden=!p.textContent);
   heroPic();openNow();
   $('#secn').textContent=`${pl(M.length,'блюдо','блюда','блюд')} в ${CATS.length} разделах`;
-  const st={id:'*h',l:'Хиты',ico:'feast'};$('#med2').innerHTML=[...CATS.map(c=>medal(c)),...(hit().length?[medal(st)]:[])].join('');
   const [b,r]=starters();$('#hits').hidden=!b;if(b)$('#hl').innerHTML=feat(b)+`<div class="tls">${r.map(tile).join('')}</div><button type="button" class="btn wide" data-cat="*h">Все хиты</button>`;
   promos();
   const g=(C.atmos.gal||[]).filter(x=>!x.hide&&okImg(x.i));$('#gal').innerHTML=g.slice(0,3).map((x,i)=>`<button type="button" data-g="${i}" aria-label="${x.c||'Фото зала'}"><img ${src(x.i)} alt="" loading="lazy" decoding="async">${i===2&&g.length>3?`<span>Ещё ${g.length-3}</span>`:''}</button>`).join('');$('#g-body').innerHTML=g.map((x,i)=>`<figure id="gf-${i}"><img ${src(x.i)} alt="${x.c||'Зал ресторана'}" loading="lazy" decoding="async">${x.c?`<figcaption>${x.c}</figcaption>`:''}</figure>`).join('');
   $$('[data-cards]').forEach(e=>{const k=e.dataset.cards,xs=(C[k].cards||[]).filter(c=>!c.hide);e.innerHTML=xs.map(k==='contacts'?plC:accC).join('')});$('#points').innerHTML=(C.events.points||[]).filter(c=>!c.hide).map(ptC).join('');
   $('#days').innerHTML=C.lunch.days.map((d,i)=>`<button type="button" aria-pressed="false" aria-label="${d.n}">${D2[low(d.n)]||d.n.slice(0,3)}</button>`).join('');const w=dush().wd-1;lunchDay(w<C.lunch.days.length?w:0);
-  const bl=$('#blocks');C.order.forEach(o=>{const s=okId(o.id)&&document.getElementById(o.id);if(s&&s.matches('.blk')){s.hidden=!o.on;bl.appendChild(s);$$(`.tnav [data-sec="${o.id}"]`).forEach(a=>a.hidden=!o.on)}});}
+  const bl=$('#blocks');C.order.forEach(o=>{const s=okId(o.id)&&document.getElementById(o.id);if(s&&s.matches('.blk')){s.hidden=!o.on;bl.appendChild(s);$$(`#tnav [data-sec="${o.id}"]`).forEach(a=>a.hidden=!o.on)}});}
 $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lunchDay([...b.parentNode.children].indexOf(b))});
 $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;openS('gal');const f=$('#gf-'+b.dataset.g);$('#g-body').scrollTop=f.offsetTop-60});
 const toSec=id=>{if(sheet&&cur.v==='home')closeS();const go=()=>{const e=document.getElementById(id);if(e&&!e.hidden)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-(id==='hero'?0:70)),behavior:PREVIEW||RM.matches?'instant':'smooth'})};if(cur.v!=='home'){nav('home');requestAnimationFrame(go)}else go()};
 
 /* ================= нажатия ================= */
 function pick(c){Ribbon.stop();if(c==='*h')return sheet?(put({...cur},true),hide(),goFind('h')):goFind('h');nav('menu',c)}
-const ACT={find:()=>goFind(),back:()=>!PREVIEW&&cur.v!=='home'?history.back():nav('home'),close:closeS,secs:()=>{Ribbon.stop();$$('#med2 .md').forEach(b=>b.classList.toggle('on',cur.v==='menu'&&b.dataset.cat===cur.c));openS('sec')}};
+const ACT={find:()=>goFind(),back:()=>!PREVIEW&&cur.v!=='home'?history.back():nav('home'),close:closeS,secs:()=>{Ribbon.stop();const st={id:'*h',l:'Хиты',ico:'feast'};$('#med2').innerHTML=[...CATS,...(hit().length?[st]:[])].map(c=>medal(c,cur.v==='menu'&&c.id===cur.c)).join('');openS('sec')}};
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
   if(b=q('[data-cat]')){buzz();return pick(b.dataset.cat)}
   if(b=q('[data-act]')){const f=ACT[b.dataset.act];if(f)f(b);return}

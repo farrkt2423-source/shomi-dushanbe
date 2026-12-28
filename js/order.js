@@ -103,5 +103,6 @@ ACT.book=()=>{if(sheet&&sheet.id==='s-book')return closeS();B.step='f';B.sent=''
 /* цены в корзине всегда как в меню; чего больше нет, убираем */
 function fresh(){for(const [k,x] of Object.entries(cart)){const [id,i]=k.split('~'),m=BYID[id],v=m&&m.v[+i];if(!m||m.stop||m.v.length&&!v||!(x&&x.q>0)){delete cart[k];continue}x.p=v?v[1]:0;x.img=m.i||'';x.n=nameV(m,+i)}$$('[data-qa]').forEach(e=>delete e.dataset.n);sync();again();if(sheet&&sheet.id==='s-cart'&&step==='list')renderCart()}
 addEventListener('shomi:content',fresh);
-if(START.table){$('#tbl').hidden=false;$('#tbl').textContent='Стол '+START.table}
+/* гость уже за столом: бронь ему не нужна */
+if(START.table){$('#rsv').remove();$('#tbl').hidden=false;$('#tbl').textContent='Стол '+START.table}
 boot();
