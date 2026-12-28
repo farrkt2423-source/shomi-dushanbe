@@ -4,16 +4,15 @@
    дальше листает только палец. При «уменьшить движение» в настройках телефона стоит с самого начала. */
 'use strict';
 const Ribbon=(()=>{
-  const rb=$('#rb'),tr=$('#rbT');let W=0,loop=false,auto=false,manual=false,down=false,anim=null,on='',seen=false,ready=false,idle=0,w0=0,sx=0,swiped=false;const D=76;/* запас слева: иначе в начале круга край пустой и виден шов */
-  const list=()=>[...CATS,...(M.some(m=>m.t==='h')?[{id:'*h',l:'Хиты',t:'Хиты',ico:'feast'}]:[])];
-  const set=k=>list().map(c=>`<button type="button" class="rb-i" data-cat="${c.id}"${k===1?` aria-label="${c.t}"`:' tabindex="-1" aria-hidden="true"'}><span class="rb-c"><img ${src(ico(c.ico))} alt="" width="40" height="40" draggable="false"></span><span class="rb-l">${c.l}</span></button>`).join('');
+  const rb=$('#rb'),tr=$('#rbT');let W=0,loop=false,auto=false,manual=false,down=false,anim=null,on='',seen=false,ready=false,idle=0,w0=0,sx=0,swiped=false,first=true;const D=76;/* запас слева: иначе в начале круга край пустой и виден шов */
   const all=()=>[...tr.children],paint=()=>all().forEach(b=>{const x=b.dataset.cat===on;b.classList.toggle('on',x);x?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
-  function build(){if(!rb.clientWidth||!CATS.length)return;if(anim){anim.cancel();anim=null}tr.innerHTML=set(1);loop=false;rb.classList.remove('loop');
-    if(tr.scrollWidth>rb.clientWidth+2){tr.innerHTML=set(0)+set(1)+set(2);loop=true;rb.classList.add('loop');W=tr.children[list().length].offsetLeft-tr.children[0].offsetLeft}
+  function build(){if(!rb.clientWidth||!CATS.length)return;if(anim){anim.cancel();anim=null}/* круги уже стоят в готовой странице: не перерисовываем, только добавляем копии по краям */
+    all().forEach(b=>{if(b.hasAttribute('aria-hidden'))b.remove()});fill(tr,ribSet(1));loop=false;rb.classList.remove('loop','pre');
+    if(tr.scrollWidth>rb.clientWidth+2){tr.insertAdjacentHTML('afterbegin',ribSet(0));tr.insertAdjacentHTML('beforeend',ribSet(2));loop=true;rb.classList.add('loop');W=tr.children[ribList().length].offsetLeft-tr.children[0].offsetLeft}
     paint();if(!loop){auto=false;rb.scrollLeft=0;return}
     if(manual||RM.matches||!C.look.move||!tr.animate||PREVIEW){auto=false;rb.scrollLeft=W;on?center(false):align(false)}
     else{auto=true;rb.scrollLeft=0;const T=W/Math.min(80,Math.max(8,+C.look.speed||26))*1000;anim=tr.animate([{transform:`translate3d(${-D}px,0,0)`},{transform:`translate3d(${-W-D}px,0,0)`}],{duration:T,iterations:Infinity});
-      const b=on&&all().find(b=>b.dataset.cat===on);if(b)anim.currentTime=(((b.offsetLeft+b.offsetWidth/2-rb.clientWidth/2-D)/W+2)%1)*T;play()}}
+      const b=on&&all().find(b=>b.dataset.cat===on);anim.currentTime=first?(1-D/W)*T:0;first=false;if(b)anim.currentTime=(((b.offsetLeft+b.offsetWidth/2-rb.clientWidth/2-D)/W+2)%1)*T;play()}}
   const play=()=>{if(anim)seen&&ready?anim.play():anim.pause()};
   /* встаёт ровно там, где была, без скачка */
   function stop(){if(manual)return;manual=true;if(!auto)return;auto=false;const p=anim.effect.getComputedTiming().progress||0;anim.cancel();anim=null;const x=D+p*W;rb.scrollLeft=x<W*.5?x+W:x;sx=rb.scrollLeft}

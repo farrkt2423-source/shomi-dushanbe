@@ -45,7 +45,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const RM=matchMedia('(prefers-reduced-motion: reduce)'),WIDE=matchMedia('(min-width:960px)');
 const nb=t=>String(t).replace(/(^|[\s«(])([а-яё]{1,2}|\d+) (?=\S)/gi,'$1$2\u00a0');
 const pl=(n,a,b,c)=>{const x=n%100,y=n%10;return n+' '+(x>10&&x<20?c:y===1?a:y>1&&y<5?b:c)};
-const num=n=>(Math.round(n*100)/100).toLocaleString('ru-RU'),money=n=>num(n)+'\u00a0TJS';
+const num=n=>(Math.round(n*100)/100).toLocaleString('ru-RU').replace(/\s/g,'\u00a0'),money=n=>num(n)+'\u00a0TJS';
 const dig=t=>String(t).replace(/[^+\d]/g,''),low=t=>String(t).toLowerCase().replace(/ё/g,'е');
 const buzz=(n=8)=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

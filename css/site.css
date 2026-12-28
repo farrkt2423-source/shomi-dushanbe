@@ -3,7 +3,7 @@
 .ag{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding:14px 16px;border-radius:16px;background:var(--pn)}.ag small{display:block;color:var(--mut)}.ag b{color:var(--br);font-weight:600}
 [data-theme=light] .md i,[data-theme=light] .mdi{background:linear-gradient(180deg,#fff,#ece2d0);box-shadow:inset 0 1px 0 #fff,inset 0 -6px 10px -6px rgba(140,100,50,.28),0 0 0 1px #cdb487,0 5px 12px rgba(110,78,36,.2)}[data-theme=light] .md img,[data-theme=light] .mdi img{filter:brightness(.6) saturate(1.35)}[data-theme=light] .md.on i{box-shadow:0 0 0 2px #b98a22,0 0 14px rgba(185,138,34,.35)}
 /* фото проявляется на скатерти */
-.it .cl img{transition:opacity .28s}.it .cl img:not(.in){opacity:0}
+.ok .it .cl img{transition:opacity .28s}.ok .it .cl img:not(.in){opacity:0}
 /* открыта клавиатура: панель не мешает, шторка стоит над клавишами */
 .kb .sh.on{bottom:var(--kb,0px);max-height:calc(100dvh - var(--kb,0px) - 8px)}.kb .shf{padding-bottom:12px}.kb #toast{bottom:calc(var(--kb,0px) + 12px)}
 
@@ -39,6 +39,8 @@
 .rail{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top);box-shadow:0 1px var(--ln);transition:transform .34s var(--ease)}.dn .rail{transform:translate3d(0,-105%,0)}
 .mw{max-width:1180px;margin:0 auto;padding:0 20px}.mside{display:none}
 .lh{padding:26px 0 4px}.lh h1{font-size:44px;line-height:1}.lh p{color:var(--mut);margin-top:8px}
+/* каркас меню до загрузки скриптов: те же отступы и размеры, что у настоящих карточек */
+.ok .rsk{display:none}.rsk{height:87px;background:radial-gradient(circle at 38px 33px,var(--pn) 24.5px,transparent 25px) 0 0/76px 87px}html:not(.ok) #list .cl{animation:sk 1.3s ease-in-out infinite alternate}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}.chips button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--pn);font-size:15px}.chips small{color:var(--mut);margin-left:3px}.chips [aria-pressed=true]{background:var(--gb);color:var(--gt)}
 /* заголовок после прыжка встаёт под ленту категорий */
 .lh h1,.gr h2,.gr{scroll-margin-top:calc(var(--rh) + 14px)}.lh h1:focus,.gr h2:focus{outline:0}
@@ -114,4 +116,4 @@
  #toast{bottom:28px}.lock #toast{bottom:28px}
 }
 @media (hover:hover){.btn:hover{border-color:var(--br)}.btn.gold:hover{filter:brightness(1.08)}.tr button:hover,.top .tnav button:hover,.dock button:hover,.mside button:hover{color:var(--ink)}.chips button:hover,.find:hover,.nxb:hover,.pair:hover{background:var(--up)}.chips [aria-pressed=true]:hover{background:var(--gb)}.pl:hover{color:var(--ink)}.ft .pl:hover,.pl.has:hover{color:var(--gt);filter:brightness(1.08)}}
-@media (prefers-reduced-motion:reduce){*:not(.late),*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
