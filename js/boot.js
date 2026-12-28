@@ -1,6 +1,6 @@
 /* до первой отрисовки: тема, прокрутка сверху, номер стола и раздел из ссылки */
 (()=>{const R=document.documentElement;try{history.scrollRestoration='manual'}catch(e){}
-try{if(localStorage.getItem('shomi_theme')==='light')R.dataset.theme='light';
+try{if(localStorage.getItem('shomi_theme')==='light'){R.dataset.theme='light';document.getElementById('tcol').content='#f3efe8'}
 /* ресторан поставил своё главное фото: запасной силуэт стейка не показываем */
 const c=localStorage.getItem('shomi_content');if(c&&!(c.includes('"night":"cloth/hero-night.webp"')&&c.includes('"day":"cloth/hero-day.webp"')))R.classList.add('own')}catch(e){}
 const q=new URLSearchParams(location.search),t=(q.get('stol')||'').replace(/[^\dA-Za-zА-Яа-я-]/g,'').slice(0,6),m=(q.get('razdel')||'').replace(/[^\w-]/g,'');window.START={table:t,cat:m,preview:self!==top&&q.has('preview')};
