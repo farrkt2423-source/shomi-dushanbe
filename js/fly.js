@@ -22,8 +22,8 @@ const Fly=(()=>{
     if(from.matches('.pl,.stp button'))ring(from.getBoundingClientRect());
     if(live.size>=MAX){land();return}/* в воздухе уже шесть: корзина просто откликается */
     const a=origin(img,from),z=target(),n=k++,P=path(a,z,n),T=cl(560+P.D*.4,640,860),flat=a.ph&&(SOFT.has(m.l)||SOFT.has(m.i)||/^ph:/.test(m.i||m.l||''));
-    const e=document.createElement('div');e.className='flt'+(flat?' flat':'');e.setAttribute('aria-hidden','true');e.innerHTML='<i class="fg"></i><i class="fd"></i>';
-    let im;if(a.ph){im=new Image();im.decoding='sync';im.src=img.currentSrc||img.src}else{const c=CATS.find(c=>c.id===m.c)||CATS[0];const t=document.createElement('span');t.innerHTML=`<img ${src(m.i&&okImg(m.i)&&img&&img.complete&&img.naturalWidth>1?m.i:ico(c.ico))}>`;im=t.firstChild;if(!img||img.naturalWidth<2)e.classList.add('ico')}
+    const e=document.createElement('div');e.className='fly-m'+(flat?' fly-flat':'');e.setAttribute('aria-hidden','true');e.innerHTML='<i class="fly-g"></i><i class="fly-d"></i>';
+    let im;if(a.ph){im=new Image();im.decoding='sync';im.src=img.currentSrc||img.src}else{const c=CATS.find(c=>c.id===m.c)||CATS[0];const t=document.createElement('span');t.innerHTML=`<img ${src(m.i&&okImg(m.i)&&img&&img.complete&&img.naturalWidth>1?m.i:ico(c.ico))}>`;im=t.firstChild;if(!img||img.naturalWidth<2)e.classList.add('fly-ico')}
     im.alt='';im.draggable=false;e.append(im);document.body.append(e);
     const d0=Math.min(a.d,360),s0=d0/S,F=[],N=26;for(let i=0;i<=N;i++){const t=i/N,[x,y]=P.at(ease(t)*.55+t*t*.45),s=t<.32?mix(s0,1,1-(1-t/.32)**3):t<.58?mix(1,.88,(t-.32)/.26):mix(.88,.17,((t-.58)/.42)**1.3);
       F.push({offset:t,opacity:t<.86?1:Math.max(0,1-(t-.86)/.14),transform:`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(Math.sin(Math.PI*t)*(z.x>a.x?9:-9)).toFixed(1)}deg) scale(${s.toFixed(3)})`})}
@@ -32,7 +32,7 @@ const Fly=(()=>{
     if(!flat&&a.ph){kid(e.children[1],[{opacity:0,transform:'scale(.55)'},{opacity:0,transform:'scale(.55)',offset:.06},{opacity:1,transform:'none',offset:.3},{opacity:1,transform:'none'}]);kid(im,[{transform:'none'},{transform:'scale(.88)',offset:.3},{transform:'scale(.88)'}])}
     else if(!flat)im.style.transform='scale(.88)';
     kid(e.children[0],[{opacity:0},{opacity:.7,offset:.35},{opacity:.35,offset:.75},{opacity:0}]);
-    let tr=null;if(live.size<3){tr=document.createElement('div');tr.className='ftr';document.body.append(tr);A.push(tr.animate(F.map(f=>({offset:f.offset,opacity:f.opacity*Math.sin(Math.PI*f.offset)*.6,transform:f.transform})),{...o,delay:75}))}
+    let tr=null;if(live.size<3){tr=document.createElement('div');tr.className='fly-t';document.body.append(tr);A.push(tr.animate(F.map(f=>({offset:f.offset,opacity:f.opacity*Math.sin(Math.PI*f.offset)*.6,transform:f.transform})),{...o,delay:75}))}
     /* оригинал «снят» с карточки и мягко возвращается: двух одинаковых блюд рядом нет. При частых нажатиях не мигает */
     const cd=a.ph&&!from.closest('.sh')&&img.closest('.cl');if(cd&&!cd._up){cd._up=true;cd.animate([{transform:'scale(.9)',opacity:.1},{transform:'scale(.9)',opacity:.1,offset:.42,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'none',opacity:1}],{duration:T}).finished.catch(()=>{}).finally(()=>cd._up=false)}
     const it={stop(){if(gone)return;gone=true;clearTimeout(t1);clearTimeout(t2);live.delete(it);A.forEach(x=>x.cancel());e.remove();if(tr)tr.remove();land()}},t1=setTimeout(land,T*.8),t2=setTimeout(()=>it.stop(),T+300);live.add(it);

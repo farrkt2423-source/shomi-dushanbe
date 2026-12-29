@@ -41,22 +41,25 @@
 .pl svg,.stp svg{width:22px;height:22px;stroke-width:2;transition:transform .5s var(--spring)}
 .pl:active::before,.pl.press::before,.stp button:active::before,.stp .press::before{transform:scale(.84);box-shadow:inset 0 3px 7px rgba(60,34,8,.6),inset 0 0 0 1px rgba(120,80,30,.4),0 0 0 rgba(0,0,0,0);transition-duration:.07s}
 .pl:active svg,.pl.press svg,.stp button:active svg,.stp .press svg{transform:scale(.8);transition-duration:.07s}
-/* уже в корзине: число на том же круге и ободок вокруг */
-.pl.has{font:700 17px/54px var(--t);text-align:center}.pl.has::after{content:"";position:absolute;inset:1px;border-radius:50%;border:1.5px solid var(--br);opacity:.65}
 .stp{display:inline-flex;align-items:center;margin-right:3px}.stp button{width:48px;height:48px}.stp button::before{inset:4px}.stp svg{width:19px;height:19px}.stp b{min-width:24px;text-align:center;font:400 24px/1 var(--d)}
 .stp button:first-child{color:var(--br)}.stp button:first-child::before{background:rgba(220,185,130,.13);box-shadow:inset 0 0 0 1px rgba(220,185,130,.5)}[data-theme=light] .stp button:first-child::before{background:rgba(135,90,28,.07);box-shadow:inset 0 0 0 1px rgba(135,90,28,.42)}.stp button:first-child.press::before,.stp button:first-child:active::before{background:rgba(220,185,130,.32);box-shadow:inset 0 0 0 1px rgba(220,185,130,.7)}
 /* отклик: золотое кольцо от кнопки, блюдо летит в корзину медальоном (js/fly.js) */
 .rip{position:fixed;z-index:70;pointer-events:none;border-radius:50%;border:2px solid #e6c793}[data-theme=light] .rip{border-color:#a8763a}
-.flt,.ftr{position:fixed;z-index:76;left:0;top:0;pointer-events:none;will-change:transform,opacity;contain:layout style}.flt{width:108px;height:108px;margin:-54px 0 0 -54px}
-.flt i{position:absolute;inset:0;border-radius:50%}.fd{background:radial-gradient(circle at 50% 28%,#3d3530,#1d1a19 72%);box-shadow:0 0 0 1.5px #d8b47e,inset 0 0 0 3px rgba(230,199,147,.14),0 16px 30px rgba(0,0,0,.5)}.flt .fg{inset:-46%;background:radial-gradient(closest-side,rgba(240,205,146,.5),rgba(216,180,126,.16) 55%,transparent)}
-.flt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}.flt.flat img{inset:3px;width:102px;height:102px;object-fit:cover;border-radius:50%;filter:none}.flt.ico img{inset:14%;width:72%;height:72%;filter:none}
-.ftr{width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,205,146,.75),transparent)}[data-theme=light] .fd{background:radial-gradient(circle at 50% 28%,#fff,#efe6d6 75%);box-shadow:0 0 0 1.5px #b98a4c,0 14px 26px rgba(74,50,24,.32)}[data-theme=light] .flt.ico img{filter:brightness(.4)}
-.rows .it:has(.stp) .mt span:not(.pr){display:none}
+/* медальон нарисован одним градиентом: без теней, скруглений и фильтров. iPhone в движении заливал такую тень квадратом. Имена с приставкой fly-, чтобы не задеть чужие стили */
+.fly-m,.fly-t{position:fixed;z-index:76;left:0;top:0;pointer-events:none;will-change:transform,opacity}.fly-m{width:108px;height:108px;margin:-54px 0 0 -54px}
+.fly-g{position:absolute;inset:-46%;background:radial-gradient(closest-side,rgba(240,205,146,.5),rgba(216,180,126,.16) 55%,rgba(216,180,126,0))}
+.fly-d{position:absolute;inset:-14px;background:radial-gradient(circle closest-side at 50% 50%,rgba(29,26,25,0) 0 77.6%,#d8b47e 78.4%,#e6c793 80.4%,rgba(0,0,0,.42) 81.4%,rgba(0,0,0,.16) 90%,rgba(0,0,0,0) 100%),radial-gradient(circle closest-side at 50% 50%,#37302b 0,#1d1a19 72%,#1d1a19 79%,rgba(29,26,25,0) 80%)}
+.fly-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.fly-m.fly-flat img{inset:3px;width:102px;height:102px;object-fit:cover;border-radius:50%}.fly-m.fly-ico img{inset:14%;width:72%;height:72%}
+.fly-t{width:54px;height:54px;margin:-27px 0 0 -27px;background:radial-gradient(closest-side,rgba(240,205,146,.75),rgba(240,205,146,0))}
+[data-theme=light] .fly-d{background:radial-gradient(circle closest-side at 50% 50%,rgba(255,255,255,0) 0 77.6%,#b98a4c 78.4%,#c99a55 80.4%,rgba(74,50,24,.26) 81.4%,rgba(74,50,24,.1) 90%,rgba(74,50,24,0) 100%),radial-gradient(circle closest-side at 50% 50%,#fff 0,#f1e8d9 79%,rgba(241,232,217,0) 80%)}[data-theme=light] .fly-m.fly-ico img{filter:brightness(.4)}
+.rows .it:has(.stp) .mt span:not(.pr):not(.vs){display:none}.vs{flex-basis:100%;line-height:1.3}.vs u{text-decoration-color:var(--br);text-underline-offset:3px}.rows .it:not(.ft):has(.stp) .mt{padding-right:112px}
+/* узкий телефон: счётчик плотнее, чтобы не лёг на цену */
+@media (max-width:400px){.rows .it:not(.ft):has(.stp) .mt{padding-right:96px}.it:not(.ft) .stp button{width:40px}.it:not(.ft) .stp button::before{inset:5px 1px}.it:not(.ft) .stp b{min-width:20px}.it:not(.ft) .stp{margin-right:0}}@media (max-width:350px){.tl:has(.stp) .pr{font-size:0}}
 .off .cl img{opacity:.35;filter:grayscale(.8)}.off h3,.off .mt{opacity:.6}
 /* главное блюдо раздела: больше экрана, под самым светом */
 .ft .ph{margin:0 -7%}.ft .ph::before{inset:16% 4% -6% 6%}.ft .cl::before{content:"";position:absolute;inset:-14%;background:radial-gradient(closest-side,rgba(255,206,142,.2),transparent);pointer-events:none}[data-theme=light] .ft .cl::before{background:none}.ft .cl img{position:relative}
 .ft .tx{position:relative;padding:22px 84px 0 20px}.ft h3{font-size:clamp(38px,11.500vw,50px);line-height:.94}.ft p{font-size:15.500px;margin-top:14px;max-width:34ch}.ft .mt{margin-top:16px}.ft .pr b{font-size:34px}
-.ft .qa{right:18px;bottom:-9px}.ft .pl{width:62px;height:62px}.ft .pl svg{width:26px;height:26px}.ft .pl.has{font-size:20px;line-height:62px}.ft .stp{margin-right:0}.ft .stp button{width:58px;height:58px}
+.ft .qa{right:18px;bottom:-9px}.ft .pl{width:62px;height:62px}.ft .pl svg{width:26px;height:26px}.ft .stp{margin-right:0}.ft .stp button{width:58px;height:58px}
 .gr .ft{margin:8px -20px 34px;padding-bottom:10px}
 /* четвёрка на главной стоит вразбежку, как тарелки на столе */
 .tl{display:flex;flex-direction:column}.tl:nth-child(even){top:52px}.tl .ph{margin:0 -5%}.tl .tx{flex:1;display:flex;flex-direction:column;padding-top:20px}.tl h3{font-size:22px;line-height:1.05}.tl .mt{margin-top:auto;padding-top:10px;min-height:42px;align-content:flex-end}.tl .qa{right:-5px;bottom:-6px}.tls+.btn{border:0;color:var(--br);font-size:22px}.tls+.btn::before,.tls+.btn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ln2))}.tls+.btn::after{transform:scaleX(-1)}

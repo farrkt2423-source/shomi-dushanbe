@@ -9,9 +9,13 @@ let tt;function toast(t,act,fn){const e=$('#toast');e.innerHTML=`<span>${esc(t)}
 /* ================= кнопка «плюс» прямо в списке ================= */
 const plus='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
 const minus='<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>';
-function qaDraw(el,pop){const m=BYID[el.dataset.qa];if(!m||m.stop){el.innerHTML='';return}const n=qOf(m.id),st=n?(m.v.length>1?'m':'q'):'0';if(el.dataset.n===st+n)return;const was=el.dataset.n;el.dataset.n=st+n;
-  if(st==='q'&&was&&was[0]==='q'){const b=$('b',el);b.textContent=n;if(pop&&!RM.matches)b.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,1.600,.4,1)'});return}
-  el.innerHTML=st==='0'?`<button type="button" class="pl" data-add="1" aria-label="Добавить: ${esc(m.n)}">${plus}</button>`:st==='m'?`<button type="button" class="pl has" data-add="1" aria-label="${esc(m.n)}: в корзине ${n}">${n}</button>`:`<span class="stp"><button type="button" data-add="-1" aria-label="Меньше">${minus}</button><b>${n}</b><button type="button" data-add="1" aria-label="Больше">${plus}</button></span>`;
+/* размеры блюда, которые уже в корзине, и последний выбранный: «+» и «−» в списке меняют именно его */
+const LV={},varsOf=m=>Object.keys(cart).filter(k=>k.split('~')[0]===m.id).map(k=>+k.split('~')[1]),lastV=m=>{const v=varsOf(m);return v.includes(LV[m.id])?LV[m.id]:v.length?v[v.length-1]:0};
+function mtDraw(el,m){const mt=$('.mt',el.closest('.it'));if(!mt)return;const v=varsOf(m).filter(i=>m.v[i]).sort((a,b)=>a-b),one=v.length===1?m.v[v[0]]:0;
+  mt.innerHTML=(one?`<span class="pr">${m.old?`<s>${num(m.old[v[0]])}</s> `:''}<b>${num(one[1])}</b> TJS</span>`:price(m))+(one?`<span class="vs"><u>${esc(one[0])}</u></span>`:v.length?`<span class="vs">${v.map(i=>`${esc(m.v[i][0])} × ${cart[m.id+'~'+i].q}`).join(', ')}</span>`:portion(m)&&!el.closest('.tl')?`<span>${portion(m)}</span>`:'')}
+function qaDraw(el,pop){const m=BYID[el.dataset.qa];if(!m||m.stop){el.innerHTML='';return}const n=qOf(m.id),st=n?'q':'0',sg=st+n+(m.v.length>1&&n?':'+varsOf(m).map(i=>i+'x'+cart[m.id+'~'+i].q):'');if(el.dataset.n===sg)return;const was=el.dataset.n;el.dataset.n=sg;if(m.v.length>1&&(n||was))mtDraw(el,m);
+  if(st==='q'&&was&&was[0]==='q'){const b=$('b',el);b.textContent=n;if(pop&&!RM.matches)b.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,1.6,.4,1)'});return}
+  el.innerHTML=st==='0'?`<button type="button" class="pl" data-add="1" aria-label="Добавить: ${esc(m.n)}">${plus}</button>`:`<span class="stp"><button type="button" data-add="-1" aria-label="Меньше">${minus}</button><b>${n}</b><button type="button" data-add="1" aria-label="Больше">${plus}</button></span>`;
   if(!pop||RM.matches)return;const sp={duration:380,easing:'cubic-bezier(.2,1.5,.4,1)'};
   /* плюс остаётся под пальцем, минус и число выезжают из-под него */
   if(st==='q'){const [m1,b]=el.firstElementChild.children;m1.animate([{transform:'translateX(60px) scale(.5)',opacity:0},{transform:'none',opacity:1}],sp);b.animate([{transform:'translateX(26px) scale(.4)',opacity:0},{transform:'none',opacity:1}],sp)}else el.firstElementChild.animate([{transform:'scale(.7)'},{transform:'none'}],sp)}
@@ -24,9 +28,9 @@ let lastN=null;function sync(pop){ls.set(LS,cart);marks(pop);badge(pop)}
 /* вкладка «Корзина»: то, что ещё летит, прибавится при посадке */
 function badge(pop){const n=Math.max(0,count()-Fly.held('q')),t=n?Math.max(0,total()-Fly.held('s')):0;$$('[data-cn]').forEach(b=>{b.hidden=!n;b.textContent=n>99?'99+':n;if(pop&&n!==lastN&&!RM.matches&&!b.hidden)b.animate([{transform:'scale(1.6)'},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,1.800,.4,1)'})});lastN=n;roll($('#ctx'),n?(t?num(t)+' TJS':pl(n,'блюдо','блюда','блюд')):'Корзина');$('#cartbar').setAttribute('aria-label',n?`Корзина: ${pl(n,'порция','порции','порций')}, ${num(t)} TJS`:'Корзина пуста')}
 const nameV=(m,i)=>m.n+(m.v.length>1&&m.v[i]?`, ${m.v[i][0]}`:'');
-function addTo(m,i,d){const k=m.id+'~'+i,x=cart[k];if(x){x.q=Math.min(99,x.q+d);if(x.q<1)delete cart[k]}else if(d>0)cart[k]={n:nameV(m,i),p:m.v[i]?m.v[i][1]:0,img:m.i||'',q:d};if(d<0){Fly.clear();buzz(6)}sync(true)}
+function addTo(m,i,d){LV[m.id]=i;const k=m.id+'~'+i,x=cart[k];if(x){x.q=Math.min(99,x.q+d);if(x.q<1)delete cart[k]}else if(d>0)cart[k]={n:nameV(m,i),p:m.v[i]?m.v[i][1]:0,img:m.i||'',q:d};if(d<0){Fly.clear();buzz(6)}sync(true)}
 const putFly=(m,i,d,from,img)=>Fly.go({m,from,img,after:badge,hold:Fly.hold({q:d,s:d*(m.v[i]?m.v[i][1]:0)})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){const m=BYID[b.closest('[data-qa]').dataset.qa];if(!m)return;if(m.v.length>1)return openDish(m.id,b.closest('.it'));const f=document.activeElement===b,p=b.parentNode;const d=+b.dataset.add,full=cart[m.id+'~0']&&cart[m.id+'~0'].q>98;if(d>0&&!full)putFly(m,0,d,b,$('.ph img',b.closest('.it')));addTo(m,0,d);if(f){const el=$(`[data-qa="${m.id}"] [data-add="${b.dataset.add}"]`)||$(`[data-qa="${m.id}"] button`);if(el&&!b.isConnected)el.focus({preventScroll:true})}return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){const m=BYID[b.closest('[data-qa]').dataset.qa];if(!m)return;const vn=m.v.length>1?lastV(m):0;if(m.v.length>1&&!qOf(m.id))return openDish(m.id,b.closest('.it'));/* первый раз спрашиваем размер, дальше считаем выбранный */const f=document.activeElement===b,p=b.parentNode;const d=+b.dataset.add,full=cart[m.id+'~'+vn]&&cart[m.id+'~'+vn].q>98;if(d>0&&!full)putFly(m,vn,d,b,$('.ph img',b.closest('.it')));addTo(m,vn,d);if(f){const el=$(`[data-qa="${m.id}"] [data-add="${b.dataset.add}"]`)||$(`[data-qa="${m.id}"] button`);if(el&&!b.isConnected)el.focus({preventScroll:true})}return}
   const it=e.target.closest('.it');if(it&&!e.target.closest('.qa'))openDish(it.dataset.d,it)});
 
 /* ================= карточка блюда ================= */
@@ -50,7 +54,7 @@ addEventListener('shomi:dish',e=>openDish(e.detail.id));
 $('#d-v').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vi=[...b.parentNode.children].indexOf(b);q=cart[dkey()]?cart[dkey()].q:1;buzz();dUpd()});
 $('#d-qty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q=Math.max(1,Math.min(99,q+ +b.dataset.q));buzz(6);dUpd()});
 $('#d-pair').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(b)openDish(b.dataset.pair)});
-$('#d-add').addEventListener('click',()=>{if(!D0||D0.stop)return;const d=q-(cart[dkey()]?cart[dkey()].q:0);if(d>0)putFly(D0,vi,d,$('#d-add'),$('#d-img .hi.in')||$('#d-img .lo'));else{Fly.clear();buzz(12)}cart[dkey()]={n:nameV(D0,vi),p:prc(),img:D0.i||'',q};sync(true);closeS()});
+$('#d-add').addEventListener('click',()=>{if(!D0||D0.stop)return;LV[D0.id]=vi;const d=q-(cart[dkey()]?cart[dkey()].q:0);if(d>0)putFly(D0,vi,d,$('#d-add'),$('#d-img .hi.in')||$('#d-img .lo'));else{Fly.clear();buzz(12)}cart[dkey()]={n:nameV(D0,vi),p:prc(),img:D0.i||'',q};sync(true);closeS()});
 
 /* ================= корзина ================= */
 let mode='hall',step='list',sent='',sentErr=0,sentT='',oid='',okey='';const form={name:'',phone:'',addr:'',table:'',note:''};Object.assign(form,ls.get(LS+'_f')||{});form.note='';if(START.table)form.table=START.table;
