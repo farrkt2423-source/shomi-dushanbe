@@ -45,8 +45,12 @@
 .pl.has{font:700 17px/54px var(--t);text-align:center}.pl.has::after{content:"";position:absolute;inset:1px;border-radius:50%;border:1.5px solid var(--br);opacity:.65}
 .stp{display:inline-flex;align-items:center;margin-right:3px}.stp button{width:48px;height:48px}.stp button::before{inset:4px}.stp svg{width:19px;height:19px}.stp b{min-width:24px;text-align:center;font:400 24px/1 var(--d)}
 .stp button:first-child{color:var(--br)}.stp button:first-child::before{background:rgba(220,185,130,.13);box-shadow:inset 0 0 0 1px rgba(220,185,130,.5)}[data-theme=light] .stp button:first-child::before{background:rgba(135,90,28,.07);box-shadow:inset 0 0 0 1px rgba(135,90,28,.42)}.stp button:first-child.press::before,.stp button:first-child:active::before{background:rgba(220,185,130,.32);box-shadow:inset 0 0 0 1px rgba(220,185,130,.7)}
-/* отклик: золотое кольцо от кнопки и искра, которая летит в корзину */
-.rip,.fly,.fly i{position:fixed;z-index:70;pointer-events:none;border-radius:50%}.rip{border:2px solid #e6c793}.fly{width:16px;height:16px;margin:-8px 0 0 -8px}.fly i{position:absolute;inset:0;background:radial-gradient(circle at 35% 30%,#fff3d9,#e6c793 45%,#b98a4c);box-shadow:0 0 14px 3px rgba(230,199,147,.6)}[data-theme=light] .rip{border-color:#a8763a}
+/* отклик: золотое кольцо от кнопки, блюдо летит в корзину медальоном (js/fly.js) */
+.rip{position:fixed;z-index:70;pointer-events:none;border-radius:50%;border:2px solid #e6c793}[data-theme=light] .rip{border-color:#a8763a}
+.flt,.ftr{position:fixed;z-index:76;left:0;top:0;pointer-events:none;will-change:transform,opacity;contain:layout style}.flt{width:108px;height:108px;margin:-54px 0 0 -54px}
+.flt i{position:absolute;inset:0;border-radius:50%}.fd{background:radial-gradient(circle at 50% 28%,#3d3530,#1d1a19 72%);box-shadow:0 0 0 1.5px #d8b47e,inset 0 0 0 3px rgba(230,199,147,.14),0 16px 30px rgba(0,0,0,.5)}.flt .fg{inset:-46%;background:radial-gradient(closest-side,rgba(240,205,146,.5),rgba(216,180,126,.16) 55%,transparent)}
+.flt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}.flt.flat img{inset:3px;width:102px;height:102px;object-fit:cover;border-radius:50%;filter:none}.flt.ico img{inset:14%;width:72%;height:72%;filter:none}
+.ftr{width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,205,146,.75),transparent)}[data-theme=light] .fd{background:radial-gradient(circle at 50% 28%,#fff,#efe6d6 75%);box-shadow:0 0 0 1.5px #b98a4c,0 14px 26px rgba(74,50,24,.32)}[data-theme=light] .flt.ico img{filter:brightness(.4)}
 .rows .it:has(.stp) .mt span:not(.pr){display:none}
 .off .cl img{opacity:.35;filter:grayscale(.8)}.off h3,.off .mt{opacity:.6}
 /* главное блюдо раздела: больше экрана, под самым светом */
