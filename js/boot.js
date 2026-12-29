@@ -3,7 +3,7 @@
 try{if(localStorage.getItem('shomi_theme')==='light'){R.dataset.theme='light';document.getElementById('tcol').content='#f3efe8'}
 /* ресторан поставил своё главное фото: запасной силуэт стейка не показываем */
 const c=localStorage.getItem('shomi_content');if(c&&!(c.includes('"night":"cloth/hero-night.webp"')&&c.includes('"day":"cloth/hero-day.webp"')))R.classList.add('own')}catch(e){}
-const q=new URLSearchParams(location.search),t=(q.get('stol')||'').replace(/[^\dA-Za-zА-Яа-я-]/g,'').slice(0,6),m=(q.get('razdel')||'').replace(/[^\w-]/g,'');window.START={table:t,cat:m,preview:self!==top&&q.has('preview')};
+const q=new URLSearchParams(location.search),t=(q.get('stol')||'').replace(/[^\dA-Za-zА-Яа-я-]/g,'').slice(0,6),m=(q.get('razdel')||'').replace(/[^\w-]/g,'');window.START={table:t,cat:m,intro:q.has('intro'),preview:self!==top&&q.has('preview')};
 if(!START.preview&&(location.search||location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}
 /* в памяти телефона есть опубликованная версия: цены из готовой страницы могли устареть, до скриптов их прячем */
 try{if(localStorage.getItem('shomi_content'))R.classList.add('stale');const l=localStorage.getItem('shomi_last'),k=localStorage.getItem('shomi_cart_v2');if(l&&l.length>4&&(!k||k==='{}'))R.classList.add('agn')}catch(e){}

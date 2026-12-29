@@ -1,8 +1,8 @@
 /* Сборка index.html: первый экран и блюда рисуются с первого ответа сервера, до скриптов.
-   1) встраивает css/first.css и js/boot.js  2) вписывает готовые карточки, тексты и ленту из content.js теми же функциями, что работают на сайте (js/cards.js).
-   Запускать после правки content.js, css/first.css, js/boot.js, js/cards.js: node tools/first.js     Проверка: node tools/first.js --check */
+   1) встраивает css/first.css, js/boot.js и js/intro.js  2) вписывает готовые карточки, тексты и ленту из content.js теми же функциями, что работают на сайте (js/cards.js).
+   Запускать после правки content.js, css/first.css, js/boot.js, js/intro.js, js/cards.js: node tools/first.js     Проверка: node tools/first.js --check */
 const fs=require('fs'),path=require('path'),vm=require('vm'),R=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(R,f),'utf8');
-const css=rd('css/first.css').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\n\s*/g,'').trim(),js=rd('js/boot.js').replace(/\/\*[\s\S]*?\*\/\n?/g,'').trim();
+const css=rd('css/first.css').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\n\s*/g,'').trim(),js=(rd('js/boot.js')+'\n'+rd('js/intro.js')).replace(/\/\*[\s\S]*?\*\/\n?/g,'').trim();
 if(/<\/(style|script)/i.test(css+js))throw Error('внутри не должно быть закрывающих тегов');
 const hash='sha256-'+require('crypto').createHash('sha256').update(js,'utf8').digest('base64'),old=rd('index.html');
 /* данные и карточки выполняем без браузера: нужны только функции, которые возвращают строки */

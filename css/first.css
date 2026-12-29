@@ -142,3 +142,11 @@ html[data-v=menu] .top{position:absolute}.dn .top{transform:translate3d(0,-105%,
 }
 @media (min-width:960px) and (max-width:1100px){.top .tnav{gap:0;margin-left:14px}.tnav button{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* заставка (js/intro.js). Кадр 720×790, логотип внутри него занимает 13.9–86.1% ширины и 12.24–71.7% высоты: по этим же числам стоит настоящий логотип */
+#intro{display:none}.intro #intro,.ion #intro,.iout #intro{--iw:min(100vw,500px,92svh);display:block;position:fixed;z-index:99;inset:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;animation:ifail 0s 9s forwards}@keyframes ifail{to{visibility:hidden}}
+.ibg{position:absolute;inset:0;background:#000}.ivd,.ilg{position:absolute;left:50%}.ivd{width:var(--iw);height:calc(var(--iw)*1.09722);margin-left:calc(var(--iw)*-.5);top:calc(45% - var(--iw)*.4606);opacity:0;object-fit:fill}.ion .ivd{opacity:1}
+.ilg{width:calc(var(--iw)*.72222);height:calc(var(--iw)*.43518);margin-left:calc(var(--iw)*-.36111);top:calc(45% - var(--iw)*.32634);opacity:0;transform-origin:0 0;will-change:transform}
+/* пока видео грузится, на его месте тлеет уголёк */
+.ibg::before{content:"";position:absolute;left:50%;top:45%;width:60px;height:60px;margin:-30px;background:radial-gradient(closest-side,rgba(255,190,110,.9) 0 5%,rgba(255,130,40,.35) 16%,rgba(255,110,30,0));opacity:0;animation:iem .7s .15s ease-in-out infinite alternate}@keyframes iem{to{opacity:1}}.ion .ibg::before{display:none}
+@media (min-width:501px){.ivd{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+.intro .logo img{opacity:0}
