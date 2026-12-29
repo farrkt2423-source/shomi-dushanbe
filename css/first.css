@@ -31,9 +31,9 @@ h2{font-size:34px;line-height:1.08}
 body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(95% 46% at 50% 24%,var(--lamp),transparent 100%),radial-gradient(120% 78% at 50% 38%,transparent 42%,var(--edge) 100%)}
 
 /* нажатие: чуть вжалась и отпружинила */
-.btn,.pl,.stp button,.md i,.nxb,.more,.ic,.dock button svg,.chips button,.g7 button,.g4 button,.pair,.ag,.find{transition:transform .42s var(--spring),background-color .16s,border-color .16s,color .16s,opacity .16s}
+.btn,.md i,.nxb,.more,.ic,.dock button svg,.chips button,.g7 button,.g4 button,.pair,.ag,.find{transition:transform .42s var(--spring),background-color .16s,border-color .16s,color .16s,opacity .16s}
 .btn:active,.more:active,.nxb:active,.pair:active,.ag:active,.find:active,.chips button:active,.g7 button:active,.g4 button:active{transform:scale(.965);transition-duration:.09s}
-.pl:active,.ic:active,.md:active i,.stp button:active,.dock button:active svg,.dock .press svg{transform:scale(.88);transition-duration:.09s}
+.ic:active,.md:active i,.dock button:active svg,.dock .press svg{transform:scale(.88);transition-duration:.09s}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:2px;border:1px solid var(--ln2);font:400 20px/1.1 var(--d);letter-spacing:.01em;text-align:center}
 .btn.gold{background:var(--brass);border:0;color:var(--gt);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(90,58,20,.45),0 14px 30px -12px rgba(222,184,126,.5)}.btn.sm{min-height:46px;padding:0 18px;font-size:18px}.btn.wide{width:100%}.btn:disabled{opacity:.45}
 .ic{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;flex:none}
