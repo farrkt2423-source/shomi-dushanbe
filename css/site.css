@@ -164,3 +164,4 @@
 .tg{display:inline-block}.rows .tg{padding:4px 7px 3px;border:1px solid currentColor;border-radius:7px;font-size:11.500px;text-transform:uppercase;letter-spacing:.03em;vertical-align:.3em}
 .rows .lg .cl img{transform:scale(1.75)}
 .rows .kf .cl img{inset:auto 0 15% 0;width:100%;height:76%;object-position:50% 100%;transform:translateY(var(--b,0%))}
+.pc .tg{padding-left:0}
