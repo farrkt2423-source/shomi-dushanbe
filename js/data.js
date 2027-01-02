@@ -24,8 +24,8 @@ const PH=(()=>{let db;const mem={},open=()=>db=db||new Promise((ok,no)=>{const r
 /* название на сайте одно, как на логотипе. Раньше опубликованная версия могла хранить старое латинское */
 /* в ленте разделов теперь значки-кнопки. Опубликованные раньше настройки переводим один раз, дальше решает переключатель в «Оформлении» */
 const lookFix=r=>r&&r.look&&!r.look.v?{...r,look:{...r.look,plates:false,v:2}}:r;
-/* новые фото роллов: один раз подставляем в уже опубликованное меню, если у блюда фото нет. Дальше решает админка */
-const picFix=r=>{if(!r||!r.look||r.look.p||!Array.isArray(r.items))return r;return {...r,look:{...r.look,p:1},items:r.items.map(m=>{const d=m&&!m.i&&/^b(5[6-9]|6[0-3])$/.test(m.id)&&window.CONTENT.items.find(x=>x.id===m.id);return d&&d.i?{...m,i:d.i,l:d.l}:m})}};
+/* старые блюда без подтверждения ресторана (b1…b68) убраны из меню, в том числе из уже опубликованного. Новые блюда из админки получают id на n… */
+const oldB=/^b([1-9]|[1-5]\d|6[0-8])$/,dropFix=r=>!r||!Array.isArray(r.items)?r:{...r,items:r.items.filter(m=>!(m&&oldB.test(m.id))).map(m=>{if(!m||!oldB.test(m.p))return m;const o={...m};delete o.p;return o})};
 const heroFix=r=>{const h=r&&r.hero;if(!h||h.v>=3)return r;const o={...h,v:3};if(h.t1==='Шоми'&&h.t2==='Душанбе'){o.t1='Shomi';o.t2='Dushanbe'}if(h.btn1==='Забронировать стол'||h.btn1==='Забронировать')o.btn1='Бронь';return {...r,hero:o}};
 let C,M=[],CATS=[],SUBI={},BYID={};
 /* время Душанбе (UTC+5): по нему включаются акции и день обеда */

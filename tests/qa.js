@@ -36,7 +36,7 @@ for(const [N,W,H,st,sb] of SIZES){const c=await b.newContext({viewport:{width:W,
 
   /* ---- 1. конец раздела ---- */
   g=N+', конец раздела';const cnt=()=>E(()=>[...document.querySelectorAll('.gr')].map(s=>s.querySelectorAll('.it').length).join('+')),chips=()=>E(()=>[...document.querySelectorAll('.jmp button')].map(b=>b.textContent.trim()).join('|'));
-  const n0=await cnt(),ch0=await chips();await p.locator('.more').first().scrollIntoViewIfNeeded();await still();await p.locator('.more').first().tap();await w(600);const n1=await cnt();ok(g,'«Показать ещё» открыл все 36 блюд',n1.split('+').reduce((a,x)=>a+ +x,0)===36,[n0,n1]);
+  const n0=await cnt(),ch0=await chips();await p.locator('.more').first().scrollIntoViewIfNeeded();await still();await p.locator('.more').first().tap();await w(600);const n1=await cnt();ok(g,'«Показать ещё» открыл все 30 блюд',n1.split('+').reduce((a,x)=>a+ +x,0)===30,[n0,n1]);
   const under=(sel,i)=>E(([sel,i])=>{const L=[...document.querySelectorAll(sel)],e=L.at(i),d=document.querySelector('#dock').getBoundingClientRect().top;if(!e)return 'нет';const q=e.getBoundingClientRect();return q.bottom<=d&&q.top>=0?'видно':[Math.round(q.bottom),Math.round(d)]},[sel,i]);
   await E(()=>[...document.querySelectorAll('#g-0 .it')].at(-1).scrollIntoView({block:'end',behavior:'instant'}));await still();ok(g,'последний салат: цена и плюс выше панели',await under('#g-0 .it .mt',-1)==='видно'&&await under('#g-0 .it .qa',-1)==='видно',[await under('#g-0 .it .mt',-1),await under('#g-0 .it .qa',-1)]);
   await E(()=>document.querySelector('#g-0 .endp').scrollIntoView({block:'end',behavior:'instant'}));await still();ok(g,'плашка «Свернуть» целиком выше панели',await under('#g-0 .endp',0)==='видно',await under('#g-0 .endp',0));

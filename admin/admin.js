@@ -34,10 +34,10 @@ const KD=DEMO?'shomi_demo_draft':'shomi_draft';
 /* название на сайте одно, как на логотипе. Раньше опубликованная версия могла хранить старое латинское */
 /* в ленте разделов теперь значки-кнопки. Опубликованные раньше настройки переводим один раз, дальше решает переключатель в «Оформлении» */
 const lookFix=r=>r&&r.look&&!r.look.v?{...r,look:{...r.look,plates:false,v:2}}:r;
-/* новые фото роллов: один раз подставляем в уже опубликованное меню, если у блюда фото нет. Дальше решает админка */
-const picFix=r=>{if(!r||!r.look||r.look.p||!Array.isArray(r.items))return r;return {...r,look:{...r.look,p:1},items:r.items.map(m=>{const d=m&&!m.i&&/^b(5[6-9]|6[0-3])$/.test(m.id)&&window.CONTENT.items.find(x=>x.id===m.id);return d&&d.i?{...m,i:d.i,l:d.l}:m})}};
+/* старые блюда без подтверждения ресторана (b1…b68) убраны из меню, в том числе из уже опубликованного. Новые блюда из админки получают id на n… */
+const oldB=/^b([1-9]|[1-5]\d|6[0-8])$/,dropFix=r=>!r||!Array.isArray(r.items)?r:{...r,items:r.items.filter(m=>!(m&&oldB.test(m.id))).map(m=>{if(!m||!oldB.test(m.p))return m;const o={...m};delete o.p;return o})};
 const heroFix=r=>{const h=r&&r.hero;if(!h||h.v>=3)return r;const o={...h,v:3};if(h.t1==='Шоми'&&h.t2==='Душанбе'){o.t1='Shomi';o.t2='Dushanbe'}if(h.btn1==='Забронировать стол'||h.btn1==='Забронировать')o.btn1='Бронь';return {...r,hero:o}};
-const full=r=>{r=picFix(lookFix(heroFix(r)));const o=copy(DEF);for(const k in r)o[k]=r[k]&&typeof r[k]==='object'&&!Array.isArray(r[k])&&k!=='subico'?{...o[k],...r[k]}:r[k];const x=copy(o),id=a=>(Array.isArray(a)?a:[]).filter(v=>v&&/^[\w-]{1,40}$/.test(v.id));x.items=id(x.items);x.cats=id(x.cats);x.promos=id(x.promos);x.order=id(x.order).filter(v=>DEF.order.some(d=>d.id===v.id));x.items.forEach(m=>{m.v=(Array.isArray(m.v)?m.v:[]).map(a=>[String(a&&a[0]||''),+(a&&a[1])||''])});x.promos.forEach(p=>{p.days=(Array.isArray(p.days)?p.days:[]).map(Number)});x.look.speed=+x.look.speed||26;return x};
+const full=r=>{r=dropFix(lookFix(heroFix(r)));const o=copy(DEF);for(const k in r)o[k]=r[k]&&typeof r[k]==='object'&&!Array.isArray(r[k])&&k!=='subico'?{...o[k],...r[k]}:r[k];const x=copy(o),id=a=>(Array.isArray(a)?a:[]).filter(v=>v&&/^[\w-]{1,40}$/.test(v.id));x.items=id(x.items);x.cats=id(x.cats);x.promos=id(x.promos);x.order=id(x.order).filter(v=>DEF.order.some(d=>d.id===v.id));x.items.forEach(m=>{m.v=(Array.isArray(m.v)?m.v:[]).map(a=>[String(a&&a[0]||''),+(a&&a[1])||''])});x.promos.forEach(p=>{p.days=(Array.isArray(p.days)?p.days:[]).map(Number)});x.look.speed=+x.look.speed||26;return x};
 const good=c=>c&&Array.isArray(c.items)&&Array.isArray(c.cats)&&Array.isArray(c.promos)&&c.hero&&c.look;
 async function load(){
   if(DEMO){const p=LS.get('shomi_demo_pub');P=good(p)?full(p):copy(DEF)}
