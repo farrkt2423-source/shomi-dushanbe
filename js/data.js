@@ -26,6 +26,9 @@ const PH=(()=>{let db;const mem={},open=()=>db=db||new Promise((ok,no)=>{const r
 const lookFix=r=>r&&r.look&&!r.look.v?{...r,look:{...r.look,plates:false,v:2}}:r;
 /* старые блюда без подтверждения ресторана (b1…b68) убраны из меню, в том числе из уже опубликованного. Новые блюда из админки получают id на n… */
 const oldB=/^b([1-9]|[1-5]\d|6[0-8])$/,dropFix=r=>!r||!Array.isArray(r.items)?r:{...r,items:r.items.filter(m=>!(m&&oldB.test(m.id))).map(m=>{if(!m||!oldB.test(m.p))return m;const o={...m};delete o.p;return o})};
+/* фото и объёмы покупных напитков: один раз подставляем в уже опубликованное меню. Своё фото и свои цены не трогаем, дальше решает админка */
+const drinkFix=r=>{if(!r||!r.look||r.look.p>1||!Array.isArray(r.items))return r;return {...r,look:{...r.look,p:2},items:r.items.map(m=>{const d=m&&/^a10(6[6-9]|7[0-4])$/.test(m.id)&&window.CONTENT.items.find(x=>x.id===m.id);if(!d)return m;const o={...m},v=m.v;if(!m.i){o.i=d.i;o.l=d.l}
+  if(d.v.length>1&&Array.isArray(v)&&v.length===1&&v[0]&&!v[0][0]&&+v[0][1]===(m.id==='a1067'?18:9))o.v=d.v.map(a=>[...a]);return o})}};
 const heroFix=r=>{const h=r&&r.hero;if(!h||h.v>=3)return r;const o={...h,v:3};if(h.t1==='Шоми'&&h.t2==='Душанбе'){o.t1='Shomi';o.t2='Dushanbe'}if(h.btn1==='Забронировать стол'||h.btn1==='Забронировать')o.btn1='Бронь';return {...r,hero:o}};
 let C,M=[],CATS=[],SUBI={},BYID={};
 /* время Душанбе (UTC+5): по нему включаются акции и день обеда */
