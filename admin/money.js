@@ -198,7 +198,7 @@ const cart=()=>{const k=ttot(),g=parseFloat(String(T.got).replace(',','.'))||0;r
  <div class="seg pay">${Object.entries(PAY).map(([p,t])=>`<button type="button" data-a="tpay" data-k="${p}" class="${T.pay===p?'on':''}" aria-pressed="${T.pay===p}">${t}</button>`).join('')}</div>
  ${T.pay==='cash'?`<label class="tb1"><span>Гость дал</span><input data-m="got" inputmode="decimal" value="${esc(T.got)}"><span id="chg">${g>=k&&g?`Сдача ${m2(g-k)}`:''}</span></label>`:''}
  <p class="tot"><span>К оплате</span><b>${m2(k)}</b></p><button type="button" class="b gold lg1" data-a="tsale">Деньги получены, пробить чек</button>`:'<p class="em">Нажми на блюдо, оно появится здесь.</p>'}`};
-function vTill(){if(!ready)return head('Касса','')+'<p class="em">Открываю…</p>';const s=shNow(),nw=ordNew().length,on=api.P().look.orders;
+function vTill(){if(!ready)return head('Касса','')+'<p class="em">Открываю…</p>';const s=shNow(),nw=ordNew().length,on=api.P().look.orders&&!api.P().look.menu;
   const tabs=`<div class="chips">${[['new','Новый чек'],['my','Мои чеки'],['ord',`Заявки с сайта${nw?` <b>${nw}</b>`:''}`],['sh','Смена']].map(([k,t])=>`<button type="button" class="ch" data-a="ttab" data-k="${k}" aria-pressed="${T.tab===k}">${t}</button>`).join('')}</div>`;
   const top=head('Касса',s?`Смена открыта ${when(s.o.at)}, ${esc(s.o.by)}`:'Чтобы пробивать чеки, открой смену.')+(err?`<div class="demo">${esc(err)}</div>`:'')+(DEMO?'<div class="demo">Пробная касса: чеки остаются только в этом браузере.</div>':'');
   if(!s&&T.tab!=='ord')return top+box('Открыть смену',`<p>Посчитай, сколько наличных сейчас в кассе для сдачи.</p><label class="f"><span>Наличные, сомони</span><input id="fl" inputmode="decimal" placeholder="0"></label><button type="button" class="b gold" data-a="topen">Открыть смену</button>`)+(nw?`<button type="button" class="b" data-a="ttab" data-k="ord">Заявки с сайта: ${nw}</button>`:'')+sndBox();
@@ -252,7 +252,7 @@ let tip;const tipOn=e=>{const b=e.target.closest&&e.target.closest('[data-tip]')
 /* ---------- сигнал о новой заявке: звонит на каждом устройстве, где открыта админка, и повторяется, пока заявку не открыли ---------- */
 let sndOn=true;try{sndOn=localStorage.getItem('shomi_snd')!=='0'}catch(e){}
 let ac=null,fresh=[],busyW=false,rangAt=0,badAt=0,badMsg='',wl=null,ttl='';const hush=new Set(),rung=new Set();
-const takes=()=>!DEMO&&!!api.P().look.orders,duty=()=>sndOn&&takes()&&api.view()==='till';
+const takes=()=>!DEMO&&!!api.P().look.orders&&!api.P().look.menu,duty=()=>sndOn&&takes()&&api.view()==='till';
 /* звук браузер разрешает только после касания, поэтому включаем его на первом же нажатии */
 function unlock(){if(!sndOn)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac||ac.state==='closed'){ac=new C();ac.onstatechange=strip}if(ac.state!=='running')ac.resume().then(strip,()=>{});else strip()}
 ['click','touchend','keydown'].forEach(t=>addEventListener(t,()=>{unlock();if(api.view()==='till'&&T.tab==='ord'&&fresh.length&&!document.hidden)hushAll();if(!wl)wake()},{passive:true,capture:true}));

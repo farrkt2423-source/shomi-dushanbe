@@ -152,3 +152,5 @@
 }
 @media (hover:hover){.btn:hover{border-color:var(--br)}.btn.gold:hover{filter:brightness(1.08)}.top .tnav button:hover,.dock button:hover,.mside button:hover,.chips button:hover,.nxb:hover,.endp button:hover,.days button:hover{color:var(--br)}.pl:hover,.stp button:hover{filter:brightness(1.08)}.rows .it:hover .cl{transform:scale(1.04)}.cl{transition:transform .6s var(--ease)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#d-p{font:400 30px/1.1 var(--d);color:var(--br);margin-top:12px}#d-p s{font-size:20px;opacity:.6}.mo .vars button{pointer-events:none}

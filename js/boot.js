@@ -2,7 +2,9 @@
 (()=>{const R=document.documentElement;try{history.scrollRestoration='manual'}catch(e){}
 try{if(localStorage.getItem('shomi_theme')==='light'){R.dataset.theme='light';document.getElementById('tcol').content='#f3efe8'}
 /* ресторан поставил своё главное фото: запасной силуэт стейка не показываем */
-const c=localStorage.getItem('shomi_content');if(c&&!(c.includes('"night":"cloth/hero-night.webp"')&&c.includes('"day":"cloth/hero-day.webp"')))R.classList.add('own')}catch(e){}
+const c=localStorage.getItem('shomi_content');if(c&&!(c.includes('"night":"cloth/hero-night.webp"')&&c.includes('"day":"cloth/hero-day.webp"')))R.classList.add('own');
+/* режим «Только меню»: заказ прячем до первой отрисовки. Самый первый визит: ждём ответ базы, чтобы плюсы не мелькнули */
+R.classList.toggle('mo',/"look":\{[^}]*"menu":true/.test(c||''));if(!c)R.classList.add('fst')}catch(e){}
 const q=new URLSearchParams(location.search),t=(q.get('stol')||'').replace(/[^\dA-Za-zА-Яа-я-]/g,'').slice(0,6),m=(q.get('razdel')||'').replace(/[^\w-]/g,'');window.START={table:t,cat:m,intro:q.has('intro'),preview:self!==top&&q.has('preview')};
 if(!START.preview&&(location.search||location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}
 /* в памяти телефона есть опубликованная версия: цены из готовой страницы могли устареть, до скриптов их прячем */

@@ -40,7 +40,7 @@ function data(raw){
     if(pct&&x.v.length){x.pct=pct;x.old=x.v.map(a=>a[1]);x.v=x.v.map(a=>[a[0],Math.max(1,Math.round(a[1]*(1-pct/100)))])}
     return BYID[x.id]=x});
 CATS=cs.filter(c=>M.some(m=>m.c===c.id)).map(c=>({id:c.id,t:c.t,l:c.l||c.t,ico:c.ico,n:M.filter(m=>m.c===c.id).length}));
-  window.DISHES=BYID;window.SHOMI={phone:C.phone,src,orders:!!(C.look.orders&&FB.pid&&!PREVIEW),fb:FB}}
+  window.DISHES=BYID;window.SHOMI={phone:C.phone,src,menu:!!C.look.menu,orders:!!(C.look.orders&&!C.look.menu&&FB.pid&&!PREVIEW),fb:FB}}
 
 /* ===== мелочи, нужные всем ===== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
