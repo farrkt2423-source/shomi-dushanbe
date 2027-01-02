@@ -26,13 +26,12 @@
 .tg{margin-left:7px;font:500 12.500px/1 var(--t);letter-spacing:0;color:var(--br);vertical-align:.62em;white-space:nowrap}.tg.no{color:var(--mut)}
 /* цена набрана тем же шрифтом, что и название: это строка меню, а не ценник */
 .mt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;color:var(--mut);font-size:13.500px}.pr{font-size:11.500px;letter-spacing:.05em;color:var(--mut);white-space:nowrap}.pr b{font:400 26px/1 var(--d);letter-spacing:0;color:var(--ink)}.pr i,.pr s{font-style:normal;font-size:14px;letter-spacing:0}.ask{color:var(--mut)}
-[data-theme=light] .rows .ph{background-image:url(../cloth/slate-light.webp)}
 /* блюдо в рамке: слева текст, справа фото в окошке на камне */
 .rows{--pw:118px;--ip:12px;display:grid;gap:12px;margin:0 -6px}
 .rows .it{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);gap:14px;padding:var(--ip);border:1px solid var(--cl);border-radius:16px;background:var(--cb);content-visibility:auto;contain-intrinsic-size:auto 166px;scroll-margin:130px}
 .rows .tx{display:flex;flex-direction:column;align-items:flex-start;min-height:140px;padding:3px 0 0 4px}.rows .it h3{font-size:23px;line-height:1.08;text-wrap:balance}.rows .it p{font-size:14px;line-height:1.38;margin-top:7px;-webkit-line-clamp:3}
 .rows .mt{margin-top:auto;padding:10px 50px 0 0;min-height:48px;align-content:flex-end}
-.rows .ph{align-self:stretch;min-height:118px;border-radius:12px;overflow:hidden;background:url(../cloth/slate.webp) 50%/240px;box-shadow:inset 0 0 0 1px var(--cl)}.rows .ph::before{inset:16% 2% 2% 6%}
+.rows .ph{align-self:stretch;min-height:118px;border-radius:12px;overflow:hidden;background:#2b2826 url(../cloth/slate.webp) 50%/cover;box-shadow:inset 0 0 0 1px var(--cl)}.rows .ph::before{background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,.3) 62%,transparent)}.rows .kt::before{inset:12% -2% 2% 4%}.rows .ks::before{inset:42% 0 10% 2%}.rows .kf::before{inset:auto 15% 10% 17%;height:12%;background:radial-gradient(closest-side,rgba(0,0,0,.92),rgba(0,0,0,.5) 55%,transparent)}
 .rows .cl{position:absolute;inset:0;aspect-ratio:auto!important}.rows .cl img{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);max-width:none;-webkit-mask-image:none;mask-image:none}.rows .fu::before{display:none}.rows .fu .cl img{inset:0;width:100%;height:100%;object-fit:cover}
 .rows .np{contain-intrinsic-size:auto 120px;grid-template-columns:minmax(0,1fr)}.rows .np .tx{min-height:92px}
 .qa{position:absolute;z-index:2;right:0;bottom:0}.rows .qa{right:calc(var(--pw) + var(--ip) + 8px);bottom:7px}.rows .np .qa{right:7px}
@@ -164,3 +163,4 @@
 
 .tg{display:inline-block}.rows .tg{padding:4px 7px 3px;border:1px solid currentColor;border-radius:7px;font-size:11.500px;text-transform:uppercase;letter-spacing:.03em;vertical-align:.3em}
 .rows .lg .cl img{transform:scale(1.75)}
+.rows .kf .cl img{inset:auto 0 15% 0;width:100%;height:76%;object-position:50% 100%;transform:translateY(var(--b,0%))}
